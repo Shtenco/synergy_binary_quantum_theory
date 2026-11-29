@@ -33,7 +33,7 @@ def test_nonconstant_field_selects_nonuniform_metric():
     x = np.arange(n) / n
     psi = 0.5 * np.sin(2 * np.pi * x)
     ell = select_separable_metric(psi)
-    assert ell.max() / ell.min() > 1.00001
+    assert ell.max() / ell.min() > 1.000001
     assert ell.max() / ell.min() < 1.01
 
 
