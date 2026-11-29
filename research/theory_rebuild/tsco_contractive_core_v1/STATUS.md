@@ -193,3 +193,23 @@ and `test_rational_interval_arithmetic.py`.
 - The exact forcing-data gate is now covered in code. The state enclosure,
   resolvent enclosures, full interval Jacobian, and contraction-ball inclusion
   remain open.
+
+
+## Exact interval inverse and cycle resolvent machinery
+
+See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
+
+- Added exact rational Gauss-Jordan inversion.
+- Added an entrywise inverse enclosure for interval matrix families. The
+  certificate uses the nonnegative inverse of `I-|I-RA|`, an exact
+  nonsingular M-matrix witness, and returns explicit rational bounds on
+  every inverse entry.
+- Added interval assembly of the reversible cycle Laplacian from positive
+  edge-length intervals, followed by separate enclosures for the field and
+  metric resolvents.
+- Added an exact uniform four-cycle regression case with rational
+  preconditioners.
+- Important boundary: these are validated generic routines. They have not
+  yet been applied to the strongly coupled 16-cycle's unknown length box;
+  therefore its actual resolvents remain uncertified. No 63-by-63 interval
+  Jacobian or invariant contraction ball is claimed.
