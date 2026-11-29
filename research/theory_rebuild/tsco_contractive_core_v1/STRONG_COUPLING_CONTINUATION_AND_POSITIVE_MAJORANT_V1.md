@@ -50,11 +50,11 @@ A=|J_*|.
 \]
 The numerical Perron root is
 \[
-\rho(A)\approx0.892964036120717<1.
+\rho(A)\approx0.892964036129510<1.
 \]
 A positive right Perron vector w, normalized by ||w||_infinity=1, gives
 \[
-\max_i (Aw)_i/w_i\approx0.892964036120731<1.
+\max_i (Aw)_i/w_i\approx0.892964036129512<1.
 \]
 Thus the computed linearization is contractive in the weighted maximum norm
 \[
@@ -65,7 +65,7 @@ nonnegative majorant and has an explicit margin of approximately 0.107036.
 
 The Perron weight vector is strongly nonuniform:
 \[
-\min_i w_i\approx6.43\times10^{-5},\qquad \max_iw_i=1.
+\min_i w_i\approx6.4335\times10^{-5},\qquad \max_iw_i=1.
 \]
 That spread matters. A rigorous proof must enclose the weights away from zero
 and bound the whole Jacobian throughout a neighborhood, not just at its
