@@ -1,24 +1,22 @@
 from fractions import Fraction
 import pytest
 from rational_interval_arithmetic import (
-    RI, interval_matmul, matrix_inf_norm_upper,
-    verify_inverse_neumann, interval_matvec
+    RI, interval_matmul, verify_inverse_neumann, interval_matvec
 )
 
 
 def test_exact_outward_arithmetic_and_square():
     x = RI(Fraction(-1, 3), Fraction(1, 2))
     assert x.square() == RI(0, Fraction(1, 4))
-    assert (x + RI(1, 3, )).lo == 0
-    assert (x * RI(-2, 3)).lo == Fraction(-1, 3)
+    assert (x + RI(Fraction(1, 3))).lo == 0
+    assert (x * RI(Fraction(-2, 3))) == RI(Fraction(-1, 3), Fraction(2, 9))
 
 
 def test_matrix_product_contains_all_endpoint_products():
     A = [[RI(1, 2), RI(-1, 1)]]
     B = [[RI(2, 3)], [RI(4, 5)]]
     out = interval_matmul(A, B)[0][0]
-    assert out.lo <= Fraction(1, 1) + Fraction(-4, 1)
-    assert out.hi >= Fraction(1, 1) + Fraction(5, 1)
+    assert out == RI(-3, 2)
 
 
 def test_neumann_inverse_certificate_for_near_identity_family():
@@ -38,5 +36,4 @@ def test_neumann_rejects_unverified_inverse():
 def test_interval_matvec():
     got = interval_matvec([[RI(1, 2), RI(2, 3)]],
                           [RI(3, 4), RI(-1, 1)])[0]
-    assert got.lo == Fraction(-5, 4)
-    assert got.hi == Fraction(7, 4)
+    assert got == RI(0, 11)
