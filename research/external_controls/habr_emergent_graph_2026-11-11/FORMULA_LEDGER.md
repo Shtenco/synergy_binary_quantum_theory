@@ -51,3 +51,10 @@ Every formula in the article is to receive a stable ID. This is the controlling 
 | V-04 | Second derivative / claimed critical curvature | Correct nonuniform-grid derivative and stationarity. | TRANSCRIBED |
 
 The ledger is intentionally not a summary of selected headline equations. The complete transcription must continue through every displayed formula in the article, including each constant/mass/lifetime formula and each formula embedded in images. New IDs are appended, never reused.
+
+
+## Repaired theorem extension (2026-11-30)
+
+| ID | Expression | Audit status |
+|---|---|---|
+| T-10 | Finite-dimensional proximal TSCO: T(X)=prox_{gamma Phi}(CX+f), with Phi mu-strongly convex and ||C||<1+gamma mu | PROVED under explicit repaired hypotheses; not equivalent to the raw article operator until its C, memory state, and Phi are identified and bounded. |
