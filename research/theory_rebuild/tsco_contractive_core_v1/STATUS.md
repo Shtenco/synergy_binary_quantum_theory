@@ -167,3 +167,20 @@ See `RATIONAL_CENTER_MAJORANT_AND_NEIGHBORHOOD_BUDGET_V1.md`.
 - Added per-row uncertainty budgets for a target contraction factor 0.95. An interval enclosure E for the Jacobian variation will be sufficient if E w is bounded by these row budgets times w.
 - Added regression tests for exact rational row arithmetic and the strong-coupling center margin.
 - Crucial limitation: this checks the represented binary64 center matrix, not the exact real Jacobian. The fixed point and Jacobian center remain float64. No interval Jacobian enclosure, Krawczyk inclusion, or nonlinear neighborhood proof has yet been obtained.
+
+
+## Rational interval arithmetic foundation — verified inverse lemma
+
+See `RATIONAL_INTERVAL_FOUNDATION_V1.md`, `rational_interval_arithmetic.py`,
+and `test_rational_interval_arithmetic.py`.
+
+- Added exact `Fraction` interval arithmetic for scalar and matrix operations.
+- Added a preconditioned Neumann-series test: if exact interval arithmetic
+  proves `||I-R A||_infinity < 1`, every matrix in the interval family is
+  nonsingular, with an explicit inverse norm factor.
+- This supplies a rigorous primitive for future enclosures of the field and
+  metric resolvents.
+- The tests are synthetic regression cases; they have not been reported as
+  executed in this update.
+- Explicit limitation: no TSCO state box, resolvent enclosure, interval
+  Jacobian, or local contraction certificate has yet been produced.
