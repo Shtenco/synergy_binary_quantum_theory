@@ -169,3 +169,71 @@ def forcing_n16_enclosures(bits=96):
     positive = [RI.point(0), small, mid, large, RI.point(4),
                 large, mid, small]
     return positive + [ -x for x in positive ]
+
+
+def rational_matrix_inverse(A):
+    """Exact Gauss-Jordan inverse of a nonsingular square rational matrix."""
+    n = len(A)
+    if n == 0 or any(len(row) != n for row in A):
+        raise ValueError("matrix must be nonempty and square")
+    aug = [[Q(x) for x in row] +
+           [Fraction(int(i == j)) for j in range(n)]
+           for i, row in enumerate(A)]
+    for col in range(n):
+        pivot = next((row for row in range(col, n)
+                      if aug[row][col] != 0), None)
+        if pivot is None:
+            raise ArithmeticError("singular rational matrix")
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        scale = aug[col][col]
+        aug[col] = [x/scale for x in aug[col]]
+        for row in range(n):
+            if row == col:
+                continue
+            factor = aug[row][col]
+            if factor:
+                aug[row] = [x-factor*y
+                            for x, y in zip(aug[row], aug[col])]
+    return [row[n:] for row in aug]
+
+
+def _point_abs_matrix(A):
+    return [[as_interval(x).abs_upper() for x in row] for row in A]
+
+
+def enclose_interval_matrix_inverse(A, preconditioner):
+    """Enclose A^{-1} for every A in an interval matrix family.
+
+    The rational point matrix R=preconditioner is a candidate inverse.
+    Let D=I-R A and B_ij=sup|D_ij|. If rho(B)<1 is certified by
+    (I-B)^{-1} >= 0, then
+        |A^{-1}-R| <= (I-B)^{-1} B |R|
+    entrywise. All matrix operations and the final enclosure are exact.
+    """
+    n = len(A)
+    if n == 0 or any(len(row) != n for row in A):
+        raise ValueError("A must be nonempty and square")
+    if len(preconditioner) != n or any(len(row) != n
+                                       for row in preconditioner):
+        raise ValueError("preconditioner must match A")
+    R = [[Q(x) for x in row] for row in preconditioner]
+    defect = interval_identity_minus_product(R, A)
+    B = _point_abs_matrix(defect)
+    M = [[Fraction(int(i == j))-B[i][j] for j in range(n)]
+         for i in range(n)]
+    try:
+        M_inv = rational_matrix_inverse(M)
+    except ArithmeticError as exc:
+        raise ArithmeticError("Neumann majorant is not invertible") from exc
+    if any(x < 0 for row in M_inv for x in row):
+        raise ArithmeticError("I-|I-RA| inverse is not nonnegative")
+    # This inverse positivity is the nonsingular M-matrix certificate.
+    BR = [[sum((B[i][k]*abs(R[k][j]) for k in range(n)),
+               Fraction(0)) for j in range(n)] for i in range(n)]
+    delta = [[sum((M_inv[i][k]*BR[k][j] for k in range(n)),
+                  Fraction(0)) for j in range(n)] for i in range(n)]
+    enclosure = [[RI(R[i][j]-delta[i][j], R[i][j]+delta[i][j])
+                  for j in range(n)] for i in range(n)]
+    return {"inverse": enclosure, "defect": defect,
+            "absolute_defect": B, "error_radius": delta,
+            "neumann_majorant_inverse": M_inv}
