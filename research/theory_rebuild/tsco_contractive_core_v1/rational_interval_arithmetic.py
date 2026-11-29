@@ -237,3 +237,52 @@ def enclose_interval_matrix_inverse(A, preconditioner):
     return {"inverse": enclosure, "defect": defect,
             "absolute_defect": B, "error_radius": delta,
             "neumann_majorant_inverse": M_inv}
+
+
+def cycle_laplacian_interval(lengths):
+    """Build the reversible cycle Laplacian from positive length intervals."""
+    ell = [as_interval(x) for x in lengths]
+    n = len(ell)
+    if n < 3 or any(x.lo <= 0 for x in ell):
+        raise ValueError("need at least three strictly positive edge intervals")
+    total = sum(ell, RI.point(0))
+    if not total.contains(1):
+        raise ValueError("edge-length intervals do not certify sum(ell)=1")
+    mass = [(ell[i-1]+ell[i])*Fraction(1, 2) for i in range(n)]
+    stiffness = [[RI.point(0) for _ in range(n)] for _ in range(n)]
+    for i, length in enumerate(ell):
+        j = (i+1) % n
+        conductance = length.reciprocal()
+        stiffness[i][i] = stiffness[i][i] + conductance
+        stiffness[j][j] = stiffness[j][j] + conductance
+        stiffness[i][j] = stiffness[i][j] - conductance
+        stiffness[j][i] = stiffness[j][i] - conductance
+    laplacian = [[stiffness[i][j]/mass[i] for j in range(n)]
+                 for i in range(n)]
+    return laplacian, mass, stiffness
+
+
+def cycle_resolvent_interval_enclosures(
+        lengths, P_preconditioner, R_preconditioner,
+        sigma=Fraction(3, 10), eta=Fraction(1, 10),
+        alpha=Fraction(1, 5), mu=Fraction(1), lam=Fraction(1, 5)):
+    """Enclose both cycle resolvents for a normalized positive length box.
+
+    The two supplied rational preconditioners are typically rational
+    approximations to midpoint inverses. The returned inverse intervals
+    rigorously contain P(ell) and R(ell) for every admissible edge vector
+    represented by the input intervals, provided both Neumann checks pass.
+    """
+    L, mass, stiffness = cycle_laplacian_interval(lengths)
+    n = len(L)
+    m = Q(mu)+Q(lam)
+    A_P = [[(RI.point(int(i == j))+Q(sigma)*L[i][j])
+            for j in range(n)] for i in range(n)]
+    A_R = [[(RI.point(int(i == j))+Q(eta)*(
+                Q(alpha)*L[i][j]+(m if i == j else 0)))
+            for j in range(n)] for i in range(n)]
+    p_result = enclose_interval_matrix_inverse(A_P, P_preconditioner)
+    r_result = enclose_interval_matrix_inverse(A_R, R_preconditioner)
+    return {"laplacian": L, "mass": mass, "stiffness": stiffness,
+            "P_matrix": A_P, "R_matrix": A_R,
+            "P": p_result, "R": r_result}
