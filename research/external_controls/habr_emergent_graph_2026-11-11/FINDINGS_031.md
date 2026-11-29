@@ -158,7 +158,7 @@ where
 \[
 DG(\psi)=P+\operatorname{diag}(F'(\psi_i))
 \]
-away from clipping breakpoints; at the clip/sign breakpoints use the appropriate one-sided/generalized derivative.
+wherever F is differentiable. The implemented F is also discontinuous at zero; therefore this Jacobian is only a local formula on regions separated from zero and the clipping thresholds.
 
 Therefore the augmented Jacobian is the explicit block matrix
 \[
