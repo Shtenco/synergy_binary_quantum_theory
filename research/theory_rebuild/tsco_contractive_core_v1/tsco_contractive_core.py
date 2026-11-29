@@ -23,11 +23,12 @@ Q_CERTIFIED = 0.893
 
 
 class ContractiveTSCO:
-    def __init__(self, P, L, forcing, params=Parameters()):
+    def __init__(self, P, L, forcing):
         self.P = np.asarray(P, dtype=float)
         self.L = np.asarray(L, dtype=float)
         self.u = np.asarray(forcing, dtype=float)
-        self.p = params
+        self.p = Parameters()
+        params = self.p
         self.n = self.u.size
         if self.P.shape != (self.n, self.n) or self.L.shape != (self.n, self.n):
             raise ValueError("P, L and forcing dimensions do not match")
@@ -39,6 +40,9 @@ class ContractiveTSCO:
             raise ValueError("L must be symmetric")
         if not np.allclose(self.L @ np.ones(self.n), 0.0, atol=1e-11):
             raise ValueError("L must annihilate constants")
+        offdiag = self.L - np.diag(np.diag(self.L))
+        if np.max(offdiag) > 1e-12 or np.min(np.diag(self.L)) < -1e-12:
+            raise ValueError("L must be a weighted graph Laplacian with nonnegative edge weights")
         m = params.mu + params.lam
         self.metric_matrix = (
             np.eye(self.n)
@@ -64,7 +68,6 @@ class ContractiveTSCO:
         psi_next = np.tanh(p.a*(self.P @ psi) + p.b*memory
                            + p.c*(metric-1.0) + self.u)
         memory_next = p.r*memory + (1-p.r)*(self.P @ psi + p.delta*np.tanh(psi))
-        m = p.mu + p.lam
         rhs = metric + p.eta*(p.mu*np.ones(self.n)
               + p.lam*(np.ones(self.n) + p.kappa*psi**2))
         metric_next = np.linalg.solve(self.metric_matrix, rhs)
