@@ -41,6 +41,7 @@
 - test_tsco_repaired_graph_operator.py — finite 10-node K=6 spinor graph with antipodal shortcut and one-step augmented memory; Frobenius certificate q=0.659300689939, 19 Picard steps, residual 6.804e-15; local execution PASS.
 - FINDINGS_024.md — projective spectral theorem: every unitary eigenvector induces a fixed ray; finite-dimensional projective unitary dynamics has at least n fixed rays and preserves Fubini–Study distance.
 - FINDINGS_025.md — invariant constraint-sector theorem and residual degeneracy: graph-harmonic K=6 constraint leaves a two-dimensional spinor sector (CP¹ of stationary rays); arbitrary spin selection is not derived from the graph.
+- audit_tsco_constraint_sector.py — exact Fraction-based rank regression: rank(L)=9, rank(L⊗I₂)=18, nullity=2; local execution PASS.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
