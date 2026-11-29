@@ -76,12 +76,50 @@ def test_two_joint_trajectories_converge_together():
     assert final_distance < initial_distance
 
 
+def test_relative_form_resolvent_bound():
+    from coupled_metric_core import cycle_laplacian
+
+    for n in (12, 24, 48):
+        i = np.arange(n)
+        k = np.full(n, 1.0 / n)
+        ell = k * (1.0 + 0.12 * np.sin(2 * np.pi * i / n))
+        ell /= ell.sum()
+        ratios = ell / k
+        rho = float(np.max(np.abs(ratios - 1.0)))
+        assert rho < 0.5
+
+        Lk, muk = cycle_laplacian(k)
+        Ll, mul = cycle_laplacian(ell)
+        # Recover symmetric stiffness matrices from L and the vertex masses.
+        Kk = muk[:, None] * Lk
+        Kl = mul[:, None] * Ll
+        f = np.sin(2 * np.pi * i / n) + 0.3 * np.cos(4 * np.pi * i / n)
+
+        for A, s in ((1.0, 0.3), (1.12, 0.02)):
+            uk = np.linalg.solve(A * np.diag(muk) + s * Kk, muk * f)
+            ul = np.linalg.solve(A * np.diag(mul) + s * Kl, mul * f)
+            diff = ul - uk
+            lhs = np.sqrt(
+                A * np.sum(muk * diff**2) + s * float(diff @ Kk @ diff)
+            )
+            rhs_norm = np.sqrt(np.sum(muk * f**2))
+            C_rho = rho * (
+                np.sqrt((1 + rho) / (1 - rho))
+                + (1 + rho) / (1 - rho) + 1
+            )
+            assert lhs <= C_rho * rhs_norm + 1e-10
+            assert np.max(np.abs(diff)) <= (
+                (1.0 + 1.0 / np.sqrt(s)) * C_rho * rhs_norm + 1e-10
+            )
+
+
 if __name__ == "__main__":
     for test in (
         test_separable_metric_positive_normalized_and_kkt,
         test_constant_field_selects_uniform_metric,
         test_nonconstant_field_selects_nonuniform_metric,
         test_logarithmic_sensitivity_bound,
+        test_relative_form_resolvent_bound,
         test_two_joint_trajectories_converge_together,
     ):
         test()
