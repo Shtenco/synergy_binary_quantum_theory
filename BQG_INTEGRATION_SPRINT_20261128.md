@@ -116,3 +116,10 @@ A fail-closed validator was added:
 It validates all ten edge-spin labels, all five node-channel triangle/intersection rules, and uniqueness of the full basis keys before returning Q=I_N. It can read a complete `basis_keys_repr` list from a completed closure JSON, or a partial artifact's explicitly computed input columns; the latter is labelled partial and does not certify undiscovered states. This theorem is conditional on the key list being the canonical basis actually used by the operator. It does not certify amplitude completeness, floating-point CG residuals, or the physical constraint maps.
 
 The new closure Gram validator and tests were committed in `03c3e23809a97c10ca1639663676a80b09744af4` and `8a573dbf9c1234d3e967f71c1c1c90ec32b2fb56`. The CI workflow now includes this test module. The associated GitHub Actions runs were queued at last poll; their completion is not yet confirmed.
+
+
+## Runtime-limited W5 diagnostic redesign — 2026-11-29
+
+The 2026-11-28 staged W5 runs reached the 90-minute job timeout while evaluating the single requested seed/source-node column. The output JSON was written only after the full closure routine returned, so cancellation left no inspectable artifact. This is a compute-budget failure, not an amplitude or adjoint-consistency result.
+
+The next staged run is deliberately narrowed to the first epsilon term of the 24-term node orbit. The runner records per-node epsilon coverage and marks the result as an explicit partial epsilon-prefix diagnostic. It must not be interpreted as a full node map, a complete W5 column, an adjoint-closure result, or physical evidence. The partial Gram validator preserves this narrower scope and rejects malformed epsilon coverage. The default runner setting remains all 24 terms, so full calculation semantics are unchanged when the prefix option is not supplied.

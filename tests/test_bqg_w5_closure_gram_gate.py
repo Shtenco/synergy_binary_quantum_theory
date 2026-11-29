@@ -140,6 +140,41 @@ class W5ClosureGramGateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "columns_computed"):
                 load_keys(path)
 
+    def test_epsilon_prefix_artifact_is_explicitly_partial(self):
+        key = self.seed_key(0)
+        payload = {
+            "status": "INCOMPLETE_CLOSURE_LIMIT_REACHED",
+            "incomplete_reason": "EPSILON_PREFIX_LIMIT",
+            "epsilon_terms_per_node": {"0": {"computed": 1, "total": 24}},
+            "columns_computed": 1,
+            "partial_forward_columns_top_amplitudes": [
+                {"input_key": repr(key), "support_size": 3}
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "epsilon_prefix.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            parsed, scope = load_keys(path)
+        self.assertEqual(parsed, [key])
+        self.assertEqual(scope, "partial_epsilon_prefix_input_columns_only")
+
+    def test_epsilon_prefix_artifact_rejects_invalid_coverage(self):
+        key = self.seed_key(0)
+        payload = {
+            "status": "INCOMPLETE_CLOSURE_LIMIT_REACHED",
+            "incomplete_reason": "EPSILON_PREFIX_LIMIT",
+            "epsilon_terms_per_node": {"0": {"computed": 24, "total": 24}},
+            "columns_computed": 1,
+            "partial_forward_columns_top_amplitudes": [
+                {"input_key": repr(key), "support_size": 3}
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad_epsilon_prefix.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "epsilon-prefix coverage"):
+                load_keys(path)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -125,10 +125,13 @@ def triple_adjoint(psi_cov, source_v, a, b, c, Jmax2, cv_component, ck_component
     return out, max_leak, max_diag
 
 
-def node_kkv_maps(gauss_state, source_v, Jmax2, PW, CV, RAW):
+def node_kkv_maps(gauss_state, source_v, Jmax2, PW, CV, RAW, max_epsilon_terms=24):
     """Compute forward B_v and direct reversed-order B_v^dagger on one input."""
     psi_cov = CV.gauss_to_covariant(gauss_state, source_v)
     triples = epsilon_triples(PW.NEIG[source_v])
+    if not 1 <= max_epsilon_terms <= len(triples):
+        raise ValueError(f"max_epsilon_terms must be in 1..{len(triples)}")
+    selected_triples = triples[:max_epsilon_terms]
     B, Bdag = {}, {}
     diagnostics = {
         "CV_complete_basis_leakage": 0.0,
@@ -136,7 +139,7 @@ def node_kkv_maps(gauss_state, source_v, Jmax2, PW, CV, RAW):
         "CK_internal_volume_sector_leakage": 0.0,
         "CK_complete_charge_basis_leakage": 0.0,
     }
-    for epsilon, (a, b, c) in triples:
+    for epsilon, (a, b, c) in selected_triples:
         forward, leak_f, diag_f = triple_forward(
             psi_cov, source_v, a, b, c, Jmax2,
             RAW.COMP.C_volume_component, RAW.KCOMP.C_K_component
@@ -164,7 +167,7 @@ def node_kkv_maps(gauss_state, source_v, Jmax2, PW, CV, RAW):
         float(diagnostics.get("complete_charge_basis_leakage", 0.0)),
         float(diagnostics.get("CK_complete_charge_basis_leakage", 0.0)),
     )
-    return B, Bdag, diagnostics
+    return B, Bdag, diagnostics, len(selected_triples), len(triples)
 
 
 def _merge_diag(dst, src):
@@ -235,7 +238,7 @@ def sparse_sum_difference_norm(columns_a, columns_b, sign=1.0):
     return math.sqrt(total2)
 
 
-def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_tol=1e-12, seed_K_values=W5_K):
+def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_tol=1e-12, seed_K_values=W5_K, max_epsilon_terms=24):
     source_nodes = tuple(sorted(set(source_nodes)))
     if not source_nodes or any(v not in NODES for v in source_nodes):
         raise ValueError("source_nodes must be a nonempty subset of 0..4")
@@ -248,6 +251,8 @@ def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_t
         raise ValueError(f"seed_K_values must be selected from {W5_K}")
     if max_states < len(seed_K_values) or max_depth < 0 or amp_tol <= 0:
         raise ValueError("invalid closure limits")
+    if type(max_epsilon_terms) is not int or not 1 <= max_epsilon_terms <= 24:
+        raise ValueError("max_epsilon_terms must be an integer in 1..24")
 
     HERE = Path(__file__).resolve().parent
     if str(HERE) not in sys.path:
@@ -265,9 +270,10 @@ def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_t
     forward_columns, adjoint_columns = [], []
     leakage_max = {}
     aggregate_leakage = {}
+    epsilon_terms_per_node = {}
     rejected_count = 0
     rejected_norm2 = 0.0
-    truncated = False
+    truncated = max_epsilon_terms < 24
     omitted_support = 0
 
     old_raw_run = RAW.run
@@ -279,9 +285,13 @@ def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_t
             key = queue.popleft()
             f_total, ad_total = {}, {}
             for source_v in source_nodes:
-                f_cov, a_cov, diag = node_kkv_maps(
-                    {key: 1.0 + 0j}, source_v, Jmax2, PW, CV, RAW
+                f_cov, a_cov, diag, epsilon_done, epsilon_total = node_kkv_maps(
+                    {key: 1.0 + 0j}, source_v, Jmax2, PW, CV, RAW,
+                    max_epsilon_terms=max_epsilon_terms,
                 )
+                epsilon_terms_per_node[str(source_v)] = {
+                    "computed": epsilon_done, "total": epsilon_total
+                }
                 f, nf, nfnorm = covariant_to_gauss_map(f_cov, source_v)
                 ad, na, nanorm = covariant_to_gauss_map(a_cov, source_v)
                 rejected_count += nf + na
@@ -367,6 +377,8 @@ def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_t
 
         return {
             "status": "INCOMPLETE_CLOSURE_LIMIT_REACHED",
+            "incomplete_reason": "EPSILON_PREFIX_LIMIT" if max_epsilon_terms < 24 else "CLOSURE_STATE_OR_DEPTH_LIMIT",
+            "epsilon_terms_per_node": epsilon_terms_per_node,
             "source_nodes": list(source_nodes),
             "Jmax2": Jmax2,
             "Jmax": Jmax2 / 2,
@@ -393,7 +405,12 @@ def run_closure(source_nodes=NODES, Jmax2=10, max_states=500, max_depth=8, amp_t
             "partial_forward_columns_top_amplitudes": top_amplitudes(forward_columns),
             "partial_direct_adjoint_columns_top_amplitudes": top_amplitudes(adjoint_columns),
             "adjoint_residual": None,
-            "claim_scope": "real computed columns and diagnostics on a truncated reachable subspace; no full adjoint-consistency verdict",
+            "claim_scope": (
+                "partial epsilon-prefix diagnostic: only the first configured epsilon terms were coherently accumulated; "
+                "this is not a complete W5 node map or full input column"
+                if max_epsilon_terms < 24 else
+                "real computed columns and diagnostics on a truncated reachable subspace; no full adjoint-consistency verdict"
+            ),
         }
 
     basis_keys = sorted(closure_keys, key=repr)
@@ -493,11 +510,13 @@ def main():
     ap.add_argument("--max-states", type=int, default=500)
     ap.add_argument("--max-depth", type=int, default=8)
     ap.add_argument("--amp-tol", type=float, default=1e-12)
+    ap.add_argument("--max-epsilon-terms", type=int, default=24,
+                    help="evaluate only the first N of 24 epsilon terms; N<24 is explicitly partial")
     ap.add_argument("--K-values", type=int, nargs="+", default=list(W5_K), choices=W5_K,
                     help="W5 seed labels to evaluate; defaults to the full five-seed set")
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
-    result = run_closure(args.nodes, args.Jmax2, args.max_states, args.max_depth, args.amp_tol, args.K_values)
+    result = run_closure(args.nodes, args.Jmax2, args.max_states, args.max_depth, args.amp_tol, args.K_values, args.max_epsilon_terms)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({

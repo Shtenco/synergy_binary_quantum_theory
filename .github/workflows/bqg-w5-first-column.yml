@@ -1,4 +1,4 @@
-name: BQG W5 first exact-amplitude column (staged)
+name: BQG W5 epsilon-prefix diagnostic (partial)
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           python-version: '3.11'
       - name: Install numerical dependencies
         run: python -m pip install numpy sympy
-      - name: Evaluate one W5 seed column without support truncation
+      - name: Evaluate first W5 epsilon term (explicit partial diagnostic)
         id: w5
         env:
           PYTHONPATH: scripts
@@ -38,7 +38,8 @@ jobs:
           set +e
           python scripts/bqg_v10_w5_lorentzian_adjoint_closure.py \
             --nodes 0 --Jmax2 10 --max-states 1 --max-depth 0 \
-            --K-values 0 --output verification_results/W5_K0_NODE0_PARTIAL_20261128.json
+            --K-values 0 --max-epsilon-terms 1 \
+            --output verification_results/W5_K0_NODE0_EPSILON_PREFIX_20261129.json
           code=$?
           set -e
           echo "script_exit_code=$code" >> "$GITHUB_OUTPUT"
@@ -49,6 +50,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bqg-w5-k0-node0-first-column
-          path: verification_results/W5_K0_NODE0_PARTIAL_20261128.json
+          name: bqg-w5-k0-node0-epsilon-prefix
+          path: verification_results/W5_K0_NODE0_EPSILON_PREFIX_20261129.json
           if-no-files-found: error

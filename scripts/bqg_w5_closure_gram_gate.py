@@ -148,7 +148,22 @@ def load_keys(path: Path) -> tuple[list, str]:
             raise ValueError("partial input-column list must be nonempty")
         if data.get("columns_computed") != len(partial):
             raise ValueError("columns_computed does not match partial input-column count")
-        return [ast.literal_eval(row["input_key"]) for row in partial], "computed_input_columns_only"
+        reason = data.get("incomplete_reason")
+        if reason == "EPSILON_PREFIX_LIMIT":
+            coverage = data.get("epsilon_terms_per_node")
+            if not isinstance(coverage, dict) or not coverage:
+                raise ValueError("epsilon-prefix artifact requires per-node epsilon coverage")
+            for node, counts in coverage.items():
+                if (not isinstance(counts, dict) or counts.get("total") != 24
+                        or type(counts.get("computed")) is not int
+                        or not 1 <= counts["computed"] < 24):
+                    raise ValueError(f"invalid epsilon-prefix coverage for source node {node}")
+            scope = "partial_epsilon_prefix_input_columns_only"
+        elif reason in (None, "CLOSURE_STATE_OR_DEPTH_LIMIT"):
+            scope = "computed_input_columns_only"
+        else:
+            raise ValueError(f"unsupported partial artifact reason: {reason}")
+        return [ast.literal_eval(row["input_key"]) for row in partial], scope
     raise ValueError("JSON contains neither a validated complete basis nor partial input-key list")
 
 
