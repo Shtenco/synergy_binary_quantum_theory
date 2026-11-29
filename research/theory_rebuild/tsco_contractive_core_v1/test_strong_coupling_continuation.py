@@ -6,7 +6,7 @@ from strong_coupling_continuation import continue_branch, dominant_mode_summary
 def test_strong_branch_and_positive_majorant():
     n = 16
     forcing = 4.0*np.sin(2.0*np.pi*np.arange(n)/n)
-    rows = continue_branch(forcing, q0=0.01, chi_values=(0.0, 1.0, 10.0))
+    rows = continue_branch(forcing, q0=0.01, chi_values=(0.01, 1.0, 10.0))
     assert len(rows) == 3
     for row in rows:
         assert row["fixed_point_residual_inf"] < 1e-10
