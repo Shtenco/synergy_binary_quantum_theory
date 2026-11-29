@@ -16,7 +16,7 @@ def test_matrix_product_contains_all_endpoint_products():
     A = [[RI(1, 2), RI(-1, 1)]]
     B = [[RI(2, 3)], [RI(4, 5)]]
     out = interval_matmul(A, B)[0][0]
-    assert out == RI(-3, 2)
+    assert out == RI(-3, 11)
 
 
 def test_neumann_inverse_certificate_for_near_identity_family():
