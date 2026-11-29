@@ -36,7 +36,7 @@
 - TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md — rigorous finite-dimensional proximal TSCO existence/uniqueness theorem under explicit hypotheses.
 - FINDINGS_020.md — scope and theorem audit; explicitly does not promote the raw article operator to proved.
 - FINDINGS_021.md and audit_public_tsco_iteration.py — source-level audit of public tsco.py / tsco_6.py and fixed-point search scripts; 15-step residual, post-tanh mismatch, time-grid quadrature error, graph-ensemble mismatch, and zero-objective fallback are documented.- FINDINGS_022.md — historical BQG uniqueness-claim crosswalk: scalar variational minimum, conditional binary/HDA chain, S4 multiplicity/no-go, Hermitian projection, q=2 causal-volume fixed point, and BQG refinement-projector limit are distinguished from raw TSCO fixed-point uniqueness.
-- FINDINGS_023.md and audit_tsco_unitary_nonuniqueness.py — exact unitary fixed-space obstruction, nonlinear U(1)-equivariance phase-orbit obstruction, K=6 cyclic-shift counterexample, and norm-preservation regression; local execution PASS.\n- test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
+- FINDINGS_023.md and audit_tsco_unitary_nonuniqueness.py — exact unitary fixed-space obstruction, nonlinear U(1)-equivariance phase-orbit obstruction, K=6 cyclic-shift counterexample, and norm-preservation regression; local execution PASS.\n- test_tsco_repaired_graph_operator.py — finite 10-node K=6 spinor graph with antipodal shortcut and one-step augmented memory; Frobenius certificate q=0.659300689939, 19 Picard steps, residual 6.804e-15; local execution PASS.\n- test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
 
@@ -52,7 +52,7 @@
 - Literal standard-precedence parsing of JSON formula strings: 378 parse, 37 do not reproduce stored model_value, 2 fail parsing.
 - Current PDG 2026 neutron mean life is 878.3±0.4 s; the article's prediction is around 879.8–880.0 s depending on N convention.
 - Repaired proximal TSCO scalar regression: PASS; q=0.47619047619, unitary-phase input q=0.595238095238, x*=-2.27272727273.
-- Public simulator iteration regression: PASS; q=0.900025, q^15=0.205976936749, actual linspace spacing 0.005016722408 versus declared dt=0.005.\n- K=6 unitary TSCO counterexample: cyclic shift on 10 vertices preserves norm exactly (probe norm²=16513), with a two-complex-dimensional fixed subspace and a continuous global-phase family.
+- Public simulator iteration regression: PASS; q=0.900025, q^15=0.205976936749, actual linspace spacing 0.005016722408 versus declared dt=0.005.\n- K=6 unitary TSCO counterexample: cyclic shift on 10 vertices preserves norm exactly (probe norm²=16513), with a two-complex-dimensional fixed subspace and a continuous global-phase family.\n- Repaired graph TSCO regression: ||C||_F≤0.988951034908 < 1+γμ=1.5, so q≤0.659300689939; observed Lipschitz ratio 0.093214283343, 19 iterations to step 2.773e-14, fixed-point residual 6.804e-15.
 
 ## Open gates — no complete-theory verdict
 
