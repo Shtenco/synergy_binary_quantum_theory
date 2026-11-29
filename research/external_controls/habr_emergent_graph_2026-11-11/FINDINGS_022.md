@@ -66,6 +66,38 @@ and an isometry (V) with (V^\dagger V=I), (VV^\dagger=P_{\rm rel}).
 
 **Classification:** exact projector/isometry identities for a finite relational sector. Idempotence and range characterization do not by themselves establish uniqueness of a TSCO fixed point.
 
+
+### 1.6 q=2 causal-volume dimension fixed point
+
+Historical file: `Q2_DIMENSION3_FIXED_POINT_CLOSURE.md`.
+
+The frozen route rewrite has the exact recurrence
+[
+N_g=2+B\frac{(2B)^g-1}{2B-1},\qquad B=2^q.
+]
+For the independently selected integer (q=2), (B=4), and the one-step causal-volume exponent satisfies
+[
+d_g=\log_2(N_g/N_{g-1})\nearrow \log_2(8)=3.
+]
+The source explicitly limits the result to the asymptotic causal-volume exponent of the frozen q=2 route rewrite.
+
+**Classification:** a unique asymptotic scalar exponent/fixed point of a specified recursion. This is a real fixed-point result, but it is not a fixed point of the article's TSCO map on graph/spinor/history states.
+
+### 1.7 BQG refinement-projector stability
+
+Historical file: `BQG_REFINEMENT_PROJECTOR_STABILITY_THEOREM.md`.
+
+For finite-dimensional positive master operators (M_d,M_{d+1}), an isometric embedding (iota_d), and physical projectors (P_d=\mathbf1_{\{0\}}(M_d)), the theorem bounds
+[
+\|P_{d+1}\iota_d-\iota_dP_d\|
+\le
+\frac{\|M_{d+1}\iota_d-\iota_dM_d\|}
+{\min(\Delta_d,\Delta_{d+1})}.
+]
+Under coherent embeddings and summable residual-to-gap bounds, it states that the induced projector sequence converges to a unique bounded projector on the inductive-limit Hilbert space.
+
+**Classification:** uniqueness of a limiting physical projector under explicit finite-dimensional residual/gap and coherence assumptions. It is stronger than a mere numerical fit, but it is not TSCO uniqueness: its objects are master kernels and refinement embeddings, not the article's nonlinear self-consistency operator. A bridge would require proving that the TSCO fixed-point equation is equivalent to this master-kernel/projector construction.
+
 ## 2. Branch and commit search performed in this pass
 
 - The active Habr audit branch head is still `7e81d2cc470eff2334910283f161c76b75f238d6`.
