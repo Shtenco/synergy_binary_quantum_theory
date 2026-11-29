@@ -176,10 +176,18 @@ Choose
 w=(1,\ 2.3661,\ 28.7339).
 \]
 
-Direct componentwise multiplication gives
+All entries are terminating decimals, so this check can be made with exact rational arithmetic. The three ratios are
 
 \[
-\max_i\frac{(Kw)_i}{w_i}<0.893.
+\frac{892983}{10^6},\qquad
+\frac{9604}{10755},\qquad
+\frac{7184475}{8045492}.
+\]
+
+Each is strictly less than \(893/1000\). Therefore
+
+\[
+\max_i\frac{(Kw)_i}{w_i}<\frac{893}{1000}=0.893.
 \]
 
 Define
