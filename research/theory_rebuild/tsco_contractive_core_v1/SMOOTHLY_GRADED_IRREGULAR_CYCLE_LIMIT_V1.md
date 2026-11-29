@@ -68,24 +68,20 @@ Taylor expansion at \(x_i\) gives
 \[
 \frac{f_i-f_{i-1}}{\ell_{i-1}}
 =f'(x_i)-\frac{\ell_{i-1}}2f''(x_i)
-+\frac{\ell_{i-1}^2}{6}f'''(x_i)
--\frac{\ell_{i-1}^3}{24}f''''(x_i)+O(h^4),
++\frac{\ell_{i-1}^2}{6}f'''(x_i)+O(h^3),
 \]
 and
 \[
 \frac{f_i-f_{i+1}}{\ell_i}
 =-f'(x_i)-\frac{\ell_i}2f''(x_i)
--\frac{\ell_i^2}{6}f'''(x_i)
--\frac{\ell_i^3}{24}f''''(x_i)+O(h^4).
+-\frac{\ell_i^2}{6}f'''(x_i)+O(h^3).
 \]
 Adding and dividing by \(\nu_i=(\ell_{i-1}+\ell_i)/2\) yields
 \[
 (L_nS_nf)_i
 =-f''(x_i)
 +\frac{\ell_{i-1}-\ell_i}{3}f'''(x_i)
--\frac{\ell_{i-1}^3+\ell_i^3}
-{12(\ell_{i-1}+\ell_i)}f''''(x_i)
-+O(h^3).
++O(h^2).
 \]
 Because \(F\in C^\infty\) and its derivative is bounded above and below, adjacent edge lengths satisfy
 \[
