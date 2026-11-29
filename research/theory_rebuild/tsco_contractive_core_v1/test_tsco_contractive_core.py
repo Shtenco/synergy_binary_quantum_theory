@@ -2,7 +2,7 @@
 """Numerical regression checks for TSCO Contractive Core v1."""
 import numpy as np
 from tsco_contractive_core import (
-    ContractiveTSCO, WEIGHTS, Q_CERTIFIED, Parameters
+    ContractiveTSCO, WEIGHTS, Q_CERTIFIED
 )
 
 
@@ -62,6 +62,14 @@ def main():
     a = model.iterate(x0, 500)
     b = model.iterate(x1, 500)
     assert model.weighted_distance(a, b) < 1e-14
+
+    # Numerically check the proven Lipschitz dependence on fixed forcing.
+    du = rng.uniform(-1e-4, 1e-4, model.n)
+    perturbed = ContractiveTSCO(model.P, model.L, model.u + du)
+    fixed_u = model.iterate(x0, 500)
+    fixed_v = perturbed.iterate(x0, 500)
+    sensitivity = model.weighted_distance(fixed_u, fixed_v)
+    assert sensitivity <= (1000.0/107.0)*np.max(np.abs(du)) + 1e-12
 
     # A constant field has an explicitly non-boundary metric equilibrium.
     s = 0.5
