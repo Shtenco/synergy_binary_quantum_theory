@@ -128,6 +128,56 @@ def local_spectral_radius(psi, memory, kernel, decay):
     return float(np.max(np.abs(eigenvalues)))
 
 
+def local_ball_certificate(psi, memory, psi0, kernel, decay):
+    # Uniform derivative majorant on output field box [-0.65, -0.45].
+    r = decay
+    g = 0.5
+    a = 0.9 + 0.1 * LAMBDA * DT * g
+    C = a**15
+    B = 1.0 / (1.0 - LAMBDA * DT * g)
+    H = (1.0 - C) * B
+    Dmax = 1.0 - 0.45**2
+    Qmax = 1.0 + 0.9 - 0.15 * 0.45**2
+    K = np.array([
+        [Dmax * C, Dmax * ALPHA_TIME * H],
+        [DT * r * Qmax * Dmax * C,
+         r + DT * r * ALPHA_TIME * Qmax * Dmax * H],
+    ])
+    values, vectors = np.linalg.eig(K)
+    idx = int(np.argmax(values.real))
+    w = np.abs(vectors[:, idx].real)
+    w = w / w[0]
+    q = float(np.max((K @ w) / w))
+
+    b = psi0 + ALPHA_TIME * memory
+    x = psi.copy()
+    inner_residual = None
+    for _ in range(15):
+        x_new = 0.9 * x + 0.1 * (b + LAMBDA * DT * g * x)
+        inner_residual = float(np.linalg.norm(x_new - x))
+        x = x_new
+    psi_new = np.tanh(x)
+    safe = np.sign(psi_new) * np.clip(np.abs(psi_new), 1e-8, 10.0)
+    nonlinear = 0.9 * safe - 0.05 * safe**3
+    memory_new = r * memory + DT * r * (kernel @ psi_new + nonlinear)
+    eps = max(
+        float(np.max(np.abs(psi_new - psi))),
+        float(np.max(np.abs(memory_new - memory))) / float(w[1]),
+    )
+    radius = 1e-8
+    x_variation = (C + H * ALPHA_TIME * float(w[1])) * radius
+    box_margin = min(
+        float(np.min(psi + 0.65)),
+        float(np.min(-0.45 - psi)),
+    )
+    assert q < 1.0
+    assert eps + q * radius < radius
+    assert x_variation < box_margin
+    assert np.min(np.abs(psi)) > 0.45
+    assert inner_residual > 1e-6
+    return K, q, w, eps, radius, x_variation, box_margin, inner_residual
+
+
 def main():
     psi0, metric0, kernel, metric_resolvent, decay = build_case()
     baseline = evolve(psi0, metric0, kernel, metric_resolvent, decay)
@@ -137,6 +187,9 @@ def main():
         metric_resolvent, decay,
     )
     rho = local_spectral_radius(psi_star, memory_star, kernel, decay)
+    Kbox, qbox, wbox, epsbox, radius, xvar, margin, inner_residual = (
+        local_ball_certificate(psi_star, memory_star, psi0, kernel, decay)
+    )
 
     rng = np.random.default_rng(777)
     distances = []
@@ -160,6 +213,12 @@ def main():
     print("raw_metric_range:", float(residuals[4].min()), float(residuals[4].max()))
     print("local_spectral_radius:", rho)
     print("local_e_folding_updates:", -1.0 / math.log(rho))
+    print("local_box_comparison_matrix:", Kbox.tolist())
+    print("local_box_contraction_factor:", qbox)
+    print("local_box_weight:", wbox.tolist())
+    print("local_ball_residual_and_radius:", epsbox, radius)
+    print("local_ball_output_field_variation_and_margin:", xvar, margin)
+    print("inner_stopping_residual:", inner_residual)
     print("same_forcing_initial_state_distances:", distances)
     assert np.all(metric_star == 0.5)
     assert max(residuals[0], residuals[1]) < 1e-8
