@@ -116,6 +116,8 @@ For 9,999 updates, the corresponding rates were
 -0.0012687,\quad-0.0010002,\quad-0.0006179.
 \]
 
+For these three 10,000-point runs, the minimum absolute field coordinates remained respectively about (1.22\times10^{-6}), (1.69\times10^{-7}), and (5.76\times10^{-7}), above the (10^{-8}) discontinuity threshold. The minimum inner-loop residuals were about (3.00\times10^{-6}), (3.05\times10^{-6}), and (3.04\times10^{-6}), so the 15-step branch remained active throughout.
+
 For one seed, a 256-column QR run over the 299-step horizon produced no positive finite-time rate among the 256 computed directions. The full state dimension is 360, so this is not the complete spectrum.
 
 The rates become less negative over longer horizons, consistent with the very slow local mode near the fixed point. These finite-time estimates are diagnostics, not certified Lyapunov exponents.
