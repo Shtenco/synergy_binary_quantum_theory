@@ -96,3 +96,13 @@ See `RELATIVE_FORM_RESOLVENT_AND_COUPLED_CONTRACTION_V1.md`.
 - The example has a deliberately weak geometric response: for bounded fields, the edge-load modulation is at most 0.4% relative to q0. It does not establish strong metric emergence.
 - Added an analytic scalar-multiplier solver for the `tau=0` metric minimizer and numerical coupled-map regression tests. Six checks are included; equivalent local executions verified KKT residual, normalization, weak nonuniformity, logarithmic sensitivity, the relative-form resolvent/supremum bounds for n=12,24,48, and convergence of two starts.
 - The previous `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md` estimate remains a valid but much coarser sufficient bound. The new relative-form theorem supersedes it for the metric-cycle setting.
+
+
+## Stability–heterogeneity trade-off — exact contrast theorem
+
+See `STABILITY_HETEROGENEITY_TRADEOFF_V1.md`.
+
+- Proved the exact optimizer contrast estimate `ell_max/ell_min <= sqrt(1+4 chi/q0)` for the separable `tau=0` metric functional.
+- Combined it with the certified field factor `q*=0.892983) and the global small-gain condition to show that this proof regime implies `ell_max/ell_min < 1.0035609`, i.e. less than approximately 0.3561% max-to-min edge-length contrast.
+- This is a limitation of the current sufficient contraction certificate and optimizer, not a proof that stronger coupling is unstable or has no stable fixed point.
+- The next proof target is a state-dependent/block Lyapunov estimate or a mesh-uniform sensitivity theorem for a smoothed (`tau>0`) optimizer.
