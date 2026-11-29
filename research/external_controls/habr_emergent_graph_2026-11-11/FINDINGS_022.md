@@ -55,7 +55,35 @@ The earlier record did not preserve a verifiable repository full name or file pa
 
 **Classification:** uniqueness of a linear projection under a specified inner product and kernel condition. It does not imply uniqueness of a nonlinear TSCO fixed point.
 
-### 1.5 Relational group-average projector
+### 1.5 Operator-first route-kernel/Sylvester theorem
+
+Historical source: `ROUTE_OPERATOR_KERNEL_SAFETY.md`, verified at commit `236c6e69bc802a5bfd94201a1a0d2e904229d45e` on `research/bcqg-core-candidate-v1` (blob SHA `39a21d209646c93da610bcbf9781edfb98cc1e9a`). Companion gate: `scripts/operator_route_kernel_safety_gate.py`; frozen result `verification_results/OPERATOR_ROUTE_KERNEL_SAFETY.json`.
+
+For the positive operator symbol
+
+\[
+A(p)=\sum_i B_i(p)^\dagger B_i(p)\ge0,
+\]
+
+the theorem proves
+
+\[
+\ker A=\bigcap_i\ker B_i,
+\qquad
+P_0(\partial_c A)P_0=0.
+\]
+
+This makes the Sylvester equation
+
+\[
+\sqrt A\,X_c+X_c\sqrt A=\partial_c A
+\]
+
+solvable even when \(A\) is singular. The finite gate reports 33 reached sectors, 25 momentum modes, 24 singular cases and maximum Sylvester residual \(1.76\times10^{-13}\).
+
+**Classification:** kernel compatibility and solvability of an operator-derivative equation on the frozen finite route support. The source explicitly notes that the Sylvester solution itself need not be unique inside the kernel. It is not a fixed-point theorem for \(\Psi=\mathcal T[\Psi]\).
+
+### 1.6 Relational group-average projector
 
 Prior project history records a finite construction
 [
@@ -67,7 +95,7 @@ and an isometry (V) with (V^\dagger V=I), (VV^\dagger=P_{\rm rel}).
 **Classification:** exact projector/isometry identities for a finite relational sector. Idempotence and range characterization do not by themselves establish uniqueness of a TSCO fixed point.
 
 
-### 1.6 q=2 causal-volume dimension fixed point
+### 1.7 q=2 causal-volume dimension fixed point
 
 Historical file: `Q2_DIMENSION3_FIXED_POINT_CLOSURE.md`.
 
@@ -83,7 +111,7 @@ The source explicitly limits the result to the asymptotic causal-volume exponent
 
 **Classification:** a unique asymptotic scalar exponent/fixed point of a specified recursion. This is a real fixed-point result, but it is not a fixed point of the article's TSCO map on graph/spinor/history states.
 
-### 1.7 BQG refinement-projector stability
+### 1.8 BQG refinement-projector stability
 
 Historical file: `BQG_REFINEMENT_PROJECTOR_STABILITY_THEOREM.md`, verified in branch `audit/rg-refinement-strict-20261110` (blob SHA `809f477ca9dc19c8d53e1e970e8f9618500b283f`).
 
