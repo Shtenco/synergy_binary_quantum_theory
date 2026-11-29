@@ -7,6 +7,7 @@ operations or its 63-dimensional Jacobian yet.
 """
 from dataclasses import dataclass
 from fractions import Fraction
+from math import isqrt
 
 
 def Q(x):
@@ -127,3 +128,44 @@ def interval_matvec(A, x):
         raise ValueError("incompatible matrix/vector")
     return [sum((as_interval(a)*as_interval(v)
                  for a, v in zip(row, x)), RI.point(0)) for row in A]
+
+
+def sqrt_fraction_bounds(value, bits=96):
+    """Return dyadic rational bounds enclosing sqrt(value), value >= 0."""
+    value = Q(value)
+    if value < 0 or bits < 1:
+        raise ValueError("require value >= 0 and bits >= 1")
+    scale = 1 << bits
+    scaled_floor = (value.numerator * scale * scale) // value.denominator
+    k = isqrt(scaled_floor)
+    lower = Fraction(k, scale)
+    if lower * lower == value:
+        return RI(lower, lower)
+    return RI(lower, Fraction(k + 1, scale))
+
+
+def sqrt_interval(value, bits=96):
+    """Monotone outward enclosure of sqrt for a nonnegative interval."""
+    value = as_interval(value)
+    if value.lo < 0:
+        raise ValueError("sqrt interval must be nonnegative")
+    lower = sqrt_fraction_bounds(value.lo, bits).lo
+    upper = sqrt_fraction_bounds(value.hi, bits).hi
+    return RI(lower, upper)
+
+
+def forcing_n16_enclosures(bits=96):
+    """Exact rational enclosures of 4*sin(2*pi*i/16), i=0,...,15.
+
+    Uses the algebraic identities for pi/8 and pi/4; no floating-point
+    trigonometric evaluation or rounded decimal forcing enters the result.
+    """
+    root2 = sqrt_fraction_bounds(Fraction(2), bits)
+    small = 2 * sqrt_interval(RI(Fraction(2)-root2.hi,
+                               Fraction(2)-root2.lo), bits)
+    large = 2 * sqrt_interval(RI(Fraction(2)+root2.lo,
+                               Fraction(2)+root2.hi), bits)
+    mid = 2 * root2
+    positive = [RI.point(0), small, mid, large, RI.point(4),
+                large, mid, small]
+    return positive + [ -x for x in positive ]
