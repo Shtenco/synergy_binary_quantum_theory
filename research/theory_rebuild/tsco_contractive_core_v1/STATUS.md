@@ -213,3 +213,18 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   yet been applied to the strongly coupled 16-cycle's unknown length box;
   therefore its actual resolvents remain uncertified. No 63-by-63 interval
   Jacobian or invariant contraction ball is claimed.
+
+
+## Logit-coordinate interval enclosure
+
+- Added exact rational Taylor/range-reduction enclosures for `exp` and
+  monotone enclosures for `tanh`.
+- Added interval softmax from the 15 independent log-ratio coordinates to
+  16 strictly positive edge-length intervals.
+- Added a direct bridge from logit boxes to interval cycle masses,
+  stiffness, and Laplacian.
+- Synthetic tests cover these transformations. Their execution is not
+  confirmed by CI in this update.
+- The actual n=16 fixed-point logit box is still not validated; hence its
+  two resolvents, 63-by-63 Jacobian, weighted contraction inequality, and
+  invariant-ball certificate remain open.
