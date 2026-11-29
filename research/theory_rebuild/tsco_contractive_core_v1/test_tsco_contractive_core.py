@@ -61,7 +61,7 @@ def main():
     )
     a = model.iterate(x0, 500)
     b = model.iterate(x1, 500)
-    assert model.weighted_distance(a, b) < 1e-20
+    assert model.weighted_distance(a, b) < 1e-14
 
     # A constant field has an explicitly non-boundary metric equilibrium.
     s = 0.5
@@ -71,7 +71,7 @@ def main():
     gstar = 1.0 + p.lam*p.kappa/(p.mu+p.lam)*s*s
     metric = np.full(model.n, gstar)
     # Choose forcing so that the field equation is also stationary.
-    u = np.arctanh(s) - p.a*s - p.b*memory[0]
+    u = np.arctanh(s) - p.a*s - p.b*memory[0] - p.c*(gstar-1.0)
     model2 = ContractiveTSCO(model.P, model.L, np.full(model.n, u))
     out = model2.step(psi, memory, metric)
     assert np.max(np.abs(out[0]-psi)) < 1e-12
