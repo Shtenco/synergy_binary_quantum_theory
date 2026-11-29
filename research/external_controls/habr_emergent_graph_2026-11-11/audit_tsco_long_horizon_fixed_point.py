@@ -53,7 +53,11 @@ def evolve(psi0, metric0, kernel, metric_resolvent, decay,
         b = psi0 + ALPHA_TIME * memory
         x = psi.copy()
         for _ in range(15):
-            x = 0.9 * x + 0.1 * (b + LAMBDA * DT * metric * x)
+            x_new = 0.9 * x + 0.1 * (b + LAMBDA * DT * metric * x)
+            inner_residual = np.linalg.norm(x_new - x)
+            x = x_new
+            if inner_residual < 1e-6:
+                break
         psi_new = np.tanh(x)
 
         safe = np.sign(psi_new) * np.clip(np.abs(psi_new), 1e-8, 10.0)
