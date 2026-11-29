@@ -54,7 +54,6 @@ def test_exact_forcing_enclosures_have_symmetry_and_special_values():
     assert values[4] == RI.point(4)
     assert values[8] == RI.point(0)
     assert values[12] == RI.point(-4)
-    for i in range(1, 8):
-        assert values[16-i].lo == -values[i].hi
-        assert values[16-i].hi == -values[i].lo
-    assert all(values[i].lo <= values[i+8].hi for i in range(8))
+    for i in range(8):
+        assert values[i+8].lo == -values[i].hi
+        assert values[i+8].hi == -values[i].lo
