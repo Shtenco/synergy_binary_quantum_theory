@@ -57,3 +57,36 @@ def test_exact_forcing_enclosures_have_symmetry_and_special_values():
     for i in range(8):
         assert values[i+8].lo == -values[i].hi
         assert values[i+8].hi == -values[i].lo
+
+
+def test_interval_inverse_encloses_every_diagonal_member():
+    from rational_interval_arithmetic import enclose_interval_matrix_inverse
+    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(0)],
+         [RI(0), RI(Fraction(199, 200), Fraction(201, 200))]]
+    result = enclose_interval_matrix_inverse(
+        A, [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
+    )
+    inv = result["inverse"]
+    assert inv[0][0].contains(Fraction(100, 99))
+    assert inv[0][0].contains(Fraction(100, 101))
+    assert inv[1][1].contains(Fraction(200, 199))
+    assert inv[1][1].contains(Fraction(200, 201))
+    assert inv[0][1] == RI.point(0)
+
+
+def test_interval_inverse_handles_small_off_diagonal_uncertainty():
+    from rational_interval_arithmetic import enclose_interval_matrix_inverse
+    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(-1, 100)],
+         [RI(-1, 100), RI(Fraction(99, 100), Fraction(101, 100))]]
+    result = enclose_interval_matrix_inverse(
+        A, [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
+    )
+    assert result["inverse"][0][0].contains(Fraction(1))
+    assert result["inverse"][0][1].contains(Fraction(0))
+    assert all(x.lo <= x.hi for row in result["inverse"] for x in row)
+
+
+def test_interval_inverse_rejects_large_defect():
+    from rational_interval_arithmetic import enclose_interval_matrix_inverse
+    with pytest.raises(ArithmeticError):
+        enclose_interval_matrix_inverse([[RI(2, 3)]], [[Fraction(1)]])
