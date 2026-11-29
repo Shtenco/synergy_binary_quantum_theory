@@ -184,3 +184,12 @@ and `test_rational_interval_arithmetic.py`.
   executed in this update.
 - Explicit limitation: no TSCO state box, resolvent enclosure, interval
   Jacobian, or local contraction certificate has yet been produced.
+
+
+- Extended the interval foundation with exact dyadic square-root enclosures and
+  algebraic interval values for the full forcing vector
+  `4 sin(2 pi i/16)`. The forcing enclosure uses nested radicals and symmetry,
+  not rounded floating-point sine samples.
+- The exact forcing-data gate is now covered in code. The state enclosure,
+  resolvent enclosures, full interval Jacobian, and contraction-ball inclusion
+  remain open.
