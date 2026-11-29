@@ -86,5 +86,5 @@ def main():
     print("constant_field_metric_equilibrium:", gstar)
 
 
-if __[0] == "__main__":
+if __name__ == "__main__":
     main()
