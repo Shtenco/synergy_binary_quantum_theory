@@ -50,3 +50,10 @@ These are comparison targets, not permission to silently replace the article's m
 - The public variation script inserts \(\mu_c=2/3\) and free-energy coefficients as inputs; its minimization does not independently derive that exponent.
 
 These findings are initial and do not substitute for the complete formula-by-formula audit.
+
+
+## TSCO theorem repair (2026-11-30)
+
+A separate finite-graph theorem is now archived in `TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md`. It proves a unique fixed point and geometric solver convergence for the proximal/implicit operator `T(X)=prox_{gamma Phi}(CX+f)` when the augmented finite-memory state is complete, `Phi` is proper lower-semicontinuous and strongly convex, and `||C|| < 1+gamma mu`. The dependency-free regression test is `test_tsco_repaired_theorem.py`.
+
+This is a rigorous repair, not a retroactive proof of the article's raw explicit TSCO. The raw operator still requires an identified finite-memory realization, verified graph-dependent norm bound, and proof that its actual meta-functional is strongly convex (or a replacement monotonicity argument). The physical unitary propagator and the contractive equilibrium solver are kept as distinct maps; a unitary map cannot be a strict contraction in the same Hilbert norm.
