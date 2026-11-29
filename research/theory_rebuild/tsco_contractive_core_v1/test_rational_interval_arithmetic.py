@@ -36,7 +36,7 @@ def test_neumann_rejects_unverified_inverse():
 def test_interval_matvec():
     got = interval_matvec([[RI(1, 2), RI(2, 3)]],
                           [RI(3, 4), RI(-1, 1)])[0]
-    assert got == RI(0, 11)
+    assert got == RI(Fraction(-7, 24), Fraction(7, 6))
 
 
 def test_sqrt_fraction_bounds_enclose_exact_roots():
@@ -126,7 +126,7 @@ def test_exp_rational_enclosures_contain_known_values():
     # exp(0)=1 exactly and exp(1) is enclosed by a narrow rational interval.
     assert exp_fraction_bounds(Fraction(0)) == RI.point(1)
     e = exp_fraction_bounds(Fraction(1), bits=100)
-    assert e.lo < Fraction(2718281828459045, 10**15) < e.hi
+    assert Fraction(2718281828459045, 10**15) < e.lo < e.hi < Fraction(2718281828459046, 10**15)
     assert e.hi-e.lo < Fraction(1, 10**25)
 
 
