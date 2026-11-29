@@ -21,25 +21,27 @@ u_i=4\sin(2\pi i/16),
 and theta=0.05 fixed. Set q0=0.01, and continue in chi using the preceding
 converged state as the initial state for the next parameter.
 
-| chi | Iterations | ell_max/ell_min | rho(J) |
-|---:|---:|---:|---:|
-| 0 | 203 | 1.0000 | 0.892857144221 |
-| 0.01 | 172 | 1.2761 | 0.892857144202 |
-| 0.03 | 175 | 1.6961 | 0.892857144527 |
-| 0.1 | 180 | 2.7089 | 0.892857145126 |
-| 0.3 | 181 | 4.5584 | 0.892857145594 |
-| 1 | 181 | 8.4405 | 0.892857145835 |
-| 3 | 177 | 14.9664 | 0.892857145808 |
-| 10 | 173 | 27.9290 | 0.892857145677 |
-| 30 | 168 | 49.0279 | 0.892857145597 |
-| 100 | 163 | 90.2602 | 0.892857145565 |
-| 300 | 157 | 156.6778 | 0.892857145554 |
-| 1000 | 151 | 284.1731 | 0.892857145543 |
+| chi | Iterations | ell_max/ell_min | rho(J) | rho(|J|) |
+|---:|---:|---:|---:|---:|
+| 0 | 203 | 1.0000 | 0.892857144221 | 0.8928607321 |
+| 0.01 | 172 | 1.2761 | 0.892857144202 | 0.8928711533 |
+| 0.03 | 175 | 1.6961 | 0.892857144527 | 0.8928835406 |
+| 0.1 | 180 | 2.7089 | 0.892857145126 | 0.8929035425 |
+| 0.3 | 181 | 4.5584 | 0.892857145594 | 0.8929233724 |
+| 1 | 181 | 8.4405 | 0.892857145835 | 0.8929430079 |
+| 3 | 177 | 14.9664 | 0.892857145808 | 0.8929557067 |
+| 10 | 173 | 27.9290 | 0.892857145677 | 0.8929640361 |
+| 30 | 168 | 49.0279 | 0.892857145597 | 0.8929680555 |
+| 100 | 163 | 90.2602 | 0.892857145565 | 0.8929704737 |
+| 300 | 157 | 156.6778 | 0.892857145554 | 0.8929718277 |
+| 1000 | 151 | 284.1731 | 0.892857145543 | 0.8929727312 |
 
 The continuation residuals were below 2.0e-13 in the log-ratio state
 coordinates. The table indicates no loss of local linear stability on this
 sampled branch, even while the metric contrast grows by more than two orders
-of magnitude. This is not a proof that no bifurcation occurs between samples
+of magnitude. The absolute-Jacobian Perron root also remains below one at all
+sampled points (the chi=0 matrix is reducible, so a strictly positive Perron
+weight is not asserted there). This is not a proof that no bifurcation occurs between samples
 or on another branch.
 
 ## Positive majorant at the reference point
