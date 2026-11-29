@@ -109,3 +109,60 @@ without evaluating sine in floating point.
 
 This closes only the forcing-data enclosure gate. It does not enclose the
 fixed point or any derivative.
+
+
+## Entrywise inverse enclosure, not merely nonsingularity
+
+The implementation now goes beyond the scalar Neumann norm check. Given
+an interval matrix family \\(A\\) and rational point preconditioner
+\\(R\\), form \\(D=I-RA\\) and the nonnegative rational matrix
+\\[
+B_{ij}=\\sup |D_{ij}|.
+\\]
+If \\(I-B\\) is a nonsingular M-matrix, certified here by an exact
+rational inverse with every entry nonnegative, then
+\\[
+|(I-D)^{-1}-I|\\leq(I-B)^{-1}B
+\\]
+entrywise. Consequently,
+\\[
+|A^{-1}-R|\\leq (I-B)^{-1}B|R|.
+\\]
+The code returns explicit rational intervals
+\\[
+A^{-1}_{ij}\\in
+[R_{ij}-\\Delta_{ij},R_{ij}+\\Delta_{ij}],
+\\quad
+\\Delta=(I-B)^{-1}B|R|.
+\\]
+This is a rigorous entrywise enclosure for every matrix in the input
+interval family. The M-matrix check is exact; it is stronger and more
+informative than merely reporting that a floating-point inverse exists.
+
+## Cycle-specific resolvent builder
+
+`cycle_laplacian_interval` constructs interval enclosures for dual masses,
+stiffness, and the reversible cycle Laplacian from strictly positive edge
+length intervals. `cycle_resolvent_interval_enclosures` then builds
+\\[
+A_P=I+\\sigma L,\\qquad
+A_R=I+\\eta(\\alpha L+mI)
+\\]
+and applies the entrywise inverse enclosure separately to both matrices.
+If the two rational preconditioners pass the M-matrix tests, the returned
+interval matrices rigorously enclose the two resolvents for all admissible
+length vectors represented by the supplied intervals.
+
+A four-cycle with exactly uniform rational edge lengths is included as an
+exact regression case: its resolvent preconditioners can be computed by
+rational Gauss-Jordan elimination, yielding zero defect intervals.
+
+## Precise boundary of the result
+
+The generic interval-resolvent machinery and its cycle assembly are now
+implemented. This does **not** mean the strongly coupled n=16 TSCO
+resolvents have been certified: no interval box for the 16 edge lengths
+around the computed fixed point has yet been constructed, and no rational
+preconditioners for that box have yet passed the M-matrix checks. The
+next task is to construct that state/length box and produce the two
+actual 16-by-16 resolvent enclosures.
