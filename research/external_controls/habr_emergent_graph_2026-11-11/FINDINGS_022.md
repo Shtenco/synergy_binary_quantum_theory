@@ -85,7 +85,7 @@ The source explicitly limits the result to the asymptotic causal-volume exponent
 
 ### 1.7 BQG refinement-projector stability
 
-Historical file: `BQG_REFINEMENT_PROJECTOR_STABILITY_THEOREM.md`.
+Historical file: `BQG_REFINEMENT_PROJECTOR_STABILITY_THEOREM.md`, verified in branch `audit/rg-refinement-strict-20261110` (blob SHA `809f477ca9dc19c8d53e1e970e8f9618500b283f`).
 
 For finite-dimensional positive master operators (M_d,M_{d+1}), an isometric embedding (iota_d), and physical projectors (P_d=\mathbf1_{\{0\}}(M_d)), the theorem bounds
 [
@@ -101,7 +101,7 @@ Under coherent embeddings and summable residual-to-gap bounds, it states that th
 ## 2. Branch and commit search performed in this pass
 
 - The active Habr audit branch head is still `7e81d2cc470eff2334910283f161c76b75f238d6`.
-- The BQG branch search surfaced `research/bqg-qfi-q2-emergent-graph-audit-20261118`. Its current tree has 54 entries; no path matches TSCO, self-consistency, fixed point, Habr, or small-world naming. Its three visible commits culminate in `43506dbae891cb9037f1987befc3e31c90c4a311` and concern the joint Gauss/singlet-edge quotient.
+- The repository's paginated branch listing returned 279 branch heads across three pages. In addition to the active Habr audit branch, recursive trees were inspected for `research/operator-micro-dynamics`, `research/physical-scalar-kernel-dynamics`, `research/physical-history-causality-20261112`, `research/consolidated-bqg-audit-20261111`, `research/canonical-frontier-v2`, `research/bcqg-core-candidate-v1`, `audit/bqg-independent-proof-20261108`, `audit/bqg-evidence-map-2026-11-07`, `integration/bqg-proof-index-mirror-spectral-20261119`, `audit/physicalization-truth-v3`, and `audit/rg-refinement-strict-20261110`. These trees expose several rigorous but differently scoped uniqueness theorems (Hermitian projection, charged-volume ansatz, refinement-projector limit, q=2 scalar dimension recursion); no TSCO-specific source was identified in those inspected trees. This is still not a full content scan of all 279 branch histories or deleted refs.
 - Commit search for TSCO in `Shtenco/synergy_binary_quantum_theory` returned only the two commits adding the current public-source TSCO audit on 2026-11-30. Search for the phrase `self consistency` did not surface a prior TSCO theorem.
 - The old repository path `Shtenco/binary_quantum_theory` responds with GitHub's “Moved Permanently” notice pointing to repository id `1293271223`; the canonical repository used for this audit is `Shtenco/synergy_binary_quantum_theory`.
 
