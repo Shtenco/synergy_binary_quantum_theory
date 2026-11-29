@@ -76,6 +76,64 @@ outer updates. This is local attraction, but it is weak: the slowest mode is clo
 
 The result is numerical, based on a floating-point eigensolve. A formal stability theorem would require a certified eigenvalue enclosure and a neighborhood on which the same smooth branch remains active.
 
+## 4A. State-dependent weighted-norm contraction certificate
+
+A stronger local estimate is available than the raw spectral-radius calculation. Restrict to the absorbing metric manifold \(g=0.5\mathbf1\), and consider a neighborhood in which every output field coordinate remains in
+
+\[
+-0.65\le\psi_i\le-0.45.
+\]
+
+This box contains the computed candidate fixed point. On this box,
+
+\[
+D_{\max}=\max(1-\psi_i^2)=1-0.45^2=0.7975,
+\]
+\[
+F'_{\max}=0.9-0.15(0.45)^2=0.869625,
+\qquad \|P+\operatorname{diag}F'(\psi)\|_\infty\le1.869625.
+\]
+
+For \(T=30000\), the source time grid gives \(r=0.9975030392694\). At \(g=0.5\), the inner-loop constants are
+
+\[
+C=0.2059340302510,\quad
+B=1.000125015627,\quad
+H=0.7941652404040.
+\]
+
+The resulting positive comparison matrix is
+
+\[
+K_{\rm box}=
+\begin{pmatrix}
+0.16423239&0.19000403\\
+0.00153143&0.99927479
+\end{pmatrix},
+\qquad
+\rho(K_{\rm box})=0.9996230995<1.
+\]
+
+A positive Perron weight is \(w=(1,4.39669987)\). Thus the weighted max norm
+
+\[
+\|(\delta\psi,\delta I)\|_w
+=\max\left\{\|\delta\psi\|_\infty,
+\frac{\|\delta I\|_\infty}{4.39669987}\right\}
+\]
+
+has a local Lipschitz bound \(q\le0.999624\) on this smooth branch.
+
+For the computed candidate, the weighted one-step residual is approximately \(9.45\times10^{-13}\). A radius \(R=10^{-8}\) satisfies
+
+\[
+\varepsilon+qR\approx9.99718\times10^{-9}<R.
+\]
+
+The field-output perturbation bound on this ball is \(1.254\times10^{-8}\), far smaller than the candidate's minimum distance (about \(1.90\times10^{-2}\)) to the field-box boundary. The inner stopping residual at the candidate is about \(2.61\times10^{-2}\), so the \(m=15\) branch has a large margin over the \(10^{-6}\) stopping threshold. The metric projection is also strictly on its lower branch.
+
+This is a concrete local Banach-ball certificate candidate for the reduced \(2N\) map. The numerical residual, matrix entries, and eigenvalue have not yet been enclosed with rigorous interval arithmetic; therefore this should be treated as a computer-assisted numerical certificate, not yet as a machine-verified theorem. It does, however, reduce the remaining proof task to interval verification of a small set of explicit inequalities.
+
 ## 5. Same-forcing initial-condition tests
 
 To separate initial-condition dependence from forcing dependence, all runs below use the **same** graph, kernel, \(\psi_0\), and model parameters. Only the initial dynamical state \((\psi_{\rm init},I_{\rm init},g_{\rm init})\) is changed.
