@@ -30,3 +30,12 @@ This is a replacement theory branch, not a source-compatible patch.
 - Transferred the \(O(h^2)\) one-step defect to an \(O(h^2)\) stationary-state error via the uniform TSCO contraction.
 - Added manufactured-solution regression for 16–256 vertices; observed error ratios approach four.
 - Retained explicit regularity assumptions and the limitation that the target circle is prescribed.
+
+
+## 2026-11-30 — internal metric selection
+
+- Added a candidate variational metric-selection functional on a fixed cycle with fixed total length.
+- Proved strict convexity, existence of a positive minimizer, uniqueness, and the KKT system.
+- Derived a field-to-metric Lipschitz estimate on a common positive-floor region.
+- Added a finite-dimensional SciPy solver and five regression checks, including the correct reflection action on oriented cycle edges.
+- Explicitly marked the functional as a modeling ansatz; no coupled TSCO–geometry theorem or emergent continuum limit is claimed.
