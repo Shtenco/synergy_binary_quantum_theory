@@ -43,7 +43,7 @@ For a field `psi in [-1,1]^n`, define edge differences
 ```
 with cyclic indexing, and positive edge loads
 ```math
-q_i(psi) = q_0 + (D psi)_i^2,   q_0>0.
+q_i(psi) = q_0 + chi (D psi)_i^2,   q_0>0, chi>=0.
 ```
 
 For parameters `theta>0` and `tau>=0`, define
@@ -61,7 +61,7 @@ Interpretation:
 - The cyclic quadratic term penalizes abrupt edge-length variation.
 - The normalization `sum ell_i=1` removes the overall scale degree of freedom.
 
-The parameters and the functional are modeling choices. In particular, the barrier and smoothing term are not derived from the original TSCO equations. Any physical interpretation requires independent justification and calibration.
+The parameter chi controls field-to-metric feedback; the implementation defaults to chi=1. The parameters and the functional are modeling choices. In particular, the barrier and smoothing term are not derived from the original TSCO equations. Any physical interpretation requires independent justification and calibration.
 
 ## 4. Theorem: unique positive metric for every fixed field
 
@@ -104,12 +104,12 @@ Suppose the two selected minimizers for fields `psi,phi in [-1,1]^n` both lie in
 The difference of the length-gradients at a common `ell in Delta_n^delta` therefore obeys
 ```math
 ||grad_ell G(ell;psi)-grad_ell G(ell;phi)||_2
- <= 4 delta^{-2} ||psi-phi||_2.
+ <= 4 chi delta^{-2} ||psi-phi||_2.
 ```
 The variational inequalities for the two minimizers, combined with `theta`-strong monotonicity, give
 ```math
 ||ell^*(psi)-ell^*(phi)||_2
- <= 4/(theta delta^2) ||psi-phi||_2.
+ <= 4 chi/(theta delta^2) ||psi-phi||_2.
 ```
 This is a conditional Lipschitz estimate: it is uniform only while both minimizers stay above the same positive floor `delta`. No n-uniform estimate is claimed.
 
@@ -150,7 +150,7 @@ Not established:
 - compactness or convergence as n tends to infinity;
 - topology selection, embedding, dimension, curvature, Lorentzian signature, Einstein equations, or quantum dynamics.
 
-The next proof gate is to couple the unique metric minimizer to the contractive field map and derive a small-gain/block-contraction condition. The field contraction alone is insufficient: the dependence of the field map on `ell` must be bounded explicitly.
+The coupled small-gain condition and its current conservative constants are derived in `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md`. The field contraction alone is insufficient: the dependence of the field map on `ell` must be bounded explicitly.
 
 ## 9. Literature context
 
