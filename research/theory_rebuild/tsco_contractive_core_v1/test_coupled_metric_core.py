@@ -113,6 +113,22 @@ def test_relative_form_resolvent_bound():
             )
 
 
+def test_exact_metric_contrast_bound():
+    rng = np.random.default_rng(20261130)
+    for n, q0, chi, theta in (
+        (7, 0.2, 3.0, 0.01),
+        (19, 2.0, 1.0, 0.05),
+        (41, 1000.0, 1.0, 0.05),
+    ):
+        psi = rng.uniform(-1.0, 1.0, size=n)
+        ell = select_separable_metric(
+            psi, q0=q0, chi=chi, theta=theta
+        )
+        contrast = float(ell.max() / ell.min())
+        bound = np.sqrt(1.0 + 4.0 * chi / q0)
+        assert contrast <= bound + 2e-11
+
+
 if __name__ == "__main__":
     for test in (
         test_separable_metric_positive_normalized_and_kkt,
@@ -120,6 +136,7 @@ if __name__ == "__main__":
         test_nonconstant_field_selects_nonuniform_metric,
         test_logarithmic_sensitivity_bound,
         test_relative_form_resolvent_bound,
+        test_exact_metric_contrast_bound,
         test_two_joint_trajectories_converge_together,
     ):
         test()
