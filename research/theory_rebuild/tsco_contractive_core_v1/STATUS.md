@@ -145,3 +145,15 @@ See `STRUCTURAL_JACOBIAN_MODE_ANALYSIS_V1.md`.
 - The complete dominant eigenvalue is approximately 0.89285714567669, shifted from 25/28 by about 2.82e-9 in this instance.
 - Added `jacobian_mode_decomposition.py` and `test_jacobian_mode_decomposition.py`.
 - This is a local numerical modal interpretation, not a parameter-uniform stability theorem.
+
+
+## Strong-coupling continuation and positive Jacobian majorant
+
+See `STRONG_COUPLING_CONTINUATION_AND_POSITIVE_MAJORANT_V1.md`.
+
+- Continued the stationary branch at n=16, q0=0.01, theta=0.05, forcing u_i=4 sin(2 pi i/16), over chi=0 through 1000, seeding each solve from the preceding state.
+- Across the sampled branch, the metric contrast grows from 1 to approximately 284.17 while the analytic-Jacobian spectral radius remains approximately 0.892857145.
+- At chi=10, the entrywise absolute Jacobian has numerical Perron radius approximately 0.8929640361, below one. Its positive Perron vector gives a weighted infinity-norm bound with the same value.
+- The dominant eigenvector remains almost entirely in the metric-response block and aligned with its constant spatial mode.
+- Added strong_coupling_continuation.py and test_strong_coupling_continuation.py.
+- This is still floating-point evidence. The next rigorous step is an interval enclosure of a neighborhood Jacobian using a rational positive weight vector, together with interval Newton/Krawczyk validation of the fixed point.
