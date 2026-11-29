@@ -25,7 +25,39 @@ It is a closed complex-linear subspace. Therefore:
 
 Thus a unitary complex-linear TSCO cannot have exactly one nonzero fixed vector. At best, it can have a one-dimensional fixed eigenspace and hence one fixed ray after quotienting global phase. The article does not define this quotient or show that the fixed eigenspace is one-dimensional.
 
-## 2. Unitarity forbids contraction and asymptotic attraction
+## 2. The stronger phase-symmetry obstruction (nonlinear case)
+
+The obstruction does not require linearity or unitarity if the intended TSCO respects global phase.
+
+Assume the unspecified meta-functional is phase invariant,
+
+\[
+\mathcal M[e^{i\theta}\Psi]=\mathcal M[\Psi],
+\]
+
+and the graph, link matrices and memory kernel do not depend on the global phase. The local and history terms are then U(1)-equivariant. By the chain rule for the Wirtinger derivative, phase invariance also gives
+
+\[
+\frac{\delta\mathcal M}{\delta\Psi^*}
+[e^{i\theta}\Psi]
+=
+e^{i\theta}
+\frac{\delta\mathcal M}{\delta\Psi^*}[\Psi].
+\]
+
+Consequently
+
+\[
+\mathcal T[e^{i\theta}\Psi]
+=
+e^{i\theta}\mathcal T[\Psi].
+\]
+
+If a nonzero \(\Psi_*\) satisfies \(\mathcal T[\Psi_*]=\Psi_*\), then every \(e^{i\theta}\Psi_*\) is also a fixed point. Thus **exact-vector uniqueness fails for any phase-equivariant TSCO**, including nonlinear TSCO maps. A unique physical ray may still exist after quotienting by global U(1), but the article must define that quotient and prove uniqueness on it.
+
+This is the more general statement relevant to a variational/meta term. The article does not explicitly state phase invariance of \(\mathcal M\), so the conclusion is conditional on that natural symmetry rather than an unconditional assertion about every possible choice of the missing functional.
+
+## 3. Unitarity forbids contraction and asymptotic attraction
 
 For all x,y∈H,
 
@@ -43,7 +75,7 @@ Lyapunov stability (small perturbations remain small) can hold for a unitary map
 
 The repaired proximal theorem is compatible with physical unitarity only because it assigns contraction to a distinct equilibrium solver, not to the unitary time-step map itself.
 
-## 3. Explicit K=6 graph counterexample within the displayed operator class
+## 4. Explicit K=6 graph counterexample within the displayed operator class
 
 Take the finite 6-regular graph on \(V=\mathbb Z_{10}\) with local neighbors
 
@@ -68,7 +100,7 @@ which has complex dimension two. In particular, two independent constant spinors
 
 The example uses a degenerate choice of unused channel matrices. That is intentional: the article states no lower bound, nondegeneracy condition, or normalization rule that excludes it. If the intended model requires every local and nonlocal channel to be active, those conditions must be written down and used in a new theorem.
 
-## 4. Why the article's displayed formula does not define a unique map
+## 5. Why the article's displayed formula does not define a unique map
 
 The article specifies only a schematic decomposition
 
@@ -88,7 +120,7 @@ with \(\mathcal T_{meta}\) involving an unspecified functional \(\mathcal M[\Psi
 
 Different admissible choices produce different fixed-point sets. A uniqueness claim cannot be deduced from the displayed schematic expression alone.
 
-## 5. Minimum repair needed for a valid theorem
+## 6. Minimum repair needed for a valid theorem
 
 The author must choose one of two mathematically distinct claims.
 
@@ -106,7 +138,7 @@ Specify U, prove unitarity, define the physical state space modulo global phase 
 
 Define a distinct map T on a complete state/history space, prove it is a self-map, and establish a strict contraction or a valid strong-monotonicity/convexity alternative. Do not call T the unitary physical time step. The proximal theorem already supplies one precise sufficient construction, but equivalence to the article's raw operator remains to be proved.
 
-## 6. Verdict
+## 7. Verdict
 
 - Unique nonzero fixed vector + complex-linear unitary update: **NO-GO**, unless uniqueness is weakened to a unique ray/quotient class.
 - Unitary update + asymptotic attraction: **NO-GO**.
