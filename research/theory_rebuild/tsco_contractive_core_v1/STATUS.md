@@ -119,3 +119,17 @@ See `STRONG_NONUNIFORM_LOCAL_STABILITY_STUDY_V1.md`.
 - Three independent random initial states numerically reach the same state to approximately `1e-14` in the local exploratory run.
 - Added `strong_coupling_local_jacobian.py` and `test_strong_coupling_regime.py`.
 - This is numerical evidence only. No global uniqueness or rigorous local stability theorem is claimed. The next proof gate is an analytic derivative plus a certified Lyapunov/spectral bound.
+
+
+## Strong-coupling analytic Jacobian and Lyapunov diagnostic
+
+See `ANALYTIC_JACOBIAN_AND_LYAPUNOV_V1.md`.
+
+- Derived the exact Fréchet derivative of the separable metric optimizer, including the common KKT multiplier required by the fixed-length constraint.
+- Derived the metric-dependent cycle Laplacian derivative and exact resolvent identities for both field kernels.
+- Combined these expressions into the full analytic Jacobian in simplex log-ratio coordinates.
+- For the previously studied strong-coupling point, the analytic Jacobian has numerical spectral radius approximately 0.89285714567669.
+- Analytic and centered finite-difference Jacobians agree to relative Frobenius discrepancy approximately 1.67e-9.
+- A floating-point discrete Lyapunov solve gives positive-definite H with eigenvalue range approximately [1, 285.587] and residual norm approximately 1.71e-12.
+- Added `analytic_coupled_jacobian.py` and `test_analytic_coupled_jacobian.py`.
+- Explicit limitation: this is not yet a rigorous local-stability proof; interval fixed-point/Jacobian/Lyapunov enclosures are still required.
