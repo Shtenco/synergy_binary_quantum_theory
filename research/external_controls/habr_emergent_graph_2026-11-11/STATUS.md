@@ -36,7 +36,7 @@
 - TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md — rigorous finite-dimensional proximal TSCO existence/uniqueness theorem under explicit hypotheses.
 - FINDINGS_020.md — scope and theorem audit; explicitly does not promote the raw article operator to proved.
 - FINDINGS_021.md and audit_public_tsco_iteration.py — source-level audit of public tsco.py / tsco_6.py and fixed-point search scripts; 15-step residual, post-tanh mismatch, time-grid quadrature error, graph-ensemble mismatch, and zero-objective fallback are documented.- FINDINGS_022.md — historical BQG uniqueness-claim crosswalk: scalar variational minimum, conditional binary/HDA chain, S4 multiplicity/no-go, Hermitian projection, q=2 causal-volume fixed point, and BQG refinement-projector limit are distinguished from raw TSCO fixed-point uniqueness.
-- FINDINGS_023.md and audit_tsco_unitary_nonuniqueness.py — exact unitary fixed-space obstruction, K=6 cyclic-shift counterexample, and norm-preservation regression; local execution PASS.\n- test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
+- FINDINGS_023.md and audit_tsco_unitary_nonuniqueness.py — exact unitary fixed-space obstruction, nonlinear U(1)-equivariance phase-orbit obstruction, K=6 cyclic-shift counterexample, and norm-preservation regression; local execution PASS.\n- test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
 
