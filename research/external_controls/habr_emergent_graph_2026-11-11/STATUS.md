@@ -1,4 +1,4 @@
-# Audit status — 2026-11-11
+# Audit status — 2026-11-30
 
 ## Branch isolation
 
@@ -18,6 +18,8 @@
 - FINDINGS_002.md — N provenance conflicts, constants/code mismatch, strange-quark mismatch, fitting protocol.
 - FINDINGS_003.md — all 380 JSON mass-ratio rows, teta inversion, formula-string parser audit, dependence structure.
 - FINDINGS_004.md — neutron lifetime comparison against PDG 2026.
+- FINDINGS_005.md — finite graph zeta identities, TSCO, current, unitarity, metric, mass scaling.
+- FINDINGS_006.md — independent recalculation of all 82 code targets at four N conventions and LOO.
 - FINDINGS_007.md — matrix-version drift, 70×6 vs 55×6 vs 30×6, duplicate rows, and LLL implementation status.
 - FINDINGS_008.md — full algebraic audit of the spectral-zeta derivation, including zero-mode subtraction and the dropped p factor.
 - FINDINGS_009.md and simulate_smallworld_scaling.py — initial small-size simulation; its ln^(-2) spectral-gap interpretation is explicitly withdrawn by the larger control.
@@ -31,10 +33,11 @@
 - FINDINGS_017.md and exact_bernoulli_gap.py — exact independent Bernoulli shortcut sampling, 190 graph realizations for L=8…40, decreasing finite-sample CV of the spectral gap; positive limiting gap remains unproved.
 - FINDINGS_018.md — positive Gram tensors cannot yield Lorentzian signature; generic SL(2,C) links do not preserve the displayed Hermitian current; macroscopic shortcuts obstruct an automatic local continuum limit.
 - FINDINGS_019.md and audit_integer_kernel_full_matrices.py — exact SNF/saturated kernels for complete 69×6 and 70×6 matrices, 127 LLL vectors directly verified; source-style primitive kernels have indices 2^179 and 2^180.
-- FINDINGS_005.md — finite graph zeta identities, TSCO, current, unitarity, metric, mass scaling.
-- FINDINGS_006.md — independent recalculation of all 82 code targets at four N conventions and LOO.
+- TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md — rigorous finite-dimensional proximal TSCO existence/uniqueness theorem under explicit hypotheses.
+- FINDINGS_020.md — scope and theorem audit; explicitly does not promote the raw article operator to proved.
+- test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
-## Confirmed initial quantitative checks
+## Confirmed quantitative checks
 
 - Geometric resonance at K=6: lnN=280.1115142805333; N=4.4759473527207435e121.
 - Article's 3D inverse-square lattice sum diverges; finite cube partial sums grow from 14.6667 at radius 1 to 183.0091 at radius 12.
@@ -47,8 +50,9 @@
 - All 380 teta values are model/experimental, opposite to the article prose definition experimental/model.
 - Literal standard-precedence parsing of JSON formula strings: 378 parse, 37 do not reproduce stored model_value, 2 fail parsing.
 - Current PDG 2026 neutron mean life is 878.3±0.4 s; the article's prediction is around 879.8–880.0 s depending on N convention.
+- Repaired proximal TSCO scalar regression: PASS; q=0.47619047619, unitary-phase input q=0.595238095238, x*=-2.27272727273.
 
-## Work still open — do not declare final verdict
+## Open gates — no complete-theory verdict
 
 1. Reproduce all 82 constants exactly by executing a frozen copy of the source script at each declared N; compare article, JSON, and code outputs row by row.
 2. Independently source and validate every experimental reference value, uncertainty, renormalization scheme, and measurement method.
@@ -57,8 +61,9 @@
 5. Reproduce the variation functional's grid scan, continuous stationary point, second derivative, parameter sensitivity, and alternative exponents.
 6. Specify and simulate the exact random graph ensemble; compute finite-graph Laplacian spectra, heat traces, zeta functions, spectral dimensions, and graph distances over size sweeps.
 7. Extend exact-Bernoulli graph runs to larger L and seeds, report solver residuals, and derive concentration bounds before asserting an asymptotic gap.
-8. Prove or refute TSCO existence/uniqueness, local continuity, unitarity, continuum limit, metric signature, and particle interpretation; resolve the positive-Gram no-go and the nonlocal continuum scaling.
-8. Build a source-backed particle-level mass dataset with covariance, scheme/scale, and preregistered held-out species; replace ratio-row statistics with rank-aware likelihoods.
-9. Only then compare the surviving mechanism with BQG's binary-edge / Regge / causal-slab construction.
+8. Identify the article's raw TSCO with a concrete finite-memory operator; verify its graph-dependent norm and variational convexity. The repaired proximal theorem is proved, but the raw article operator is still not.
+9. Prove or refute discrete current conservation, continuum convergence, metric nondegeneracy, Lorentzian signature, and particle interpretation.
+10. Build a source-backed particle-level mass dataset with covariance, scheme/scale, and preregistered held-out species; replace ratio-row statistics with rank-aware likelihoods.
+11. Only then compare the surviving mechanism with BQG's binary-edge / Regge / causal-slab construction.
 
-All findings are provisional, claim-specific, and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued.
+All findings are claim-specific and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued.
