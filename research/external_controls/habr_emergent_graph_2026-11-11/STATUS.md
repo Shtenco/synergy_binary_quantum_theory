@@ -5,7 +5,7 @@
 - Repository: Shtenco/synergy_binary_quantum_theory
 - Branch: audit/habr-emergent-graph-independent-control-20261111
 - Base: main
-- No audit artifacts remain on canonical main. A transient FINDINGS_013.md add/delete pair was accidentally committed to main and then reverted; the net main tree is unchanged, but its commit history contains those two no-op-content commits.
+- No audit artifacts remain on canonical main. A transient FINDINGS_013.md add/delete pair was accidentally committed to main and then reverted. During this update, two TSCO source-audit files were also briefly created on main, then deleted and recreated on this audit branch. The current main tree has none of these audit artifacts; its history records the add/delete commits.
 
 ## Artifacts committed
 
