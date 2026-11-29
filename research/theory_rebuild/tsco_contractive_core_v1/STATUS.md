@@ -106,3 +106,16 @@ See `STABILITY_HETEROGENEITY_TRADEOFF_V1.md`.
 - Combined it with the certified field factor `q*=0.892983) and the global small-gain condition to show that this proof regime implies `ell_max/ell_min < 1.0035609`, i.e. less than approximately 0.3561% max-to-min edge-length contrast.
 - This is a limitation of the current sufficient contraction certificate and optimizer, not a proof that stronger coupling is unstable or has no stable fixed point.
 - The next proof target is a state-dependent/block Lyapunov estimate or a mesh-uniform sensitivity theorem for a smoothed (`tau>0`) optimizer.
+
+
+## Strongly nonuniform coupled fixed point — local numerical study
+
+See `STRONG_NONUNIFORM_LOCAL_STABILITY_STUDY_V1.md`.
+
+- Tested the unchanged coupled finite-cycle equations at `n=16, q0=0.01, chi=10, theta=0.05`, with fixed forcing `u_i=4 sin(2 pi i/16)`.
+- The iteration reaches a stationary state with edge-length contrast `ell_max/ell_min ≈ 27.92897`.
+- The global small-gain theorem does not apply: `60 chi/q0 = 60000), far above the certified margin.
+- In simplex log-ratio coordinates, a centered finite-difference Jacobian gives numerical spectral radius `≈0.8928571457`; values are stable across finite-difference steps from `2e-5` to `1e-6`.
+- Three independent random initial states numerically reach the same state to approximately `1e-14` in the local exploratory run.
+- Added `strong_coupling_local_jacobian.py` and `test_strong_coupling_regime.py`.
+- This is numerical evidence only. No global uniqueness or rigorous local stability theorem is claimed. The next proof gate is an analytic derivative plus a certified Lyapunov/spectral bound.
