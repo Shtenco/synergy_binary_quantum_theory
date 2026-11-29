@@ -89,3 +89,23 @@ The next implementation gate is a validated enclosure of the center state
 and the two resolvents. The trigonometric forcing should be enclosed exactly
 before using the state solver; otherwise a certificate would apply only to
 rounded forcing data, not to the stated model.
+
+
+## Exact forcing enclosure for the 16-cycle
+
+The prescribed forcing is not inserted as rounded binary64 samples. The
+identities
+\\[
+4\\sin(\\pi/8)=2\\sqrt{2-\\sqrt2},\\quad
+4\\sin(\\pi/4)=2\\sqrt2,\\quad
+4\\sin(3\\pi/8)=2\\sqrt{2+\\sqrt2}
+\\]
+and reflection/half-period symmetries reduce all 16 entries to rational
+interval enclosures of nested square roots. The helper
+`forcing_n16_enclosures(bits=96)` computes dyadic outward bounds using
+integer square roots and exact rational arithmetic. Thus the forcing vector
+for the stated n=16 example can be represented by exact rational intervals
+without evaluating sine in floating point.
+
+This closes only the forcing-data enclosure gate. It does not enclose the
+fixed point or any derivative.
