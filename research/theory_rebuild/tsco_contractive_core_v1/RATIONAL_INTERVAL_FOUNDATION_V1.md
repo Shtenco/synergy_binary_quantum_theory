@@ -1,0 +1,91 @@
+# Rational interval foundation for the TSCO neighborhood proof
+
+## Scope
+
+This step adds exact rational interval arithmetic for finite-dimensional
+matrix expressions and a verified inverse test based on a rational
+preconditioner. It is infrastructure, not yet the requested interval
+certificate for the strongly coupled TSCO fixed point.
+
+The implementation uses `fractions.Fraction` endpoints. Addition,
+subtraction, multiplication, squaring, and reciprocal operations are exact;
+there is no floating-point rounding in these operations.
+
+## Verified inverse lemma
+
+Let \\(A\\) range over a square interval matrix family and let \\(R\\)
+be a fixed rational matrix. Form the interval matrix
+\\[
+E=I-RA.
+\\]
+If exact interval arithmetic proves
+\\[
+\\sup_{A}\\|I-RA\\|_\\infty\\leq\\eta<1,
+\\]
+then every matrix in the family is nonsingular. Indeed, for every such
+matrix, \\(RA=I-E\\), and the Neumann series gives
+\\[
+(RA)^{-1}=\\sum_{k=0}^\\infty E^k,
+\\qquad
+\\|(RA)^{-1}\\|_\\infty\\leq(1-\\eta)^{-1}.
+\\]
+Since \\(RA\\) is nonsingular and square, both \\(R\\) and \\(A\\)
+are nonsingular. In applications, choose \\(R\\) as a rational
+approximation to the inverse of the midpoint matrix. The check itself is
+exact and applies uniformly to the entire interval family.
+
+This is useful for enclosing the resolvents
+\\[
+P(\\ell)=(I+\\sigma L(\\ell))^{-1},\\qquad
+R(\\ell)=[I+\\eta(\\alpha L(\\ell)+mI)]^{-1},
+\\]
+and for validating linear systems in the interval Jacobian calculation.
+It does not by itself bound the nonlinear derivative: interval enclosures
+for the entries of \\(L(\\ell)\\), the state, and all derivative blocks
+are still required.
+
+## Exact rational enclosure route for the coupled map
+
+The state has dimension \\(4n-1=63\\) at \\(n=16\\), in coordinates
+\\((\\psi,I,g,z)\\), with \\(z_i=\\log(\\ell_i/\\ell_n)\\).
+A rigorous certificate must proceed in this order:
+
+1. Enclose the forcing values \\(4\\sin(2\\pi i/16)\\) by rational
+   intervals. Values at quarter-turns are exact; the remaining values need
+   a certified algebraic enclosure for \\(\\sqrt2\\).
+2. Enclose a candidate center state and prove a fixed-point inclusion
+   (interval Newton/Krawczyk or a validated contraction ball).
+3. Convert the coordinate ball into positive length intervals using
+   a validated exponential/softmax enclosure. Prove \\(\\ell_i>0\\)
+   throughout the ball.
+4. Build interval enclosures for mass, stiffness, \\(L\\), and the
+   resolvents. Use the preconditioned Neumann lemma above to certify
+   inverse systems; do not treat a floating-point matrix inverse as exact.
+5. Propagate the analytic block derivative formulas through interval
+   arithmetic, including the KKT multiplier derivative for the optimizer.
+6. With the already chosen positive rational weight vector \\(w\\),
+   prove every row inequality
+   \\[
+   \\sum_j (C_{ij}+E_{ij})w_j\\leq 0.95w_i.
+   \\]
+7. Enclose the center residual and verify the self-map condition
+   \\(\\varepsilon+0.95r\\leq r\\).
+
+Only after all seven checks pass may the local Banach theorem be applied
+to the actual strongly coupled TSCO map.
+
+## Current status and explicit non-claims
+
+- Exact rational interval primitives and a Neumann inverse verifier are
+  implemented.
+- Synthetic tests exercise interval arithmetic and the inverse criterion.
+- No certified interval enclosure of the TSCO fixed point has been
+  computed.
+- No interval enclosure of the 63-by-63 Jacobian or its variation over a
+  ball has been computed.
+- No local contraction claim for the strongly coupled example is made.
+
+The next implementation gate is a validated enclosure of the center state
+and the two resolvents. The trigonometric forcing should be enclosed exactly
+before using the state solver; otherwise a certificate would apply only to
+rounded forcing data, not to the stated model.
