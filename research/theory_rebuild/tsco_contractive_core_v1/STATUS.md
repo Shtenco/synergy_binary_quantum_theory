@@ -66,5 +66,16 @@ See `VARIATIONAL_METRIC_SELECTION_V1.md`.
 - Proved existence, strict positivity, uniqueness, and the KKT equations for every finite cycle and every bounded field.
 - Proved `theta`-strong convexity and a conditional Lipschitz estimate for the selected metric when both minimizers stay above a common positive edge-length floor.
 - Proved uniform field selects the uniform cycle metric; uniqueness gives equivariance under cyclic shifts and reflections.
-- Added a SciPy implementation and regression tests. Local execution of the five checks passed: positivity/normalization/KKT, constant-field uniformity, rotation equivariance, correctly indexed reflection equivariance, and KKT stationarity.
+- Added a SciPy implementation with tunable field-coupling parameter `chi` and regression tests. Local execution of the six checks passed: positivity/normalization/KKT, constant-field uniformity, zero-coupling uniformity, rotation equivariance, correctly indexed reflection equivariance, and KKT stationarity.
 - This is a proposed variational ansatz, not derived from the original TSCO equations. It does not yet prove coupled field–geometry contraction, an n-uniform lower edge bound, or a continuum limit with internally selected geometry.
+
+
+## Coupled field–geometry small-gain theorem
+
+See `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md`.
+
+- Defined the coupled map `(X,ell) -> (T_ell(X), M_delta(psi))` on a fixed cycle with a positive edge-length floor.
+- Proved a finite-dimensional sufficient condition `C_T C_M < 1-q` for joint contraction, uniqueness of the coupled fixed point, and global geometric convergence.
+- Derived explicit resolvent perturbation bounds using the unweighted infinity norm. These yield a conservative `C_T=4.80e5` at n=16, delta=.01 with current parameters.
+- At theta=.05 and chi=1, the resulting small-gain product is about `1.536e12`; the criterion is not met. The implied sufficient chi threshold is approximately `6.97e-14`.
+- This failure is only failure of a crude sufficient estimate, not evidence of instability. A sharper relative Dirichlet-form/resolvent estimate is now the next proof gate.
