@@ -75,3 +75,13 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added a full-map finite-difference Jacobian diagnostic in simplex log-ratio coordinates; the measured spectral radius is approximately 0.8928571457 over several difference scales.
 - Added regression checks for stationarity, strong nonuniformity, and agreement of multiple initial trajectories.
 - Explicitly classified the result as numerical evidence, not a proof of global uniqueness or local stability.
+
+
+## 2026-11-30 — analytic strong-coupling Jacobian
+
+- Derived the exact optimizer derivative from the differentiated KKT system, retaining the normalization multiplier.
+- Derived analytic metric-cycle Laplacian and resolvent derivatives.
+- Added the complete analytic Jacobian in log-ratio simplex coordinates and a finite-difference cross-check.
+- Added a floating-point discrete Lyapunov diagnostic for the strongly nonuniform fixed point; recorded its positive-definite matrix spectrum and residual.
+- Added regression tests for analytic/finite-difference agreement, subunit spectral radius, and Lyapunov residual.
+- Kept the result explicitly numerical: no interval enclosure or rigorous local-stability theorem is claimed yet.
