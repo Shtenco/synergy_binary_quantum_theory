@@ -66,3 +66,12 @@ This is a replacement theory branch, not a source-compatible patch.
 - Combined this optimizer bound with the certified global small-gain threshold to obtain a rigorous upper bound of approximately 0.3561% on metric edge-length contrast throughout the presently certified global-contraction regime.
 - Clarified that this is a limitation of the sufficient certificate, not a proof of instability outside that regime.
 - Added the next proof targets: state-dependent field-to-metric sensitivity, edge-gradient bounds for the field resolvent, block Lyapunov analysis, and a mesh-uniform estimate for `tau>0`.
+
+
+## 2026-11-30 — strongly nonuniform coupled fixed point exploration
+
+- Added a strong-coupling parameter study with `q0=0.01`, `chi=10`, and sinusoidal forcing on a 16-cycle.
+- Recorded a numerically stationary metric with max/min edge-length ratio approximately 27.92897.
+- Added a full-map finite-difference Jacobian diagnostic in simplex log-ratio coordinates; the measured spectral radius is approximately 0.8928571457 over several difference scales.
+- Added regression checks for stationarity, strong nonuniformity, and agreement of multiple initial trajectories.
+- Explicitly classified the result as numerical evidence, not a proof of global uniqueness or local stability.
