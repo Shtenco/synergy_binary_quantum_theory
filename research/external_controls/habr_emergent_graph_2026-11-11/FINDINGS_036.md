@@ -130,7 +130,7 @@ For the computed candidate, the weighted one-step residual is approximately \(9.
 \varepsilon+qR\approx9.99718\times10^{-9}<R.
 \]
 
-The field-output perturbation bound on this ball is \(1.254\times10^{-8}\), far smaller than the candidate's minimum distance (about \(1.90\times10^{-2}\)) to the field-box boundary. The inner stopping residual at the candidate is about \(2.61\times10^{-2}\), so the \(m=15\) branch has a large margin over the \(10^{-6}\) stopping threshold. The metric projection is also strictly on its lower branch.
+The field-output perturbation bound on this ball is \(1.254\times10^{-8}\), far smaller than the candidate's minimum distance (about \(1.90\times10^{-2}\)) to the field-box boundary. The inner stopping residual at the candidate is about \(2.61\times10^{-2}\), Its variation over the ball is bounded by \(5.82\times10^{-9}\), leaving a lower bound about \(2.6089\times10^{-2}\), far above the \(10^{-6}\) stopping threshold; therefore the \(m=15\) branch remains active throughout the ball. The metric projection is also strictly on its lower branch.
 
 This is a concrete local Banach-ball certificate candidate for the reduced \(2N\) map. The numerical residual, matrix entries, and eigenvalue have not yet been enclosed with rigorous interval arithmetic; therefore this should be treated as a computer-assisted numerical certificate, not yet as a machine-verified theorem. It does, however, reduce the remaining proof task to interval verification of a small set of explicit inequalities.
 
