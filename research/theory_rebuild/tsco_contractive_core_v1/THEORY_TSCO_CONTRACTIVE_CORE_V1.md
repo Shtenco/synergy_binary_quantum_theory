@@ -120,13 +120,27 @@ The metric update is a nonnegative weighted average of \(g\) and \(h(\psi)\), wi
 
 and both \(g\) and \(h(\psi)\) lie in \([0.8,1.2]^N\), the metric box is invariant.
 
-For a spatially constant field \(\psi_i=s\), the stationary metric is
+The stationary metric for any fixed field is
+
+\[
+g^* = \mathbf1+\lambda\kappa(\alpha L+mI_N)^{-1}
+(\psi^*)^{\odot2}.
+\]
+
+The inverse is entrywise nonnegative and has infinity norm \(1/m\), so
+
+\[
+1\le g_i^*\le1+\frac{\lambda\kappa}{m}
+=1.016\overline6.
+\]
+
+For a spatially constant field \(\psi_i=s\), this reduces to
 
 \[
 g_i^*=1+\frac{\lambda\kappa}{m}s^2.
 \]
 
-It is generally not the lower or upper boundary and is not selected by a clipping constant. For nonconstant fields, the equilibrium solves a graph-elliptic equation and can be spatially nonuniform.
+If \((\psi^*)^{\odot2}\) is nonconstant, then \(g^*\) is nonconstant: a constant \(g^*\) would make the left side of the stationary elliptic equation constant, contradicting its nonconstant right side. The metric is therefore not selected by a clipping boundary.
 
 ### 4.4 Lipschitz comparison matrix
 
