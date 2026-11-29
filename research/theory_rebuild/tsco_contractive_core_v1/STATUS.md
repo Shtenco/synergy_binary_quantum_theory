@@ -44,3 +44,15 @@ See \`IRREGULAR_GRAPHS_AND_FIXED_POINT_TRANSFER_V1.md\`.
 - Mosco convergence can supply the linear resolvent convergence under a valid varying-Hilbert-space identification, but it does not by itself establish nonlinear map consistency. Compatibility of pointwise nonlinearities and forcing must still be checked.
 
 Numerical regression: \`test_irregular_weighted_graphs.py\` tests irregular reversible graphs of 12, 25, 50, and 100 vertices. Independent local execution produced one-step contraction ratios approximately 0.3245, 0.4164, 0.3378, and 0.3135; two independent starts agreed to displayed floating-point precision after 700 iterations. These are checks, not the proof.
+
+
+## Smoothly graded irregular cycle — concrete continuum theorem
+
+See \`SMOOTHLY_GRADED_IRREGULAR_CYCLE_LIMIT_V1.md\`.
+
+- Constructed a genuinely nonuniform periodic mesh using \(F(s)=s+0.35\sin(2\pi s)/(2\pi)\).
+- Edge conductances \(c_i=1/\ell_i\) and dual vertex masses \(\nu_i=(\ell_{i-1}+\ell_i)/2\) define a reversible weighted graph Laplacian.
+- Proved \(O(h^2)\) maximum-norm consistency with the circle Laplacian for \(C^4\) functions; smooth grading is essential to the second-order cancellation.
+- Proved \(O(h^2)\) resolvent consistency and, under explicit smoothness of the continuum fixed-point profiles, \(O(h^2)\) convergence of TSCO stationary states using the uniform contraction.
+- Manufactured-solution numerical regression at 16, 32, 64, 128, 256 vertices gave errors \(3.2374e-4, 8.1383e-5, 2.0374e-5, 5.0952e-6, 1.2739e-6\), with ratios approaching 4.
+- The limit circle and its smooth grading map are still prescribed. No emergent-geometry claim is made.
