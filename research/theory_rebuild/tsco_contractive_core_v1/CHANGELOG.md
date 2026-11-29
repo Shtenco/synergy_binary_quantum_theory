@@ -103,3 +103,11 @@ This is a replacement theory branch, not a source-compatible patch.
 - Computed the entrywise absolute Jacobian Perron radius at chi=10 as approximately 0.8929640361, yielding a positive weighted-infinity norm certificate for the center linearization.
 - Added a reproducible continuation script, a detailed research note, and regression tests.
 - Explicitly retained the limitation: the result is numerical and does not certify a nonlinear neighborhood or a unique fixed point. Interval Jacobian and fixed-point enclosures remain the next proof gate.
+
+
+## 2026-11-30 — rational center majorant
+
+- Added an exact-rational audit of the binary64 center Jacobian's positive weighted row inequalities.
+- Added explicit per-row uncertainty budgets for a future interval Jacobian enclosure with target contraction 0.95.
+- Added tests for rational row arithmetic and the strong-coupling center certificate.
+- Scope explicitly limited: no real-Jacobian interval enclosure or Krawczyk fixed-point proof has yet been completed.
