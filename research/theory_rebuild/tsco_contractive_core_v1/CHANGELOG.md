@@ -142,3 +142,13 @@ This is a replacement theory branch, not a source-compatible patch.
 - The generic machinery is implemented; the actual strongly coupled
   16-cycle resolvent enclosures still await a validated edge-length box and
   rational preconditioners.
+
+
+## 2026-11-30 — rigorous logit-to-length interval bridge
+
+- Added rational Taylor/range-reduction enclosures for exponential and
+  hyperbolic tangent.
+- Added interval softmax mapping for log-length-ratio boxes and interval
+  assembly of cycle geometry from those boxes.
+- Added synthetic tests. The strongly coupled n=16 center box and its
+  interval resolvents are still not certified.
