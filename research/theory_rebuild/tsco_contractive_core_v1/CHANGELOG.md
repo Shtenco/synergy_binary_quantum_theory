@@ -58,3 +58,11 @@ This is a replacement theory branch, not a source-compatible patch.
 - Proved joint Banach contraction for the field and selected metric under `60 chi/q0 < 1-q`.
 - Supplied a concrete nonzero-coupling instance `q0=1000, chi=1`, with joint contraction factor below 0.956.
 - Added a scalar bisection implementation and coupled-map numerical tests. The small-gain condition is sufficient, not necessary; failure at stronger coupling is not an instability result.
+
+
+## 2026-11-30 — exact metric contrast and stability–heterogeneity trade-off
+
+- Proved `ell_max/ell_min <= sqrt(1+4 chi/q0)` directly from the metric KKT equations.
+- Combined this optimizer bound with the certified global small-gain threshold to obtain a rigorous upper bound of approximately 0.3561% on metric edge-length contrast throughout the presently certified global-contraction regime.
+- Clarified that this is a limitation of the sufficient certificate, not a proof of instability outside that regime.
+- Added the next proof targets: state-dependent field-to-metric sensitivity, edge-gradient bounds for the field resolvent, block Lyapunov analysis, and a mesh-uniform estimate for `tau>0`.
