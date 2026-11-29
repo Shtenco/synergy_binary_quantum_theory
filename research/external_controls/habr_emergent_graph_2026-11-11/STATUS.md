@@ -51,6 +51,8 @@
 - test_tsco_markov_kernel_and_iteration.py — checks positivity, stochasticity, reversibility, non-unitarity, q bounds, 132-step estimate, and time-grid mismatch; local Python execution PASS.
 - FINDINGS_030.md — proves exact exponential and normalized Euler updates are different; Euler normalization preserves one-step norm but not linear unitarity, with a quantified relative-phase error; bounds repository indexed-search coverage.
 - test_normalized_euler_vs_unitary.py — two-energy phase regression: 3.313475×10⁻⁴ rad per step and 0.03313475 rad after 100 steps; local Python execution PASS.
+- FINDINGS_031.md — exact one-vector compression of the exponential memory; complete 2N augmented outer map; closed-form finite inner iteration and Jacobian; identifies discontinuity of F at zero.
+- test_tsco_memory_compression.py — direct-history versus recursive-memory equivalence, affine solver closed form, a posteriori error bound, and F(0) discontinuity; local Python execution PASS.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -92,5 +94,6 @@
 17. Search all public repository refs for a single implementation matching C^(2N), self-adjoint block H_N, nonlocal/history TSCO, and the meta term; if absent, retain the explicit implementation-theory mismatch and require a two-map equivalence theorem.
 18. Derive the full augmented-history operator for the TSCO code and establish its spectrum/stability; compare that dissipative map with a separately specified physical unitary layer.
 19. Prove a projective-state error bound between exact exp(−iHΔt) and normalized Euler under an explicit spectral bound on H; keep it separate from the memory/meta TSCO solver.
+20. Analyze the 2N-dimensional augmented TSCO map using its block Jacobian; first repair or explicitly accommodate the zero-discontinuity in F, then seek a global invariant set and stability certificate.
 
 All findings are claim-specific and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued. The current crosswalk search did not locate a prior raw-TSCO theorem; this is a bounded search result, not proof that no such artifact exists elsewhere.
