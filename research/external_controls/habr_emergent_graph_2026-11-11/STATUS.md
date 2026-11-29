@@ -46,6 +46,7 @@
 - test_tsco_commutant_exact.py — exact rational commutator-map rank regression: rank 82/90, commutant dimensions 18/10; graph Laplacian rank 9; PASS.
 - FINDINGS_027.md — source-backed confirmation of spinor state space C^(2N); SL(2,C) does not ensure Hermitian H; exact U=exp(−iL⊗I₂) counterexample has a C² fixed subspace and CP¹ fixed-ray family.
 - test_tsco_unitary_hamiltonian_obstruction.py — exact finite-graph regression for H=L⊗I₂: rank(L)=9, two independent zero-energy spinors and two-dimensional fixed subspace; PASS.
+- FINDINGS_028.md — source-level mismatch across public code: TSCO drafts are real scalar, history-dependent, damped and tanh-limited; separate unitary demo is complex scalar C^N and omits TSCO terms. Inner Picard factor derived exactly as q_v=0.9+0.000025g.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -84,5 +85,6 @@
 14. Recover all TSCO conserved observables and derive their commutant; test whether a non-arbitrary joint constraint sector exists and whether the eigenvalue-1 multiplicity there is exactly one.
 15. Instantiate the complete finite-N TSCO (local, nonlocal, memory, meta) and compute its actual common symmetry algebra; toy circulant commutants are controls, not evidence about the unspecified raw operator.
 16. Reconstruct the intended block Hamiltonian from source code; verify H_N†=H_N from edge orientation/reverse-edge rules, then compute dim ker(exp(−iH_N)−I) and test whether nonlocal, memory, and meta terms remove the spinor zero-mode degeneracy.
+17. Search all public repository refs for a single implementation matching C^(2N), self-adjoint block H_N, nonlocal/history TSCO, and the meta term; if absent, retain the explicit implementation-theory mismatch and require a two-map equivalence theorem.
 
 All findings are claim-specific and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued. The current crosswalk search did not locate a prior raw-TSCO theorem; this is a bounded search result, not proof that no such artifact exists elsewhere.
