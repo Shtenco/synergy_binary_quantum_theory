@@ -21,6 +21,14 @@ def test_constant_field_selects_uniform_metric():
     assert np.max(np.abs(ell - 1.0 / len(psi))) < 2e-7
 
 
+def test_zero_field_coupling_selects_uniform_metric():
+    n = 14
+    x = np.arange(n) / n
+    psi = 0.5 * np.sin(2 * np.pi * x)
+    ell, _ = select_metric(psi, field_coupling=0.0)
+    assert np.max(np.abs(ell - 1.0 / n)) < 2e-7
+
+
 def test_cycle_rotation_equivariance():
     n = 20
     x = np.arange(n) / n
@@ -55,6 +63,7 @@ if __name__ == "__main__":
     for test in (
         test_positive_normalized_unique_solver,
         test_constant_field_selects_uniform_metric,
+        test_zero_field_coupling_selects_uniform_metric,
         test_cycle_rotation_equivariance,
         test_reflection_equivariance,
         test_kkt_gradient_is_constant_at_solution,
