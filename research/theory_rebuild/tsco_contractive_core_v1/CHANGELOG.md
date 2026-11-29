@@ -111,3 +111,14 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added explicit per-row uncertainty budgets for a future interval Jacobian enclosure with target contraction 0.95.
 - Added tests for rational row arithmetic and the strong-coupling center certificate.
 - Scope explicitly limited: no real-Jacobian interval enclosure or Krawczyk fixed-point proof has yet been completed.
+
+
+## 2026-11-30 — rational interval arithmetic foundation
+
+- Added exact rational interval operations for scalar and matrix expressions.
+- Added a verified Neumann inverse criterion with an explicit bound for
+  families of interval matrices.
+- Added synthetic tests for interval arithmetic and the inverse criterion.
+- This is proof infrastructure only. It does not yet enclose the strongly
+  coupled TSCO fixed point, the resolvents over a state box, or the full
+  63-dimensional Jacobian.
