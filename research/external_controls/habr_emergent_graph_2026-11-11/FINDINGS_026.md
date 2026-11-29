@@ -104,3 +104,8 @@ The full TSCO commutant is not defined until the local matrices, nonlocal kernel
 Retrieve the exact source-level definition of Ψ_v, S_uv, p_vk, K(t−τ), and M. Build the full finite-N update matrix (or explicit nonlinear map) for one declared graph instance. Compute its symmetry group and invariant sectors with all terms enabled. Test the scalar and internal-vector cases separately.
 
 Do not infer a physical selector from a large commutant, and do not infer uniqueness from a small commutant. A selection rule must be independently motivated and invariant under the complete dynamics.
+
+
+## 9. Source cross-check correction (2026-11-30)
+
+The source article's later “Axiom 2. State space” explicitly fixes \(\psi_v\in\mathbb C^2\) and \(\mathcal H_N\cong\mathbb C^{2N}\). Therefore the scalar-versus-spinor question is not unresolved in the article as a whole: its declared finite-N state space is spinorial. The scalar case above is only a comparison/control case; the two-component case is the one matching the declared axiom. See FINDINGS_027.md for the resulting exact fixed-state counterexample and the separate Hermiticity gap in the claimed unitary exponential.
