@@ -79,3 +79,20 @@ See `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md`.
 - Derived explicit resolvent perturbation bounds using the unweighted infinity norm. These yield a conservative `C_T=4.80e5` at n=16, delta=.01 with current parameters.
 - At theta=.05 and chi=1, the resulting small-gain product is about `1.536e12`; the criterion is not met. The implied sufficient chi threshold is approximately `6.97e-14`.
 - This failure is only failure of a crude sufficient estimate, not evidence of instability. A sharper relative Dirichlet-form/resolvent estimate is now the next proof gate.
+
+
+## Relative-form resolvent stability and coupled contraction — stronger result
+
+See `RELATIVE_FORM_RESOLVENT_AND_COUPLED_CONTRACTION_V1.md`.
+
+- Replaced the earlier `delta^-3` matrix perturbation estimate with a relative Dirichlet-form comparison on the unit metric cycle.
+- Proved resolvent perturbation bounds independent of vertex count and minimum edge length.
+- Used piecewise-linear interpolation and the one-dimensional Sobolev estimate to obtain supremum-norm resolvent control.
+- For the separable variational optimizer (`tau=0)), proved
+  `||log M(psi)-log M(phi)||_infinity <= 12 chi/q0 ||psi-phi||_infinity`,
+  uniformly in n and without a minimum-edge floor.
+- Proved a joint Banach contraction when `60 chi/q0 < 1-q`.
+- Explicit nonzero-coupling example: `q0=1000, chi=1, theta=.05, tau=0`; the small-gain product is `0.06 < 0.107 < 1-q`. A conservative balancing choice gives joint contraction factor below `0.956`.
+- The example has a deliberately weak geometric response: for bounded fields, the edge-load modulation is at most 0.4% relative to q0. It does not establish strong metric emergence.
+- Added an analytic scalar-multiplier solver for the `tau=0` metric minimizer and numerical coupled-map regression tests. Five checks are included; equivalent local executions verified KKT residual, normalization, weak nonuniformity, logarithmic sensitivity, and convergence of two starts.
+- The previous `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md` estimate remains a valid but much coarser sufficient bound. The new relative-form theorem supersedes it for the metric-cycle setting.
