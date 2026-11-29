@@ -40,6 +40,7 @@
 - FINDINGS_023.md and audit_tsco_unitary_nonuniqueness.py — exact unitary fixed-space obstruction, nonlinear U(1)-equivariance phase-orbit obstruction, K=6 cyclic-shift counterexample, and norm-preservation regression; local execution PASS.
 - test_tsco_repaired_graph_operator.py — finite 10-node K=6 spinor graph with antipodal shortcut and one-step augmented memory; Frobenius certificate q=0.659300689939, 19 Picard steps, residual 6.804e-15; local execution PASS.
 - FINDINGS_024.md — projective spectral theorem: every unitary eigenvector induces a fixed ray; finite-dimensional projective unitary dynamics has at least n fixed rays and preserves Fubini–Study distance.
+- FINDINGS_025.md — invariant constraint-sector theorem and residual degeneracy: graph-harmonic K=6 constraint leaves a two-dimensional spinor sector (CP¹ of stationary rays); arbitrary spin selection is not derived from the graph.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -75,5 +76,6 @@
 11. Only then compare the surviving mechanism with BQG's binary-edge / Regge / causal-slab construction.
 12. Decide whether TSCO is the physical unitary update or a separate equilibrium solver; define the phase/gauge quotient, fixed-space multiplicity, and stability notion before attempting a uniqueness proof.
 13. If uniqueness is claimed only in a constrained physical sector, define that sector, prove invariance under the update, and establish that it contains exactly one admissible eigenray.
+14. Recover all TSCO conserved observables and derive their commutant; test whether a non-arbitrary joint constraint sector exists and whether the eigenvalue-1 multiplicity there is exactly one.
 
 All findings are claim-specific and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued. The current crosswalk search did not locate a prior raw-TSCO theorem; this is a bounded search result, not proof that no such artifact exists elsewhere.
