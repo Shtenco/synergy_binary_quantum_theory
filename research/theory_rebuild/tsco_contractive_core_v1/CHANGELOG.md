@@ -39,3 +39,12 @@ This is a replacement theory branch, not a source-compatible patch.
 - Derived a field-to-metric Lipschitz estimate on a common positive-floor region.
 - Added a finite-dimensional SciPy solver and five regression checks, including the correct reflection action on oriented cycle edges.
 - Explicitly marked the functional as a modeling ansatz; no coupled TSCO–geometry theorem or emergent continuum limit is claimed.
+
+
+## 2026-11-30 — coupled field–geometry small-gain
+
+- Derived a finite-cycle coupled map with a variational metric optimizer and the contractive TSCO field update.
+- Proved an explicit sufficient condition `C_T C_M < 1-q` for joint Banach contraction.
+- Established resolvent perturbation estimates in the unweighted infinity norm and a field-to-metric sensitivity estimate with tunable coupling chi.
+- Recorded that the current worst-case constants are too conservative for chi=1; no instability claim is made.
+- Identified relative-form perturbation bounds as the next proof obligation.
