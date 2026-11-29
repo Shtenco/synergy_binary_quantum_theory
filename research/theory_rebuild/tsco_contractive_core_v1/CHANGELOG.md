@@ -94,3 +94,12 @@ This is a replacement theory branch, not a source-compatible patch.
 - Decomposed the dominant full-Jacobian eigenvector and found it is numerically almost entirely the uniform metric-response mode.
 - Added a reproducible modal diagnostic and regression tests for structural zero blocks and dominant-mode alignment.
 - Kept the conclusion local and numerical; parameter continuation and interval certification remain open.
+
+
+## 2026-11-30 — strong-coupling continuation and positive majorant
+
+- Continued the fixed-point branch from chi=0 to chi=1000 at q0=0.01 on the 16-cycle.
+- Recorded metric contrast growth to approximately 284.17 without a sampled loss of local linear stability; analytic-Jacobian spectral radius stayed near 0.892857145.
+- Computed the entrywise absolute Jacobian Perron radius at chi=10 as approximately 0.8929640361, yielding a positive weighted-infinity norm certificate for the center linearization.
+- Added a reproducible continuation script, a detailed research note, and regression tests.
+- Explicitly retained the limitation: the result is numerical and does not certify a nonlinear neighborhood or a unique fixed point. Interval Jacobian and fixed-point enclosures remain the next proof gate.
