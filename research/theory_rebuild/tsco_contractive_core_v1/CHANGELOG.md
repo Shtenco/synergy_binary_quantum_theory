@@ -48,3 +48,13 @@ This is a replacement theory branch, not a source-compatible patch.
 - Established resolvent perturbation estimates in the unweighted infinity norm and a field-to-metric sensitivity estimate with tunable coupling chi.
 - Recorded that the current worst-case constants are too conservative for chi=1; no instability claim is made.
 - Identified relative-form perturbation bounds as the next proof obligation.
+
+ 
+## 2026-11-30 — relative-form resolvent and coupled metric contraction
+
+- Replaced the coarse absolute matrix perturbation bound by a relative comparison of metric-cycle mass and Dirichlet forms.
+- Proved a graph-size/minimum-edge-independent resolvent perturbation theorem and a one-dimensional supremum-norm upgrade.
+- Derived a dimension-independent logarithmic sensitivity bound for the separable (`tau=0`) metric optimizer.
+- Proved joint Banach contraction for the field and selected metric under `60 chi/q0 < 1-q`.
+- Supplied a concrete nonzero-coupling instance `q0=1000, chi=1`, with joint contraction factor below 0.956.
+- Added a scalar bisection implementation and coupled-map numerical tests. The small-gain condition is sufficient, not necessary; failure at stronger coupling is not an instability result.
