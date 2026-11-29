@@ -42,6 +42,8 @@
 - FINDINGS_024.md — projective spectral theorem: every unitary eigenvector induces a fixed ray; finite-dimensional projective unitary dynamics has at least n fixed rays and preserves Fubini–Study distance.
 - FINDINGS_025.md — invariant constraint-sector theorem and residual degeneracy: graph-harmonic K=6 constraint leaves a two-dimensional spinor sector (CP¹ of stationary rays); arbitrary spin selection is not derived from the graph.
 - audit_tsco_constraint_sector.py — exact Fraction-based rank regression: rank(L)=9, rank(L⊗I₂)=18, nullity=2; local execution PASS.
+- FINDINGS_026.md — exact commutant analysis for K=6 circulant graph: dim comm(A₆)=18, dim comm(S)=10, spinor lifts 72 and 40; explains scalar-vs-spinor and nonlocal/memory symmetry conditions.
+- test_tsco_commutant_exact.py — exact rational commutator-map rank regression: rank 82/90, commutant dimensions 18/10; graph Laplacian rank 9; PASS.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -78,5 +80,6 @@
 12. Decide whether TSCO is the physical unitary update or a separate equilibrium solver; define the phase/gauge quotient, fixed-space multiplicity, and stability notion before attempting a uniqueness proof.
 13. If uniqueness is claimed only in a constrained physical sector, define that sector, prove invariance under the update, and establish that it contains exactly one admissible eigenray.
 14. Recover all TSCO conserved observables and derive their commutant; test whether a non-arbitrary joint constraint sector exists and whether the eigenvalue-1 multiplicity there is exactly one.
+15. Instantiate the complete finite-N TSCO (local, nonlocal, memory, meta) and compute its actual common symmetry algebra; toy circulant commutants are controls, not evidence about the unspecified raw operator.
 
 All findings are claim-specific and reproducible from the committed scripts and source hashes. No complete-theory verdict has been issued. The current crosswalk search did not locate a prior raw-TSCO theorem; this is a bounded search result, not proof that no such artifact exists elsewhere.
