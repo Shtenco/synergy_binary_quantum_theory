@@ -122,3 +122,11 @@ This is a replacement theory branch, not a source-compatible patch.
 - This is proof infrastructure only. It does not yet enclose the strongly
   coupled TSCO fixed point, the resolvents over a state box, or the full
   63-dimensional Jacobian.
+
+
+## 2026-11-30 — exact forcing interval enclosure
+
+- Added dyadic rational enclosures for square roots and an exact algebraic
+  interval representation of the n=16 sinusoidal forcing. This removes
+  rounded trigonometric inputs from the intended validated computation.
+- The fixed point and derivative interval certificates remain outstanding.
