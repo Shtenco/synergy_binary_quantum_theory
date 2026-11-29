@@ -192,3 +192,66 @@ Theorem 2 isolates precisely the missing quantity: \(\varepsilon_n\). A future g
 - J. M. Tölle, *Convergence of non-symmetric forms with changing reference measures*, arXiv:2611.00975 (2026). This develops generalized convergence for non-symmetric forms and changing reference measures. Our graph Laplacians are symmetric/reversible, so this is adjacent context rather than a needed assumption.
 
 These references motivate the convergence framework; the contraction and fixed-point transfer estimates above are proved directly here.
+
+
+## 8. Explicit bound for the nonlinear consistency defect
+
+The abstract defect in Theorem 2 can be reduced to two linear resolvent defects plus the forcing error, provided the identification maps preserve the pointwise algebra on the limiting fixed-point profiles.
+
+Assume for the fixed limiting solution that
+\[
+J_n(f+g)=J_nf+J_ng,\quad J_n(cf)=cJ_nf,\quad
+J_n\mathbf1=\mathbf1,
+\]
+and
+\[
+J_n(\tanh f)=\tanh(J_nf),\qquad
+J_n(f^2)=(J_nf)^2
+\]
+for \(f=\psi^*,I^*,g^*\) and the compositions appearing below. This is exact for point-sampling identifications on continuous profiles; for cell averages it is generally not exact and must instead be estimated.
+
+Define
+\[
+d_{P,n}=\|P_nJ_n\psi^*-J_nP\psi^*\|_{2,n},
+\]
+\[
+d_{R,n}^{(g)}=\|R_nJ_ng^*-J_nRg^*\|_{2,n},
+\]
+\[
+h^*=1+\frac{\lambda\kappa}{m}(\psi^*)^2,\qquad
+d_{R,n}^{(h)}=\|R_nJ_nh^*-J_nRh^*\|_{2,n},
+\]
+and
+\[
+d_{u,n}=\|u_n-J_nu\|_{2,n}.
+\]
+
+Using that tanh is 1-Lipschitz, the three residual blocks satisfy
+\[
+e_{\psi,n}\le a\,d_{P,n}+d_{u,n},
+\]
+\[
+e_{I,n}\le(1-r)d_{P,n},
+\]
+\[
+e_{g,n}\le d_{R,n}^{(g)}+\eta m\,d_{R,n}^{(h)}.
+\]
+Consequently,
+\[
+\boxed{
+\varepsilon_n\le
+\max\left\{
+a d_{P,n}+d_{u,n},\
+\frac{(1-r)d_{P,n}}{2.3661},\
+\frac{d_{R,n}^{(g)}+\eta m d_{R,n}^{(h)}}{28.7339}
+\right\}.
+}
+\]
+
+Combining this with Theorem 2 gives an explicit stationary-state estimate. In particular, if the three resolvent/forcing defects are \(O(\rho_n)\), then
+\[
+\|X_n^*-J_nX^*\|_{w,n}=O(\rho_n),
+\]
+with amplification at most \(1/(1-q)<9.346\).
+
+This is the useful operational criterion for an irregular graph sequence: prove convergence of the two resolvents on the limiting fixed-point profiles, prove forcing convergence, and verify compatibility (or quantify the defect) of the nonlinear identification. A generic Mosco-convergence citation is not a substitute for these checks.
