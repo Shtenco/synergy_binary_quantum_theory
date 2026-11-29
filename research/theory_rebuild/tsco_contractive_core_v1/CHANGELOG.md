@@ -130,3 +130,15 @@ This is a replacement theory branch, not a source-compatible patch.
   interval representation of the n=16 sinusoidal forcing. This removes
   rounded trigonometric inputs from the intended validated computation.
 - The fixed point and derivative interval certificates remain outstanding.
+
+
+## 2026-11-30 — entrywise interval inverse and cycle resolvents
+
+- Implemented exact rational Gauss-Jordan inversion and a componentwise
+  Neumann/M-matrix inverse enclosure for interval matrix families.
+- Added interval construction of the reversible cycle Laplacian and its
+  field/metric resolvent matrices.
+- Added exact rational uniform-cycle regression cases.
+- The generic machinery is implemented; the actual strongly coupled
+  16-cycle resolvent enclosures still await a validated edge-length box and
+  rational preconditioners.
