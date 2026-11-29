@@ -133,3 +133,15 @@ See `ANALYTIC_JACOBIAN_AND_LYAPUNOV_V1.md`.
 - A floating-point discrete Lyapunov solve gives positive-definite H with eigenvalue range approximately [1, 285.587] and residual norm approximately 1.71e-12.
 - Added `analytic_coupled_jacobian.py` and `test_analytic_coupled_jacobian.py`.
 - Explicit limitation: this is not yet a rigorous local-stability proof; interval fixed-point/Jacobian/Lyapunov enclosures are still required.
+
+
+## Structural Jacobian and dominant relaxation mode
+
+See `STRUCTURAL_JACOBIAN_MODE_ANALYSIS_V1.md`.
+
+- Recorded the exact four-block sparsity pattern of the full Jacobian in (psi, memory, metric response, log-length) coordinates.
+- Identified the exact frozen-resolvent uniform metric mode: 1/(1+eta*m)=25/28.
+- Numerically decomposed the dominant eigenvector of the complete Jacobian: its metric-response component carries about 99.94% of its norm, and that component aligns with the constant spatial mode to about 0.99999999935.
+- The complete dominant eigenvalue is approximately 0.89285714567669, shifted from 25/28 by about 2.82e-9 in this instance.
+- Added `jacobian_mode_decomposition.py` and `test_jacobian_mode_decomposition.py`.
+- This is a local numerical modal interpretation, not a parameter-uniform stability theorem.
