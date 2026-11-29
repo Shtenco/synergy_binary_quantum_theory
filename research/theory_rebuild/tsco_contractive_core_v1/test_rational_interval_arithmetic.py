@@ -37,3 +37,24 @@ def test_interval_matvec():
     got = interval_matvec([[RI(1, 2), RI(2, 3)]],
                           [RI(3, 4), RI(-1, 1)])[0]
     assert got == RI(0, 11)
+
+
+def test_sqrt_fraction_bounds_enclose_exact_roots():
+    from rational_interval_arithmetic import sqrt_fraction_bounds
+    x = sqrt_fraction_bounds(Fraction(2), bits=80)
+    assert x.lo*x.lo <= 2 <= x.hi*x.hi
+    assert x.hi-x.lo == Fraction(1, 1 << 80)
+
+
+def test_exact_forcing_enclosures_have_symmetry_and_special_values():
+    from rational_interval_arithmetic import forcing_n16_enclosures
+    values = forcing_n16_enclosures(bits=80)
+    assert len(values) == 16
+    assert values[0] == RI.point(0)
+    assert values[4] == RI.point(4)
+    assert values[8] == RI.point(0)
+    assert values[12] == RI.point(-4)
+    for i in range(1, 8):
+        assert values[16-i].lo == -values[i].hi
+        assert values[16-i].hi == -values[i].lo
+    assert all(values[i].lo <= values[i+8].hi for i in range(8))
