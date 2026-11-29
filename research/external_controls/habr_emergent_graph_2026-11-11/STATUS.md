@@ -35,7 +35,7 @@
 - FINDINGS_019.md and audit_integer_kernel_full_matrices.py — exact SNF/saturated kernels for complete 69×6 and 70×6 matrices, 127 LLL vectors directly verified; source-style primitive kernels have indices 2^179 and 2^180.
 - TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md — rigorous finite-dimensional proximal TSCO existence/uniqueness theorem under explicit hypotheses.
 - FINDINGS_020.md — scope and theorem audit; explicitly does not promote the raw article operator to proved.
-- FINDINGS_021.md and audit_public_tsco_iteration.py — source-level audit of public tsco.py / tsco_6.py and fixed-point search scripts; 15-step residual, post-tanh mismatch, time-grid quadrature error, graph-ensemble mismatch, and zero-objective fallback are documented.\n- FINDINGS_022.md — historical BQG uniqueness-claim crosswalk: scalar variational minimum, conditional binary/HDA chain, S4 multiplicity/no-go, Hermitian projection lead, and relational projector are distinguished from raw TSCO fixed-point uniqueness.
+- FINDINGS_021.md and audit_public_tsco_iteration.py — source-level audit of public tsco.py / tsco_6.py and fixed-point search scripts; 15-step residual, post-tanh mismatch, time-grid quadrature error, graph-ensemble mismatch, and zero-objective fallback are documented.\n- FINDINGS_022.md — historical BQG uniqueness-claim crosswalk: scalar variational minimum, conditional binary/HDA chain, S4 multiplicity/no-go, Hermitian projection, q=2 causal-volume fixed point, and BQG refinement-projector limit are distinguished from raw TSCO fixed-point uniqueness.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -63,7 +63,7 @@
 5. Reproduce the variation functional's grid scan, continuous stationary point, second derivative, parameter sensitivity, and alternative exponents.
 6. Specify and simulate the exact random graph ensemble; compute finite-graph Laplacian spectra, heat traces, zeta functions, spectral dimensions, and graph distances over size sweeps.
 7. Extend exact-Bernoulli graph runs to larger L and seeds, report solver residuals, and derive concentration bounds before asserting an asymptotic gap.
-8. Identify the article's raw TSCO with a concrete finite-memory operator; verify its graph-dependent norm and variational convexity. The repaired proximal theorem is proved, but the raw article operator is still not. Historical uniqueness results catalogued in FINDINGS_022.md are different theorem objects unless an explicit operator equivalence is established.
+8. Identify the article's raw TSCO with a concrete finite-memory operator; verify its graph-dependent norm and variational convexity. The repaired proximal theorem is proved, but the raw article operator is still not. Historical uniqueness results catalogued in FINDINGS_022.md include an exact scalar dimension fixed point and a unique inductive-limit physical projector; neither is the raw TSCO fixed point without a proved equivalence.
 9. Prove or refute discrete current conservation, continuum convergence, metric nondegeneracy, Lorentzian signature, and particle interpretation.
 10. Build a source-backed particle-level mass dataset with covariance, scheme/scale, and preregistered held-out species; replace ratio-row statistics with rank-aware likelihoods.
 11. Only then compare the surviving mechanism with BQG's binary-edge / Regge / causal-slab construction.
