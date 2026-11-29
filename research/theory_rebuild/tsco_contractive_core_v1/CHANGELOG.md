@@ -85,3 +85,12 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added a floating-point discrete Lyapunov diagnostic for the strongly nonuniform fixed point; recorded its positive-definite matrix spectrum and residual.
 - Added regression tests for analytic/finite-difference agreement, subunit spectral radius, and Lyapunov residual.
 - Kept the result explicitly numerical: no interval enclosure or rigorous local-stability theorem is claimed yet.
+
+
+## 2026-11-30 — structural Jacobian mode analysis
+
+- Documented the exact block sparsity of the full coupled Jacobian.
+- Identified the exact constant-mode eigenvalue 25/28 of the frozen metric resolvent.
+- Decomposed the dominant full-Jacobian eigenvector and found it is numerically almost entirely the uniform metric-response mode.
+- Added a reproducible modal diagnostic and regression tests for structural zero blocks and dominant-mode alignment.
+- Kept the conclusion local and numerical; parameter continuation and interval certification remain open.
