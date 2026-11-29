@@ -32,12 +32,15 @@ def test_cycle_rotation_equivariance():
 
 
 def test_reflection_equivariance():
+    # Vertex reflection j -> -j maps edge i -> -i-1.
     n = 18
     x = np.arange(n) / n
     psi = 0.3 * np.sin(2 * np.pi * x) + 0.17 * np.cos(6 * np.pi * x)
     ell, _ = select_metric(psi)
-    reflected, _ = select_metric(psi[::-1])
-    assert np.max(np.abs(reflected - ell[::-1])) < 2e-6
+    reflected_vertices = psi[np.mod(-np.arange(n), n)]
+    reflected, _ = select_metric(reflected_vertices)
+    expected_edges = ell[np.mod(-np.arange(n) - 1, n)]
+    assert np.max(np.abs(reflected - expected_edges)) < 2e-6
 
 
 def test_kkt_gradient_is_constant_at_solution():
