@@ -70,7 +70,6 @@ def main():
     )
 
     # Connected graph: exact rank L=9, so scalar harmonic kernel is 1D.
-    rank_l = commutator_map_rank(laplacian)  # rank of commutator map is not rank(L)
     # Compute rank(L) itself by exact row reduction.
     def matrix_rank(matrix):
         a = [[Fraction(x) for x in row] for row in matrix]
