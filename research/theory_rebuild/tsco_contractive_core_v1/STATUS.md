@@ -32,3 +32,15 @@ No Lorentzian signature, Einstein equation, quantum field theory, particle spect
 2. Define an independent Lorentzian tensor or causal-cone variable; a positive scalar field alone cannot provide Lorentzian signature.
 3. Derive coordinate covariance and a continuum action/principle before claiming relativistic field equations.
 4. Define observables and blind comparisons with external data.
+
+
+## Irregular reversible weighted graphs — new result
+
+See \`IRREGULAR_GRAPHS_AND_FIXED_POINT_TRANSFER_V1.md\`.
+
+- The contraction theorem now covers every finite connected undirected weighted graph with positive vertex masses and symmetric conductances, using the reversible weighted graph Laplacian \(L=\mu^{-1}D_c\).
+- The proof uses the \(L^2(\mu)\) operator norms of Markov resolvents, not a regular-grid embedding. The same comparison matrix gives \(q<0.893\).
+- A fixed-point transfer theorem is proved: if graph update maps have one-step consistency defect \(\varepsilon_n\) against a limiting map, then their fixed points differ from the identified limit fixed point by at most \(\varepsilon_n/(1-q)\).
+- Mosco convergence can supply the linear resolvent convergence under a valid varying-Hilbert-space identification, but it does not by itself establish nonlinear map consistency. Compatibility of pointwise nonlinearities and forcing must still be checked.
+
+Numerical regression: \`test_irregular_weighted_graphs.py\` tests irregular reversible graphs of 12, 25, 50, and 100 vertices. Independent local execution produced one-step contraction ratios approximately 0.3245, 0.4164, 0.3378, and 0.3135; two independent starts agreed to displayed floating-point precision after 700 iterations. These are checks, not the proof.
