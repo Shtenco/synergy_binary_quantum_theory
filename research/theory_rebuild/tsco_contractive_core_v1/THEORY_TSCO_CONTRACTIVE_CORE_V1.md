@@ -220,6 +220,59 @@ Since \(\mathcal X\) is a nonempty closed subset of finite-dimensional Euclidean
 
 This proves the stated theorem.
 
+
+### 4.6 Fixed-point equations and forcing sensitivity
+
+At the unique fixed point, the memory equation can be solved exactly:
+
+\[
+I^*=P\psi^*+\delta\tanh\psi^*.
+\]
+
+The metric is the unique solution of the positive-definite linear system
+
+\[
+(\alpha L+mI_N)g^*
+=\mu\mathbf1+\lambda(\mathbf1+\kappa(\psi^*)^{\odot2}).
+\]
+
+The remaining field equation is
+
+\[
+\psi^*=\tanh(aP\psi^*+bI^*+c(g^*-\mathbf1)+u).
+\]
+
+These three equations are an exact characterization of the unique stationary state.
+
+Let \(X_u^*\) and \(X_v^*\) be the fixed points corresponding to two forcing vectors \(u,v\). Since tanh is 1-Lipschitz, changing the forcing changes only the first output block by at most \(\|u-v\|_\infty\). The contraction estimate gives
+
+\[
+\|X_u^*-X_v^*\|_w
+\le \|u-v\|_\infty
++0.893\|X_u^*-X_v^*\|_w.
+\]
+
+Therefore
+
+\[
+\boxed{
+\|X_u^*-X_v^*\|_w
+\le\frac{1000}{107}\|u-v\|_\infty
+<9.346\|u-v\|_\infty.
+}
+\]
+
+Thus the stationary state depends continuously and quantitatively stably on the external forcing.
+
+### 4.7 Uniformity over graph size and topology
+
+No bound above depends on \(N\), the graph diameter, the degree distribution, or the spectral gap. The proof uses only:
+- \(P\ge0\) and \(P\mathbf1=\mathbf1\);
+- \(L\) being a symmetric weighted graph Laplacian;
+- the fixed scalar parameters.
+
+Consequently the same contraction factor \(0.893\) holds uniformly for every finite graph in this class, including graph sequences with increasing size. This does **not** by itself prove convergence to a continuum spacetime; it proves a uniform finite-graph dynamical estimate.
+
 ## 5. What this theorem does and does not establish
 
 **Established:** a globally well-posed, graph-coupled, nonlinear finite-dimensional field-memory-metric model with an invariant domain, a nontrivial metric response, a unique stationary state, and a uniform contraction rate.
