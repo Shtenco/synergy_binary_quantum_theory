@@ -191,3 +191,25 @@ A stability theorem now has a precise target: bound the spectral radius or an in
 - a unique physical fixed point of the raw article TSCO.
 
 **Next gate:** use the explicit block Jacobian to compute rigorous parameter-dependent stability bounds, first for the exact-inner-solve map and then for the actual 15-step map. Keep the theorem scoped to this real-valued public implementation.
+
+
+## 7. A subtle discontinuity in the implemented cubic term
+
+The source defines
+\[
+F(x)=\beta\,\operatorname{clip}(|x|,10^{-8},10)\operatorname{sign}(x)
+-\gamma\left(\operatorname{clip}(|x|,10^{-8},10)\operatorname{sign}(x)\right)^3.
+\]
+At x=0, NumPy's sign returns zero, so F(0)=0. But for x→0⁺,
+\[
+\lim_{x\to0^+}F(x)=\beta\,10^{-8}-\gamma\,10^{-24},
+\]
+and for x→0⁻ the limit is its negative. With the source default \(\beta=0.9\), the one-sided limits are approximately ±9×10⁻⁹, not zero. Thus F is discontinuous at zero (although the jump is numerically small).
+
+Consequences:
+- the outer augmented map is not globally continuous as written;
+- the Jacobian in §5 is valid only away from zero and clipping boundaries;
+- a global Banach fixed-point theorem cannot be applied to this exact outer map without repairing or otherwise handling the discontinuity;
+- replacing the lower clipping bound by a smooth odd regularization, or using \(F(x)=\beta x-\gamma x^3\) with a separately justified saturation, would change the model and must be documented as a repair rather than silently assumed.
+
+The inner affine solver remains a contraction because F is frozen in its history term during that inner loop. This discontinuity concerns the outer dependence on past states.
