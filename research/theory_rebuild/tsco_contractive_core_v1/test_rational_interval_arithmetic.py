@@ -119,3 +119,51 @@ def test_cycle_interval_laplacian_and_resolvents_at_uniform_metric():
     assert all(x.lo <= x.hi for row in out["R"]["inverse"] for x in row)
     assert out["P"]["absolute_defect"] == [[Fraction(0)]*n for _ in range(n)]
     assert out["R"]["absolute_defect"] == [[Fraction(0)]*n for _ in range(n)]
+
+
+def test_exp_rational_enclosures_contain_known_values():
+    from rational_interval_arithmetic import exp_fraction_bounds
+    # exp(0)=1 exactly and exp(1) is enclosed by a narrow rational interval.
+    assert exp_fraction_bounds(Fraction(0)) == RI.point(1)
+    e = exp_fraction_bounds(Fraction(1), bits=100)
+    assert e.lo < Fraction(2718281828459045, 10**15) < e.hi
+    assert e.hi-e.lo < Fraction(1, 10**25)
+
+
+def test_exp_and_tanh_interval_monotonicity():
+    from rational_interval_arithmetic import exp_interval, tanh_interval
+    x = RI(Fraction(-1, 3), Fraction(2, 5))
+    e = exp_interval(x, bits=80)
+    t = tanh_interval(x, bits=80)
+    assert e.lo > 0
+    assert e.lo < 1 < e.hi
+    assert t.lo < 0 < t.hi
+    assert t.lo > -1 and t.hi < 1
+
+
+def test_softmax_logit_intervals_positive_and_contain_center():
+    from rational_interval_arithmetic import (
+        softmax_logit_intervals, exp_fraction_bounds
+    )
+    z = [RI(Fraction(-1, 100), Fraction(1, 100)),
+         RI(Fraction(2, 5)-Fraction(1, 100),
+            Fraction(2, 5)+Fraction(1, 100))]
+    box = softmax_logit_intervals(z, bits=80)
+    center = [Fraction(-1, 200), Fraction(2, 5), Fraction(0)]
+    exps = [exp_fraction_bounds(x, bits=100) for x in center]
+    den = sum((x.lo for x in exps), Fraction(0))
+    center_lengths = [x.lo/den for x in exps]
+    assert len(box) == 3
+    assert all(x.lo > 0 for x in box)
+    assert all(box[i].contains(center_lengths[i]) for i in range(3))
+    assert sum((x.lo for x in box), Fraction(0)) <= 1
+    assert sum((x.hi for x in box), Fraction(0)) >= 1
+
+
+def test_softmax_cycle_laplacian_interval_bridge():
+    from rational_interval_arithmetic import interval_cycle_matrices_from_logits
+    logits = [RI(Fraction(-1, 1000), Fraction(1, 1000)) for _ in range(3)]
+    out = interval_cycle_matrices_from_logits(logits, bits=80)
+    assert len(out["lengths"]) == 4
+    assert all(x.lo > 0 for x in out["lengths"])
+    assert all(x.lo <= x.hi for row in out["laplacian"] for x in row)
