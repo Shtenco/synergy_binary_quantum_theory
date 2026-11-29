@@ -1,0 +1,94 @@
+# Findings 022 — historical uniqueness-claim crosswalk
+
+Date: 2026-11-30  
+Scope: locate earlier BQG uniqueness work that could be mistaken for the article's TSCO uniqueness theorem.
+
+## Executive result
+
+The historical BQG material contains several genuine, claim-specific uniqueness results. The material inspected so far does **not** establish that the raw TSCO operator from the Habr article has a unique fixed point. These are different mathematical objects and must not be conflated.
+
+This is a bounded provenance result, not a claim that every historical branch, deleted ref, or private repository has been exhaustively recovered.
+
+## 1. Results found and their actual scopes
+
+### 1.1 Strictly convex scalar variational functional
+
+Current audit artifact: `FINDINGS_010.md`.
+
+The source functional is one-dimensional:
+[
+F(x)=\varepsilon x+\gamma x^2-Tx\ln(1/x)+\frac{\beta}{\ln(K+\lambda xN_c)}.
+]
+For the script's positive parameters and (x>0), the audit derives (F''(x)>0), with (F'(x)\to-\infty) as (x\downarrow0) and (F'(x)\to+\infty) as (x\to\infty). Thus the specified scalar functional has exactly one stationary point and one global minimizer.
+
+**Classification:** proved uniqueness of a minimizer of this chosen scalar functional. It is not a proof of uniqueness for a graph-history TSCO fixed-point operator. In particular, the exponent (2/3) and functional coefficients are inputs, not outputs of this minimization.
+
+### 1.2 Binary/HDA conditional uniqueness chain
+
+Historical file: `BINARY_HDA_UNIQUENESS_CHAIN.md`, introduced by commit `0b303434914262b503286fd0f5eee8a6fd40cb8b` (2026-08-09).
+
+The document derives a conditional chain from a qubit carrier with full isotropy to (D=3), then to the DeWitt coefficient, relativistic tensor-cone normalization, and two tensor modes. Its own status says the microscopic dynamical hypotheses are not yet proved.
+
+**Classification:** conditional uniqueness/selection in a binary-to-geometry/HDA chain. It does not define or analyze the TSCO map (T), its fixed-point space, or uniqueness of (Psi=T(\Psi)).
+
+### 1.3 S4 logical multiplicity result and uniqueness no-go
+
+Historical file: `BQG_S4_LOGICAL_MULTIPLICITY_THEOREM.md`, commit `f52f328a8dc5bd033f4af3a3f26c4fb6427a5198` (2026-10-09).
+
+The theorem states
+[
+m_{[2,2]}(j)=\left\lceil\frac{2j}{3}\right\rceil
+]
+for the equal-spin four-valent singlet sector and concludes that (S_4) symmetry alone does not select one unique ([2,2]) copy for (j\ge2).
+
+**Classification:** a representation-theoretic multiplicity theorem and a no-go for naive all-scale carrier uniqueness. This is evidence that BQG has studied uniqueness carefully, but it is not a TSCO fixed-point theorem.
+
+### 1.4 Earlier Hermitian-projection uniqueness gate
+
+Prior project history records a Hermitian projection result on branch `research/bcqg-core-candidate-v1`, head reported as `236c6e69bc802a5bfd94201a1a0d2e904229d45e`: the Hilbert–Schmidt nearest-point projection
+[
+S=\operatorname{Herm}(-iL_{\rm raw})
+]
+is described as the unique real-linear projection onto Hermitian operators with anti-Hermitian kernel.
+
+The earlier record did not preserve a verifiable repository full name or file path. Therefore this is retained as a lead, not treated as independently re-fetched source evidence.
+
+**Classification:** uniqueness of a linear projection under a specified inner product and kernel condition. It does not imply uniqueness of a nonlinear TSCO fixed point.
+
+### 1.5 Relational group-average projector
+
+Prior project history records a finite construction
+[
+P_{\rm rel}=\frac18\sum_{\tau=0}^{7}G^\tau,
+\qquad P_{\rm rel}^2=P_{\rm rel},
+]
+and an isometry (V) with (V^\dagger V=I), (VV^\dagger=P_{\rm rel}).
+
+**Classification:** exact projector/isometry identities for a finite relational sector. Idempotence and range characterization do not by themselves establish uniqueness of a TSCO fixed point.
+
+## 2. Branch and commit search performed in this pass
+
+- The active Habr audit branch head is still `7e81d2cc470eff2334910283f161c76b75f238d6`.
+- The BQG branch search surfaced `research/bqg-qfi-q2-emergent-graph-audit-20261118`. Its current tree has 54 entries; no path matches TSCO, self-consistency, fixed point, Habr, or small-world naming. Its three visible commits culminate in `43506dbae891cb9037f1987befc3e31c90c4a311` and concern the joint Gauss/singlet-edge quotient.
+- Commit search for TSCO in `Shtenco/synergy_binary_quantum_theory` returned only the two commits adding the current public-source TSCO audit on 2026-11-30. Search for the phrase `self consistency` did not surface a prior TSCO theorem.
+- The old repository path `Shtenco/binary_quantum_theory` responds with GitHub's “Moved Permanently” notice pointing to repository id `1293271223`; the canonical repository used for this audit is `Shtenco/synergy_binary_quantum_theory`.
+
+## 3. What would count as the missing TSCO proof
+
+To classify an earlier result as the requested TSCO uniqueness proof, its source must identify at least:
+
+1. the precise state space (including finite/infinite history and graph variables);
+2. the actual TSCO map (T), including dependence on (N), graph, memory, and boundary/source data;
+3. the admissible domain and invariance/self-map property;
+4. the uniqueness mechanism (e.g. strict convexity/strong monotonicity, contraction, monotone operator, or a valid alternative);
+5. constants and estimates that make the mechanism hold for the stated parameter range;
+6. treatment of gauge equivalence and zero modes, if relevant;
+7. a link from the proved operator to the raw operator in the Habr article.
+
+A theorem for a related projection, scalar energy, HDA coefficient, or finite group average is not a substitute for these items.
+
+## 4. Consequence for the current audit
+
+The repaired proximal theorem in `TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md` remains a valid conditional finite-dimensional existence/uniqueness theorem. It must not be presented as rediscovery of the earlier BQG result, nor as a proof of the article's unmodified TSCO.
+
+**Status:** historical uniqueness claims cross-referenced; raw TSCO uniqueness remains unverified pending a source-level theorem or exact prior artifact.
