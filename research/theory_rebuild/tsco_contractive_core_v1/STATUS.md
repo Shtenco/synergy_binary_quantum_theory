@@ -1,39 +1,34 @@
 # TSCO theory rebuild — status
 
 Branch: \`theory-rebuild/tsco-contractive-core-v1\`  
-Parent: \`audit/habr-emergent-graph-independent-control-20261111\`  
 Date: 2026-11-30
 
-## Scope
+## Proven finite-graph core
 
-This branch is a clean mathematical replacement model. It does not overwrite or silently reinterpret the audited article/source equations. Original audit findings 001–036 remain on the parent audit branch.
+See \`THEORY_TSCO_CONTRACTIVE_CORE_V1.md\`. The replacement finite-dimensional map preserves the declared box and is a contraction with weighted maximum-norm factor \(q<0.893\), uniformly over all finite undirected weighted graph Laplacians and all nonnegative row-stochastic kernels. Existence, uniqueness, global geometric convergence, and forcing sensitivity are proved.
 
-## Implemented
+## Proven continuum result for one graph family
 
-- \`THEORY_TSCO_CONTRACTIVE_CORE_V1.md\`: complete finite-dimensional model, invariant-domain proof, weighted-norm contraction proof, unique fixed point/global convergence theorem, exact stationary equations, forcing sensitivity bound, and explicit limits of the result.
-- \`tsco_contractive_core.py\`: NumPy reference implementation of the new update map.
-- \`test_tsco_contractive_core.py\`: deterministic regression tests for the contraction bound, invariant domain, convergence from independent initial states, forcing sensitivity, and a non-boundary constant-field metric equilibrium.
+See \`CONTINUUM_LIMIT_PERIODIC_LATTICE_V1.md\`. For periodic nearest-neighbour grids on the flat torus, with
+- \(L_h\) the \(h^{-2}\)-scaled positive finite-difference Laplacian;
+- \(P_h=(I+\sigma L_h)^{-1}\);
+- \(R_h=[I+\eta(\alpha L_h+mI)]^{-1}\);
 
-## Proven theorem
+the continuum system on \(\mathbb T^d\) is well posed and contractive with the same \(q<0.893\). For \(C^4\) forcing and the stated regularity assumptions, the discrete stationary states converge to the continuum stationary state with \(O(h^2)\) error in the weighted supremum norm.
 
-For every finite undirected weighted graph Laplacian \(L\), every nonnegative row-stochastic matrix \(P\), and every fixed forcing vector \(u\), the specified map preserves
+## Numerical verification
 
-\[
-[-1,1]^N\times[-1.1,1.1]^N\times[0.8,1.2]^N.
-\]
-
-With the fixed parameter set in the theory document, it is a contraction in a weighted maximum norm with factor \(q<0.893\). Therefore it has a unique fixed point in that invariant domain and every initial state in the domain converges geometrically to it.
-
-The bound is independent of graph size and topology within the stated assumptions. The fixed point is Lipschitz-continuous in the forcing with constant at most \(1000/107\) in the weighted norm.
+- \`test_continuum_convergence.py\` checks a manufactured smooth 1-D periodic solution at \(n=16,32,64,128\). The expected second-order error ratios are near 4.
+- The numerical test is a consistency/regression check, not the proof; the proof is in the continuum theorem document.
+- The continuum limit is for a flat torus specified in advance. It is not an emergent geometry theorem.
 
 ## Not claimed
 
-This is not a proof that the original article's equations are correct. It is not a derivation of Lorentzian geometry, Einstein's equations, quantum mechanics, particle masses, or cosmological observables. Those remain separate open research goals.
+No Lorentzian signature, Einstein equation, quantum field theory, particle spectrum, or cosmological prediction has been derived. The current \(g\) is a positive scalar response field.
 
-## Next gates
+## Next proof gates
 
-1. Execute the committed tests in a clean Python environment and record interpreter/NumPy versions.
-2. Add graph-distance kernel constructions and prove their stochasticity/regularity conditions.
-3. Derive and analyze a continuum limit for a specified graph sequence.
-4. Introduce a genuine tensor-valued spacetime geometry with signature and coordinate covariance if the target remains relativistic spacetime.
-5. Define observables and compare predictions against independent data.
+1. Extend from regular periodic lattices to irregular graph sequences using explicit convergence of Dirichlet forms/resolvents and compatible sampling/identification maps.
+2. Define an independent Lorentzian tensor or causal-cone variable; a positive scalar field alone cannot provide Lorentzian signature.
+3. Derive coordinate covariance and a continuum action/principle before claiming relativistic field equations.
+4. Define observables and blind comparisons with external data.
