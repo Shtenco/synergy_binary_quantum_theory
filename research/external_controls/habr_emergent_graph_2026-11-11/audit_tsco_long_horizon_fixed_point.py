@@ -174,8 +174,15 @@ def local_ball_certificate(psi, memory, psi0, kernel, decay):
     assert eps + q * radius < radius
     assert x_variation < box_margin
     assert np.min(np.abs(psi)) > 0.45
-    assert inner_residual > 1e-6
-    return K, q, w, eps, radius, x_variation, box_margin, inner_residual
+    q_inner = 0.9 + 0.1 * LAMBDA * DT * g
+    inner_variation = (
+        (1.0 - q_inner) * q_inner**14 * math.sqrt(N)
+        * (1.0 + B * ALPHA_TIME * float(w[1])) * radius
+    )
+    inner_lower_bound = inner_residual - inner_variation
+    assert inner_lower_bound > 1e-6
+    return (K, q, w, eps, radius, x_variation, box_margin,
+            inner_residual, inner_variation, inner_lower_bound)
 
 
 def main():
@@ -187,7 +194,8 @@ def main():
         metric_resolvent, decay,
     )
     rho = local_spectral_radius(psi_star, memory_star, kernel, decay)
-    Kbox, qbox, wbox, epsbox, radius, xvar, margin, inner_residual = (
+    (Kbox, qbox, wbox, epsbox, radius, xvar, margin,
+     inner_residual, inner_variation, inner_lower_bound) = (
         local_ball_certificate(psi_star, memory_star, psi0, kernel, decay)
     )
 
@@ -219,6 +227,8 @@ def main():
     print("local_ball_residual_and_radius:", epsbox, radius)
     print("local_ball_output_field_variation_and_margin:", xvar, margin)
     print("inner_stopping_residual:", inner_residual)
+    print("inner_stopping_residual_variation_bound:", inner_variation)
+    print("inner_stopping_residual_lower_bound_on_ball:", inner_lower_bound)
     print("same_forcing_initial_state_distances:", distances)
     assert np.all(metric_star == 0.5)
     assert max(residuals[0], residuals[1]) < 1e-8
