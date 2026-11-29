@@ -10,3 +10,13 @@
 6. **Proof obligations are separated.** Finite-graph existence/stability is proved; continuum and physical interpretation are not claimed.
 
 This is a replacement theory branch, not a source-compatible patch.
+
+
+## 2026-11-30 — irregular weighted graphs
+
+- Extended the contractive core from row-stochastic graph kernels to resolvents of reversible weighted graph Laplacians.
+- Proved a graph-uniform \(L^2(\mu)\) contraction with the same \(q<0.893\).
+- Added a fixed-point transfer theorem for graph sequences with changing Hilbert spaces.
+- Added an explicit consistency-defect estimate in terms of the two resolvent errors and forcing error.
+- Added numerical regression checks on irregular weighted graphs (12, 25, 50, 100 vertices).
+- Explicitly retained the limitation that Mosco convergence alone does not automatically prove convergence of the nonlinear TSCO map.
