@@ -56,3 +56,15 @@ See \`SMOOTHLY_GRADED_IRREGULAR_CYCLE_LIMIT_V1.md\`.
 - Proved \(O(h^2)\) resolvent consistency and, under explicit smoothness of the continuum fixed-point profiles, \(O(h^2)\) convergence of TSCO stationary states using the uniform contraction.
 - Manufactured-solution numerical regression at 16, 32, 64, 128, 256 vertices gave errors \(3.2374e-4, 8.1383e-5, 2.0374e-5, 5.0952e-6, 1.2739e-6\), with ratios approaching 4.
 - The limit circle and its smooth grading map are still prescribed. No emergent-geometry claim is made.
+
+
+## Internal metric selection — variational closure v1
+
+See `VARIATIONAL_METRIC_SELECTION_V1.md`.
+
+- Added a candidate strictly convex functional for positive normalized edge lengths on a fixed cycle, coupled to the squared field differences.
+- Proved existence, strict positivity, uniqueness, and the KKT equations for every finite cycle and every bounded field.
+- Proved `theta`-strong convexity and a conditional Lipschitz estimate for the selected metric when both minimizers stay above a common positive edge-length floor.
+- Proved uniform field selects the uniform cycle metric; uniqueness gives equivariance under cyclic shifts and reflections.
+- Added a SciPy implementation and regression tests. Local execution of the five checks passed: positivity/normalization/KKT, constant-field uniformity, rotation equivariance, correctly indexed reflection equivariance, and KKT stationarity.
+- This is a proposed variational ansatz, not derived from the original TSCO equations. It does not yet prove coupled field–geometry contraction, an n-uniform lower edge bound, or a continuum limit with internally selected geometry.
