@@ -94,5 +94,5 @@ See `RELATIVE_FORM_RESOLVENT_AND_COUPLED_CONTRACTION_V1.md`.
 - Proved a joint Banach contraction when `60 chi/q0 < 1-q`.
 - Explicit nonzero-coupling example: `q0=1000, chi=1, theta=.05, tau=0`; the small-gain product is `0.06 < 0.107 < 1-q`. A conservative balancing choice gives joint contraction factor below `0.956`.
 - The example has a deliberately weak geometric response: for bounded fields, the edge-load modulation is at most 0.4% relative to q0. It does not establish strong metric emergence.
-- Added an analytic scalar-multiplier solver for the `tau=0` metric minimizer and numerical coupled-map regression tests. Five checks are included; equivalent local executions verified KKT residual, normalization, weak nonuniformity, logarithmic sensitivity, and convergence of two starts.
+- Added an analytic scalar-multiplier solver for the `tau=0` metric minimizer and numerical coupled-map regression tests. Six checks are included; equivalent local executions verified KKT residual, normalization, weak nonuniformity, logarithmic sensitivity, the relative-form resolvent/supremum bounds for n=12,24,48, and convergence of two starts.
 - The previous `COUPLED_FIELD_GEOMETRY_SMALL_GAIN_V1.md` estimate remains a valid but much coarser sufficient bound. The new relative-form theorem supersedes it for the metric-cycle setting.
