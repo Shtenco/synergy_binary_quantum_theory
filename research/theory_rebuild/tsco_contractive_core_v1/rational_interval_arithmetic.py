@@ -286,3 +286,93 @@ def cycle_resolvent_interval_enclosures(
     return {"laplacian": L, "mass": mass, "stiffness": stiffness,
             "P_matrix": A_P, "R_matrix": A_R,
             "P": p_result, "R": r_result}
+
+
+def exp_fraction_bounds(value, bits=96):
+    """Exact dyadic enclosure of exp(value) for a rational scalar.
+
+    Range reduction chooses y=value/2**s with |y|<=1/2. A Taylor
+    polynomial through degree N is enclosed with a geometric bound on
+    the absolute tail. The positive interval is then squared s times.
+    """
+    value = Q(value)
+    if bits < 8:
+        raise ValueError("bits must be >= 8")
+    # Range reduction is exact.
+    s = 0
+    y = value
+    while abs(y) > Fraction(1, 2):
+        y /= 2
+        s += 1
+    # For |y|<=1/2, bound the tail after degree N by
+    # |y|^(N+1)/(N+1)! / (1-|y|/(N+2)).
+    N = max(24, bits)
+    term = Fraction(1)
+    total = term
+    for k in range(1, N+1):
+        term *= y / k
+        total += term
+    first_omitted = abs(term*y/Fraction(N+1))
+    ratio = abs(y)/Fraction(N+2)
+    tail = first_omitted/(1-ratio)
+    enclosure = RI(max(Fraction(0), total-tail), total+tail)
+    for _ in range(s):
+        enclosure = enclosure.square()
+    if enclosure.lo <= 0:
+        raise ArithmeticError("exp enclosure lost positivity")
+    return enclosure
+
+
+def exp_interval(value, bits=96):
+    """Monotone exact-rational enclosure of exp on an interval."""
+    value = as_interval(value)
+    lo = exp_fraction_bounds(value.lo, bits).lo
+    hi = exp_fraction_bounds(value.hi, bits).hi
+    return RI(lo, hi)
+
+
+def tanh_fraction_bounds(value, bits=96):
+    """Exact rational interval enclosure of tanh at a rational point."""
+    e = exp_fraction_bounds(2*Q(value), bits)
+    return (e-RI.point(1))/(e+RI.point(1))
+
+
+def tanh_interval(value, bits=96):
+    """Monotone exact-rational enclosure of tanh on an interval."""
+    value = as_interval(value)
+    lo = tanh_fraction_bounds(value.lo, bits).lo
+    hi = tanh_fraction_bounds(value.hi, bits).hi
+    return RI(lo, hi)
+
+
+def softmax_logit_intervals(logits, bits=96):
+    """Enclose normalized positive lengths from interval logits.
+
+    The final logit is fixed at zero, matching the repository coordinates
+    z_i=log(ell_i/ell_n). Each component is enclosed by monotonic interval
+    arithmetic. The resulting boxes contain every softmax vector generated
+    by any point in the input logit box; the exact sum-to-one relation is
+    retained mathematically, though independent component intervals may
+    overestimate it.
+    """
+    z = [as_interval(x) for x in logits]
+    full = z + [RI.point(0)]
+    exps = [exp_interval(x, bits) for x in full]
+    denominator = sum(exps, RI.point(0))
+    lengths = [x/denominator for x in exps]
+    if any(x.lo <= 0 for x in lengths):
+        raise ArithmeticError("softmax interval failed positivity")
+    return lengths
+
+
+def interval_cycle_matrices_from_logits(logits, bits=96):
+    """Build interval lengths, L, P and R from a logit-coordinate box.
+
+    This is a concrete bridge from the actual state coordinates to the
+    interval resolvent machinery. Preconditioners are still supplied by
+    the caller and must pass the exact M-matrix test.
+    """
+    lengths = softmax_logit_intervals(logits, bits)
+    L, mass, stiffness = cycle_laplacian_interval(lengths)
+    return {"lengths": lengths, "laplacian": L,
+            "mass": mass, "stiffness": stiffness}
