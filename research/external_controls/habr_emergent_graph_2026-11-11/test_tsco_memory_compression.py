@@ -45,11 +45,24 @@ def main():
     assert posterior_factor > 9.0
     assert qmax ** 15 > 0.20
 
+    # Source F(x) has a small but genuine jump at zero because clip(|x|, eps, ...)
+    # is multiplied by sign(x), while sign(0)=0.
+    beta = 0.9
+    gamma = 0.05
+    eps = 1e-8
+    def source_F(value):
+        safe = min(max(abs(value), eps), 10.0) * (1 if value > 0 else -1 if value < 0 else 0)
+        return beta * safe - gamma * safe ** 3
+    assert source_F(0.0) == 0.0
+    assert abs(source_F(1e-12) - (beta * eps - gamma * eps ** 3)) < 1e-20
+    assert source_F(1e-12) > 0.0
+
     print("PASS")
     print(f"memory_compression_direct_vs_recursive=PASS; r={r:.12f}")
     print(f"inner_iteration_closed_form_error={abs(x-closed):.3e}")
     print(f"q_max={qmax:.7f}; q_max^15={qmax**15:.12f}")
     print(f"posterior_error_factor={posterior_factor:.9f}")
+    print(f"source_F_right_limit_at_zero={beta*eps-gamma*eps**3:.12g}; F(0)=0")
 
 
 if __name__ == "__main__":
