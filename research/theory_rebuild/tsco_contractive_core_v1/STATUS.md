@@ -157,3 +157,13 @@ See `STRONG_COUPLING_CONTINUATION_AND_POSITIVE_MAJORANT_V1.md`.
 - The dominant eigenvector remains almost entirely in the metric-response block and aligned with its constant spatial mode.
 - Added strong_coupling_continuation.py and test_strong_coupling_continuation.py.
 - This is still floating-point evidence. The next rigorous step is an interval enclosure of a neighborhood Jacobian using a rational positive weight vector, together with interval Newton/Krawczyk validation of the fixed point.
+
+
+## Rational center majorant and explicit neighborhood budgets
+
+See `RATIONAL_CENTER_MAJORANT_AND_NEIGHBORHOOD_BUDGET_V1.md`.
+
+- Added `rational_majorant_certificate.py`: rationalizes a Perron weight vector and verifies all 63 weighted row inequalities using exact Fraction arithmetic on the exact rational representations of the binary64 center Jacobian entries.
+- Added per-row uncertainty budgets for a target contraction factor 0.95. An interval enclosure E for the Jacobian variation will be sufficient if E w is bounded by these row budgets times w.
+- Added regression tests for exact rational row arithmetic and the strong-coupling center margin.
+- Crucial limitation: this checks the represented binary64 center matrix, not the exact real Jacobian. The fixed point and Jacobian center remain float64. No interval Jacobian enclosure, Krawczyk inclusion, or nonlinear neighborhood proof has yet been obtained.
