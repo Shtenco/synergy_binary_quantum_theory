@@ -90,3 +90,32 @@ def test_interval_inverse_rejects_large_defect():
     from rational_interval_arithmetic import enclose_interval_matrix_inverse
     with pytest.raises(ArithmeticError):
         enclose_interval_matrix_inverse([[RI(2, 3)]], [[Fraction(1)]])
+
+
+def test_cycle_interval_laplacian_and_resolvents_at_uniform_metric():
+    from rational_interval_arithmetic import (
+        cycle_laplacian_interval, cycle_resolvent_interval_enclosures
+    )
+    n = 4
+    lengths = [RI(Fraction(1, n), Fraction(1, n)) for _ in range(n)]
+    L, mass, stiffness = cycle_laplacian_interval(lengths)
+    assert all(m == RI(Fraction(1, n), Fraction(1, n)) for m in mass)
+    assert all(sum((row[j] for row in L), RI.point(0)).contains(0)
+               for j in range(n))
+    # For a four-cycle, L has eigenvalues 0, 8, 8, 16. The exact
+    # rational inverses below are convenient preconditioners.
+    AP = [[RI.point(int(i == j)) + Fraction(3, 10)*L[i][j]
+           for j in range(n)] for i in range(n)]
+    AR = [[RI.point(int(i == j)) + Fraction(1, 10)*(
+              Fraction(1, 5)*L[i][j] + (Fraction(6, 5) if i == j else 0))
+           for j in range(n)] for i in range(n)]
+    from rational_interval_arithmetic import rational_matrix_inverse
+    P0 = rational_matrix_inverse([[x.lo for x in row] for row in AP])
+    R0 = rational_matrix_inverse([[x.lo for x in row] for row in AR])
+    out = cycle_resolvent_interval_enclosures(
+        lengths, P0, R0
+    )
+    assert all(x.lo <= x.hi for row in out["P"]["inverse"] for x in row)
+    assert all(x.lo <= x.hi for row in out["R"]["inverse"] for x in row)
+    assert out["P"]["absolute_defect"] == [[Fraction(0)]*n for _ in range(n)]
+    assert out["R"]["absolute_defect"] == [[Fraction(0)]*n for _ in range(n)]
