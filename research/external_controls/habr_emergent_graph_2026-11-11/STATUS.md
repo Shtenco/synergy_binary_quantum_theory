@@ -35,6 +35,7 @@
 - FINDINGS_019.md and audit_integer_kernel_full_matrices.py — exact SNF/saturated kernels for complete 69×6 and 70×6 matrices, 127 LLL vectors directly verified; source-style primitive kernels have indices 2^179 and 2^180.
 - TSCO_REPAIRED_EXISTENCE_UNIQUENESS_THEOREM.md — rigorous finite-dimensional proximal TSCO existence/uniqueness theorem under explicit hypotheses.
 - FINDINGS_020.md — scope and theorem audit; explicitly does not promote the raw article operator to proved.
+- FINDINGS_021.md and audit_public_tsco_iteration.py — source-level audit of public tsco.py / tsco_6.py and fixed-point search scripts; 15-step residual, post-tanh mismatch, time-grid quadrature error, graph-ensemble mismatch, and zero-objective fallback are documented.
 - test_tsco_repaired_theorem.py — dependency-free regression test for the scalar proximal model; executed successfully in the working environment.
 
 ## Confirmed quantitative checks
@@ -51,6 +52,7 @@
 - Literal standard-precedence parsing of JSON formula strings: 378 parse, 37 do not reproduce stored model_value, 2 fail parsing.
 - Current PDG 2026 neutron mean life is 878.3±0.4 s; the article's prediction is around 879.8–880.0 s depending on N convention.
 - Repaired proximal TSCO scalar regression: PASS; q=0.47619047619, unitary-phase input q=0.595238095238, x*=-2.27272727273.
+- Public simulator iteration regression: PASS; q=0.900025, q^15=0.205976936749, actual linspace spacing 0.005016722408 versus declared dt=0.005.
 
 ## Open gates — no complete-theory verdict
 
