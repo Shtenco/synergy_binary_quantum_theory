@@ -41,6 +41,8 @@ def verify_ball_certificate(weights, center_residual, jacobian_center_abs,
         raise ValueError("weights/radius must be positive and q in [0,1)")
     if any(x < 0 for row in C+E for x in row):
         raise ValueError("entrywise majorants must be nonnegative")
+    if any(x < 0 for x in residual):
+        raise ValueError("center residual inputs must be nonnegative upper bounds")
 
     center_ratios = []
     total_ratios = []
