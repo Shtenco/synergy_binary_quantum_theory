@@ -545,3 +545,71 @@ def strong_n16_candidate_resolvent_enclosures(
     return {"lengths": lengths, "laplacian": L, "mass": mass,
             "stiffness": stiffness, "P_matrix": AP, "R_matrix": AR,
             "P": P_result, "R": R_result}
+
+
+def strong_n16_resolvent_logit_derivatives(resolvent_data, bits=80):
+    """Enclose dP/dz_k and dR/dz_k over a certified n=16 geometry box.
+
+    Uses d ell_i/dz_k = ell_i(delta_ik-ell_k), differentiates the dual
+    masses and stiffness matrix, and applies
+      dP = -P (0.3 dL) P,
+      dR = -R (0.02 dL) R.
+    The input must be the result of strong_n16_candidate_resolvent_enclosures.
+    This is the geometry-to-resolvent part of the full Jacobian only.
+    """
+    ell = resolvent_data["lengths"]
+    L = resolvent_data["laplacian"]
+    P = resolvent_data["P"]["inverse"]
+    R = resolvent_data["R"]["inverse"]
+    n = 16
+    if len(ell) != n or len(P) != n or len(R) != n:
+        raise ValueError("expected n=16 resolvent enclosure data")
+    mass = resolvent_data["mass"]
+    dP_all, dR_all, dL_all = [], [], []
+    for k in range(n-1):
+        dell = []
+        for i in range(n):
+            factor = RI.point(int(i == k))-ell[k]
+            dell.append(_dyadic_mul(ell[i], factor, bits))
+        dmass = [
+            _dyadic_mul(
+                _dyadic_add(dell[i-1], dell[i], bits),
+                RI.point(Fraction(1, 2)), bits
+            ) for i in range(n)
+        ]
+        dK = [[RI.point(0) for _ in range(n)] for _ in range(n)]
+        for i in range(n):
+            j = (i+1) % n
+            inv_length = _dyadic_round_interval(ell[i].reciprocal(), bits)
+            inv_square = _dyadic_mul(inv_length, inv_length, bits)
+            dconductance = -_dyadic_mul(dell[i], inv_square, bits)
+            dK[i][i] = _dyadic_add(dK[i][i], dconductance, bits)
+            dK[j][j] = _dyadic_add(dK[j][j], dconductance, bits)
+            dK[i][j] = _dyadic_add(dK[i][j], -dconductance, bits)
+            dK[j][i] = _dyadic_add(dK[j][i], -dconductance, bits)
+        dL = []
+        for i in range(n):
+            row = []
+            mass_inverse = _dyadic_round_interval(mass[i].reciprocal(), bits)
+            mass_ratio = _dyadic_div(dmass[i], mass[i], bits)
+            for j in range(n):
+                first = _dyadic_mul(dK[i][j], mass_inverse, bits)
+                second = _dyadic_mul(mass_ratio, L[i][j], bits)
+                row.append(_dyadic_add(first, -second, bits))
+            dL.append(row)
+        dP = _dyadic_matmul(
+            _dyadic_matmul(P,
+                [[_dyadic_mul(RI.point(Fraction(3, 10)), dL[i][j], bits)
+                  for j in range(n)] for i in range(n)], bits),
+            P, bits
+        )
+        dR = _dyadic_matmul(
+            _dyadic_matmul(R,
+                [[_dyadic_mul(RI.point(Fraction(1, 50)), dL[i][j], bits)
+                  for j in range(n)] for i in range(n)], bits),
+            R, bits
+        )
+        dP_all.append([[-x for x in row] for row in dP])
+        dR_all.append([[-x for x in row] for row in dR])
+        dL_all.append(dL)
+    return {"dL_dz": dL_all, "dP_dz": dP_all, "dR_dz": dR_all}
