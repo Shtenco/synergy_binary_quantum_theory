@@ -180,3 +180,14 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added simplex-tangency and constant-field zero-derivative checks.
 - The new block complements the previously enclosed geometry-to-resolvent
   derivatives; it does not yet constitute the full state Jacobian.
+
+
+## 2026-11-30 — full n=16 interval Jacobian assembly
+
+- Added the complete (63\times63) interval Jacobian assembly in
+  ((\psi,I,g,z)) coordinates, combining all analytic derivative blocks
+  with interval resolvents, interval tanh slopes, and exact structural zeros.
+- Added a regression for matrix dimensions and the expected zero-block
+  structure.
+- The routine is a derivative enclosure for supplied boxes only; validated
+  fixed-point inclusion and local nonlinear contraction remain open.
