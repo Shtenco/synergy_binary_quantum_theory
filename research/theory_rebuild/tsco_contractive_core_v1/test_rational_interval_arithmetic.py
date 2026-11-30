@@ -266,3 +266,45 @@ def test_strong_n16_metric_optimizer_derivative_vanishes_at_constant_field():
     out = strong_n16_metric_optimizer_field_derivative(psi, lengths)
     assert all(x == RI.point(0)
                for row in out["dlogits_dpsi"] for x in row)
+
+
+
+def test_strong_n16_full_interval_jacobian_has_63x63_shape_and_sparsity():
+    from rational_interval_arithmetic import (
+        strong_n16_candidate_resolvent_enclosures,
+        strong_n16_metric_optimizer_field_derivative,
+        strong_n16_full_interval_jacobian
+    )
+    z = [
+        Fraction("-0.000285576060"), Fraction("-2.367343047620"),
+        Fraction("-3.315742855623"), Fraction("-3.329664639661"),
+        Fraction("-3.329664639661"), Fraction("-3.315742855623"),
+        Fraction("-2.367343047620"), Fraction("-0.000285576060"),
+        Fraction("0.000000000000"), Fraction("-2.366779458306"),
+        Fraction("-3.315723599309"), Fraction("-3.329664448516"),
+        Fraction("-3.329664448516"), Fraction("-3.315723599309"),
+        Fraction("-2.366779458306")
+    ]
+    data = strong_n16_candidate_resolvent_enclosures(z)
+    psi = [RI.point(Fraction(i-8, 100)) for i in range(16)]
+    memory = [RI.point(0) for _ in range(16)]
+    metric = [RI.point(1) for _ in range(16)]
+    forcing = [RI.point(0) for _ in range(16)]
+    optimizer = strong_n16_metric_optimizer_field_derivative(
+        psi, data["lengths"]
+    )
+    J = strong_n16_full_interval_jacobian(
+        psi, memory, metric, forcing, data, optimizer
+    )
+    assert len(J) == 63
+    assert all(len(row) == 63 for row in J)
+    assert all(x.lo <= x.hi for row in J for x in row)
+    # Memory update has no direct metric-field columns.
+    assert all(J[16+i][32+j] == RI.point(0)
+               for i in range(16) for j in range(16))
+    # Metric update has no memory columns.
+    assert all(J[32+i][16+j] == RI.point(0)
+               for i in range(16) for j in range(16))
+    # Geometry update has no direct memory, metric, or geometry columns.
+    assert all(J[48+i][j] == RI.point(0)
+               for i in range(15) for j in range(16, 63))
