@@ -989,11 +989,13 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
     center and radii define B=center+[-radii,radii]. residual encloses
     F(center), jacobian encloses DF(B), and preconditioner is a rational
     point matrix C. Returns the Krawczyk image and exact strict-inclusion
-    and contraction checks. A nonsingular C is required.
+    and contraction checks.
 
-    The uniqueness check uses ||I-C*DF(B)||_infinity < 1, a sufficient
-    uniform contraction/regularity condition on the convex box. Optional
-    positive weights select the weighted infinity norm for this test.
+    The uniqueness check uses ||I-C*DF(B)||_w < 1. This same strict bound
+    proves C nonsingular: if C were singular, C*J would be singular for
+    every enclosed J, so I-C*J would have eigenvalue one. Optional positive
+    weights select the weighted infinity norm for this test. If the bound
+    is not below one, preconditioner nonsingularity is not certified here.
     """
     x0 = [Q(x) for x in center]
     rad = [Q(x) for x in radii]
@@ -1035,12 +1037,13 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
     # beta<1 itself proves C nonsingular. If C were singular, C*J
     # would be singular, so I-C*J would have eigenvalue 1 and its induced
     # weighted norm could not be <1.
-    preconditioner_nonsingular = beta < 1
+    preconditioner_nonsingularity_certified = beta < 1
     return {"image": image, "box": box, "defect": defect,
             "contraction_bound": beta, "strict_inclusion": strict,
-            "preconditioner_nonsingular": preconditioner_nonsingular,
+            "preconditioner_nonsingularity_certified":
+                preconditioner_nonsingularity_certified,
             "unique_zero_certificate": bool(
-                strict and beta < 1 and preconditioner_nonsingular
+                strict and preconditioner_nonsingularity_certified
             )}
 
 
