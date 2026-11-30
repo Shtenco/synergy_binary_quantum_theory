@@ -122,3 +122,32 @@ The next proof obligation is to enclose the full fixed-point residual and
 apply a validated Krawczyk or contraction operator to the 63-dimensional
 state. Only after that may the geometry box be treated as containing the
 true fixed point.
+
+
+## Logit derivatives of both resolvents
+
+The interval layer now also differentiates the cycle geometry with respect
+to each of the 15 log-ratio coordinates. For \(k=1,\ldots,15\),
+\[
+\frac{\partial\ell_i}{\partial z_k}
+=\ell_i(\mathbf1_{i=k}-\ell_k),\quad i=1,\ldots,15,
+\qquad
+\frac{\partial\ell_{16}}{\partial z_k}
+=-\ell_{16}\ell_k.
+\]
+The implementation propagates these intervals through the dual masses
+\(\nu_i=(\ell_{i-1}+\ell_i)/2\), the stiffness
+\(K=\sum_i b_i b_i^T/\ell_i\), and \(L=M_\nu^{-1}K\). It then uses
+\[
+\partial_{z_k}P=-P(0.3\,\partial_{z_k}L)P,
+\qquad
+\partial_{z_k}R=-R(0.02\,\partial_{z_k}L)R.
+\]
+This supplies rigorous interval enclosures for the geometry-to-resolvent
+columns of the full Jacobian, over the same candidate geometry box.
+
+The regression test checks the 15 derivative matrices in each family have
+the required 16-by-16 shape and valid interval endpoints. It has not yet
+been executed by CI. The result is not the full 63-by-63 Jacobian: field,
+memory, metric-field, and variational-optimizer derivative blocks remain
+to be enclosed.
