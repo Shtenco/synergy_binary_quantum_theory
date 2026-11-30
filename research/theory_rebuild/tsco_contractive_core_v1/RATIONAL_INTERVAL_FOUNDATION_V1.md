@@ -247,3 +247,30 @@ This is a computational acceleration, not a relaxation: every coefficient
 of C is rational, the residual and Jacobian are interval enclosures, and the
 strict-inclusion and weighted-defect decisions remain exact. The candidate
 has not yet passed the complete 63D Krawczyk inclusion.
+
+
+## Exact interval arithmetic performance path
+
+`RI.__mul__` now has a scalar-point fast path. If one operand is the
+point interval [c,c], the product is formed directly from the two ordered
+endpoint products, with order reversed for c<0. This is exactly equivalent
+to the four-corner interval product and does not use floating-point
+rounding. It accelerates rational-preconditioner times interval-Jacobian
+products without changing the enclosure.
+
+The 63x63 Jacobian assembler also computes each of the 15 interval vectors
+(dP/dz_k) psi, (dR/dz_k) g, and (dR/dz_k) h only once and reuses them for
+all dependent output rows. This removes repeated identical interval
+matrix-vector products; it does not alter any derivative formula.
+
+Candidate positive weights are now proposed from a floating majorant
+|I-C mid(DG)|+|C| rad(DG), rather than from the roundoff-scale midpoint
+defect alone. The proposal includes interval width; it remains only a
+heuristic for selecting weights. The exact Fraction verifier evaluates the
+actual interval defect and remains the sole pass/fail gate.
+
+The CI candidate step now uses `--require-certificate` and fails unless
+the exact strict inclusion and weighted beta<1 conditions both hold. Its JSON
+diagnostic report is uploaded with `actions/upload-artifact` even if the
+certificate gate fails. Thus a green workflow is tied to the actual
+mathematical certificate, not merely execution of the candidate program.
