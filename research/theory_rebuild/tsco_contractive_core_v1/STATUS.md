@@ -369,3 +369,17 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   successfully and uploads the detailed report even when the certificate
   gate fails. A green workflow will therefore mean the strict inclusion and
   beta<1 gates both passed, not merely that the script ran.
+
+
+## 2026-12-01 — dyadic Krawczyk matrix products
+
+- The final 63x63 products C*DG(B) and C*G(x0) now support outward
+  rounding after every scalar product and accumulation to a 128-bit dyadic
+  grid. This caps rational denominator growth while preserving inclusion.
+- The symmetric-box term is evaluated by its exact radius
+  sum_i sup|D_ij| r_j, which is algebraically identical to multiplying
+  each interval defect by [-r_j,r_j] and summing.
+- Added a regression proving the dyadic path encloses the exact-rational
+  Krawczyk image and does not weaken the certificate conditions.
+- The candidate reports the exact weighted row bounds and the worst row
+  index, so any failed beta gate is directly diagnosable.

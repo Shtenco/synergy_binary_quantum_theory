@@ -259,3 +259,15 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added `--require-certificate` to make the candidate exit nonzero unless
   strict Krawczyk inclusion and the exact weighted defect bound both pass.
 - Added an always-uploaded JSON candidate report artifact to the workflow.
+
+
+## 2026-12-01 — outward-dyadic Krawczyk acceleration
+
+- Added optional outward-dyadic accumulation for C*DG(B) and C*G(x0).
+- The strong n=16 candidate now uses 128-bit dyadic products to limit exact
+  Fraction denominator growth without introducing floating-point bounds.
+- Replaced interval multiplication by symmetric domain radii with its exact
+  closed-form rational radius sum.
+- Added a containment regression comparing dyadic and exact Krawczyk images.
+- Added exact per-row weighted defect bounds and the worst row index to the
+  candidate report.

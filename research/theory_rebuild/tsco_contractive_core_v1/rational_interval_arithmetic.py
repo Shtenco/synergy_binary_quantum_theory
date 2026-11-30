@@ -432,6 +432,23 @@ def _dyadic_matmul(A, B, bits=80):
         out.append(row)
     return out
 
+def _dyadic_matvec(A, x, bits=80):
+    """Outward-dyadic interval matrix-vector product."""
+    if not A or any(len(row) != len(x) for row in A):
+        raise ValueError("incompatible matrix/vector")
+    out = []
+    for row in A:
+        total = RI.point(0)
+        for a, value in zip(row, x):
+            total = _dyadic_add(
+                total,
+                _dyadic_mul(as_interval(a), as_interval(value), bits),
+                bits
+            )
+        out.append(total)
+    return out
+
+
 
 def _dyadic_softmax(logits, radius, bits=80, exp_bits=80):
     z = [as_interval(x) for x in logits]
@@ -1005,7 +1022,7 @@ def fixed_point_equation_jacobian(map_jacobian):
 
 
 def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
-                       weights=None):
+                       weights=None, dyadic_bits=None):
     """Verify a rational Krawczyk inclusion for an interval Jacobian box.
 
     center and radii define B=center+[-radii,radii]. residual encloses
@@ -1036,7 +1053,15 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
     w = [Fraction(1)]*n if weights is None else [Q(x) for x in weights]
     if len(w) != n or any(x <= 0 for x in w):
         raise ValueError("weights must be positive and match state dimension")
-    CJ = interval_matmul(C, J)
+    if dyadic_bits is None:
+        CJ = interval_matmul(C, J)
+        correction = interval_matvec(C, f0)
+    else:
+        if not isinstance(dyadic_bits, int) or dyadic_bits < 16:
+            raise ValueError("dyadic_bits must be an integer >= 16")
+        C_interval = [[RI.point(x) for x in row] for row in C]
+        CJ = _dyadic_matmul(C_interval, J, dyadic_bits)
+        correction = _dyadic_matvec(C_interval, f0, dyadic_bits)
     defect = [[RI.point(int(i == j))-CJ[i][j] for j in range(n)]
               for i in range(n)]
     beta = max((
@@ -1044,14 +1069,16 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
             Fraction(0))/w[i]
         for i in range(n)
     ), default=Fraction(0))
-    correction = interval_matvec(C, f0)
     centered = [RI.point(x0[i])-correction[i] for i in range(n)]
-    symmetric_radii = [RI(-r, r) for r in rad]
-    spread = [
-        sum((defect[i][j]*symmetric_radii[j] for j in range(n)),
-            RI.point(0))
-        for i in range(n)
-    ]
+    # For D_ij=[a,b] and t_j in [-r_j,r_j], the exact interval
+    # product is [-max(|a|,|b|)r_j, +max(|a|,|b|)r_j]. Summing these
+    # symmetric products therefore needs only one rational radius sum.
+    spread = []
+    for i in range(n):
+        spread_radius = sum((
+            defect[i][j].abs_upper()*rad[j] for j in range(n)
+        ), Fraction(0))
+        spread.append(RI(-spread_radius, spread_radius))
     image = [centered[i]+spread[i] for i in range(n)]
     box = [RI(x0[i]-rad[i], x0[i]+rad[i]) for i in range(n)]
     strict = all(box[i].lo < image[i].lo and image[i].hi < box[i].hi

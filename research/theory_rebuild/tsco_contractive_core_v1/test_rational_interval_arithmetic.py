@@ -349,6 +349,23 @@ def test_krawczyk_inclusion_strict_and_unique_scalar():
     assert out["image"][0].hi == Fraction(6, 100)
 
 
+def test_krawczyk_dyadic_products_enclose_exact_path():
+    from rational_interval_arithmetic import krawczyk_inclusion
+    args = dict(
+        center=[Fraction(0)], radii=[Fraction(1, 10)],
+        residual=[RI.point(Fraction(-1, 20))],
+        jacobian=[[RI(Fraction(9, 10), Fraction(11, 10))]],
+        preconditioner=[[Fraction(1)]],
+    )
+    exact = krawczyk_inclusion(**args)
+    dyadic = krawczyk_inclusion(**args, dyadic_bits=96)
+    assert dyadic["image"][0].lo <= exact["image"][0].lo
+    assert dyadic["image"][0].hi >= exact["image"][0].hi
+    assert dyadic["contraction_bound"] >= exact["contraction_bound"]
+    assert dyadic["strict_inclusion"]
+    assert dyadic["unique_zero_certificate"]
+
+
 def test_krawczyk_uses_symmetric_domain_and_rejects_failed_inclusion():
     from rational_interval_arithmetic import krawczyk_inclusion
     # Defect is one-sided [0, 1/10]. Multiplication by [-r,r] must

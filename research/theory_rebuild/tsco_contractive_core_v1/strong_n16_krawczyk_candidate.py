@@ -104,7 +104,8 @@ def _positive_defect_weights(jacobian, preconditioner, digits=10):
 def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
                     logit_radius=Fraction(1, 10**7), digits=14,
                     interval_bits=96, log_bits=96,
-                    preconditioner_digits=12, resolvent_digits=12):
+                    preconditioner_digits=12, resolvent_digits=12,
+                    krawczyk_bits=128):
     n = 16
     forcing_float = 4.0*np.sin(2.0*np.pi*np.arange(n)/n)
     state_float = iterate_fixed_point(
@@ -177,7 +178,7 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
         center=center, radii=radii,
         residual=fixed_point_value,
         jacobian=jacobian, preconditioner=preconditioner,
-        weights=weights
+        weights=weights, dyadic_bits=krawczyk_bits
     )
 
     return {
@@ -210,6 +211,7 @@ def main():
     parser.add_argument("--bits", type=int, default=96)
     parser.add_argument("--preconditioner-digits", type=int, default=12)
     parser.add_argument("--resolvent-preconditioner-digits", type=int, default=12)
+    parser.add_argument("--krawczyk-bits", type=int, default=128)
     parser.add_argument(
         "--require-certificate", action="store_true",
         help="exit with status 2 unless strict inclusion and beta<1 are certified"
@@ -222,7 +224,8 @@ def main():
         digits=args.digits, interval_bits=args.bits,
         log_bits=args.bits,
         preconditioner_digits=args.preconditioner_digits,
-        resolvent_digits=args.resolvent_preconditioner_digits
+        resolvent_digits=args.resolvent_preconditioner_digits,
+        krawczyk_bits=args.krawczyk_bits
     )
     cert = report["certificate"]
     margins = [
@@ -256,6 +259,21 @@ def main():
         "unique_zero_certificate": cert["unique_zero_certificate"],
         "weights_min": str(min(report["weights"])),
         "weights_max": str(max(report["weights"])),
+        "krawczyk_dyadic_bits": args.krawczyk_bits,
+        "weighted_defect_worst_row_index": max(
+            range(len(cert["defect"])),
+            key=lambda i: sum((
+                cert["defect"][i][j].abs_upper()*report["weights"][j]
+                for j in range(len(report["weights"]))
+            ), Fraction(0))/report["weights"][i]
+        ),
+        "weighted_defect_row_bounds": [
+            str(sum((
+                cert["defect"][i][j].abs_upper()*report["weights"][j]
+                for j in range(len(report["weights"]))
+            ), Fraction(0))/report["weights"][i])
+            for i in range(len(report["weights"]))
+        ],
     }, indent=2))
     if args.require_certificate and not cert["unique_zero_certificate"]:
         print(

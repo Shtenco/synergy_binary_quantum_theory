@@ -274,3 +274,25 @@ the exact strict inclusion and weighted beta<1 conditions both hold. Its JSON
 diagnostic report is uploaded with `actions/upload-artifact` even if the
 certificate gate fails. Thus a green workflow is tied to the actual
 mathematical certificate, not merely execution of the candidate program.
+
+
+## Outward-dyadic acceleration inside the 63D Krawczyk operator
+
+`krawczyk_inclusion` accepts an optional `dyadic_bits` setting.
+When enabled, the products C*DG(B) and C*G(x0) are accumulated with outward
+rounding to a dyadic grid after each scalar product and addition. For 128
+bits, each rounded interval endpoint is a multiple of 2^-128. This caps
+intermediate Fraction denominator growth; it does not replace intervals by
+floating point. Every rounding is outward, so the exact rational products
+remain enclosed.
+
+The term D[-r,r] is also computed through its exact symmetric radius:
+for D_ij=[a,b], the product interval is exactly
+[-max(|a|,|b|)r_j, +max(|a|,|b|)r_j]. Summing these radii gives the same
+interval hull as general interval multiplication, using fewer rational
+operations.
+
+The candidate uses 128-bit dyadic Krawczyk products while the final beta,
+strict-inclusion, and nonsingularity tests remain exact rational comparisons
+on the outward-enclosed values. A regression checks that the dyadic Krawczyk
+image contains the exact-rational image for a scalar example.
