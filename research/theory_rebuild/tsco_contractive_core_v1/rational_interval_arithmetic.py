@@ -614,3 +614,83 @@ def strong_n16_resolvent_logit_derivatives(resolvent_data, bits=80):
         dR_all.append([[-x for x in row] for row in dR])
         dL_all.append(dL)
     return {"dL_dz": dL_all, "dP_dz": dP_all, "dR_dz": dR_all}
+
+
+def strong_n16_metric_optimizer_field_derivative(
+        psi, lengths, q0=Fraction(1, 100), chi=Fraction(10),
+        theta=Fraction(1, 20), bits=80):
+    """Enclose the 15-by-16 derivative d(log-length ratios)/d(psi).
+
+    This is the interval derivative of the tau=0 separable metric optimizer.
+    Inputs are interval boxes for psi and normalized positive edge lengths.
+    The differentiated KKT system includes the common multiplier variation,
+    so the output respects the fixed-total-length constraint. No floating
+    point arithmetic is used.
+    """
+    field = [as_interval(x) for x in psi]
+    ell = [as_interval(x) for x in lengths]
+    n = len(field)
+    if n != 16 or len(ell) != n:
+        raise ValueError("strong n=16 optimizer requires 16 field and length intervals")
+    if any(x.lo <= 0 for x in ell):
+        raise ValueError("edge-length intervals must be strictly positive")
+    if not sum(ell, RI.point(0)).contains(1):
+        raise ValueError("length intervals must contain normalized vectors")
+    q0, chi, theta = Q(q0), Q(chi), Q(theta)
+    if q0 <= 0 or chi < 0 or theta <= 0:
+        raise ValueError("require q0>0, chi>=0, theta>0")
+
+    edge = [_dyadic_add(field[(i+1) % n], -field[i], bits)
+            for i in range(n)]
+    loads = [_dyadic_add(
+        RI.point(q0),
+        _dyadic_mul(RI.point(chi),
+                    _dyadic_mul(edge[i], edge[i], bits), bits), bits
+    ) for i in range(n)]
+    curvature = []
+    for i in range(n):
+        ell2 = _dyadic_mul(ell[i], ell[i], bits)
+        ell3 = _dyadic_mul(ell2, ell[i], bits)
+        first = _dyadic_div(loads[i], ell3, bits)
+        second = _dyadic_div(RI.point(theta), ell2, bits)
+        curvature.append(_dyadic_add(first, second, bits))
+    if any(x.lo <= 0 for x in curvature):
+        raise ArithmeticError("KKT curvature interval is not strictly positive")
+    inverse_curvature = [_dyadic_div(RI.point(1), x, bits)
+                         for x in curvature]
+    denominator = sum(inverse_curvature, RI.point(0))
+    if denominator.lo <= 0:
+        raise ArithmeticError("KKT multiplier denominator is not positive")
+
+    # For edge i, d(load_i)/(2 ell_i^2) / d psi_j equals
+    # chi * edge_i * (delta_(i+1,j)-delta_(i,j)) / ell_i^2.
+    dlogits_dpsi = [[RI.point(0) for _ in range(n)] for _ in range(n-1)]
+    for j in range(n):
+        bload = []
+        for i in range(n):
+            incidence = int(j == (i+1) % n) - int(j == i)
+            numerator = _dyadic_mul(
+                RI.point(chi*incidence), edge[i], bits
+            )
+            ell2 = _dyadic_mul(ell[i], ell[i], bits)
+            bload.append(_dyadic_div(numerator, ell2, bits))
+        weighted_sum = sum((
+            _dyadic_mul(bload[i], inverse_curvature[i], bits)
+            for i in range(n)
+        ), RI.point(0))
+        dLambda = _dyadic_div(weighted_sum, denominator, bits)
+        dlength = [
+            _dyadic_mul(
+                _dyadic_add(bload[i], -dLambda, bits),
+                inverse_curvature[i], bits
+            ) for i in range(n)
+        ]
+        if not sum(dlength, RI.point(0)).contains(0):
+            raise ArithmeticError("interval KKT derivative lost length constraint")
+        for k in range(n-1):
+            first = _dyadic_div(dlength[k], ell[k], bits)
+            last = _dyadic_div(dlength[-1], ell[-1], bits)
+            dlogits_dpsi[k][j] = _dyadic_add(first, -last, bits)
+    return {"dlogits_dpsi": dlogits_dpsi,
+            "edge_gradient": edge, "loads": loads,
+            "kkt_curvature": curvature}
