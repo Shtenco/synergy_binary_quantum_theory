@@ -215,3 +215,8 @@ The interval foundation now includes:
 The KKT multiplier bracket is certified by endpoint inequalities: the lower multiplier endpoint has total-length lower bound at least one, and the upper endpoint has total-length upper bound at most one. The root is monotone decreasing in the multiplier and increasing in every load.
 
 These routines provide the residual side of a future Krawczyk check. They do not by themselves show that the chosen state box contains a zero. In particular, the float64 stationary point has not yet been enclosed in all 63 coordinates, and no strict Krawczyk inclusion has been computed.
+
+
+## Strong n=16 Krawczyk candidate assembly
+
+Added `strong_n16_krawczyk_candidate.py` to assemble the 63-dimensional rational center and box, resolvent enclosures over the logit box, point-center map value, interval Jacobian over the full box, optimizer derivative using the optimizer's own interval output lengths, and the rational Krawczyk preconditioner. The driver reports a certificate only when strict inclusion and the weighted defect bound pass. It has not yet been executed in the repository environment; no strong-coupling proof is claimed.
