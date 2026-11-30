@@ -218,7 +218,7 @@ This is a replacement theory branch, not a source-compatible patch.
 
 ## 2026-11-30 — strong n=16 Krawczyk assembly
 - Added a candidate driver assembling the rational 63D box, interval residual, interval Jacobian, and Krawczyk check.
-- Corrected the preconditioner to approximate `DF(center)^(-1)` rather than `(I-DF(center))^(-1)`.
+- The first candidate preconditioner was corrected to invert the midpoint of the Jacobian of the actual zero equation. For the fixed-point equation G=T-I, that Jacobian is DT-I; see the subsequent correction entry below.
 - Candidate execution and strict inclusion remain unverified.
 
 
