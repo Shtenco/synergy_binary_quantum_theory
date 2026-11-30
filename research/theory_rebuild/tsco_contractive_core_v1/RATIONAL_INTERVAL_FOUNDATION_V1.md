@@ -219,4 +219,4 @@ These routines provide the residual side of a future Krawczyk check. They do not
 
 ## Strong n=16 Krawczyk candidate assembly
 
-Added `strong_n16_krawczyk_candidate.py` to assemble the 63-dimensional rational center and box, resolvent enclosures over the logit box, point-center map value, interval Jacobian over the full box, optimizer derivative using the optimizer's own interval output lengths, and the rational Krawczyk preconditioner. The driver reports a certificate only when strict inclusion and the weighted defect bound pass. It has not yet been executed in the repository environment; no strong-coupling proof is claimed.
+Added `strong_n16_krawczyk_candidate.py` to assemble the 63-dimensional rational center and box, resolvent enclosures over the logit box, the fixed-point residual T(x0)-x0, the interval equation Jacobian DT(B)-I, the optimizer derivative using the optimizer's own interval output lengths, and the rational Krawczyk preconditioner. A first draft incorrectly supplied T(x0) and DT(B); that mismatch has been corrected. The driver has not yet been executed in the repository environment; no strong-coupling proof is claimed.
