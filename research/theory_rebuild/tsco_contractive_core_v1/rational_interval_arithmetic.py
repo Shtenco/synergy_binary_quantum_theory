@@ -1032,10 +1032,10 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
 
 
 def rational_krawczyk_preconditioner(jacobian, decimal_digits=12):
-    """Build exact-rational C by inverting a rounded midpoint of I-J.
+    """Build exact-rational C by inverting a rounded midpoint of DF.
 
-    The result is only a candidate preconditioner. Its validity is checked
-    later by krawczyk_inclusion using the full interval Jacobian box.
+    Krawczyk uses I-C*DF(B), so C must approximate DF(center)^(-1),
+    not (I-DF(center))^(-1). The full interval Jacobian still validates C.
     """
     J = [[as_interval(x) for x in row] for row in jacobian]
     n = len(J)
@@ -1043,6 +1043,4 @@ def rational_krawczyk_preconditioner(jacobian, decimal_digits=12):
         raise ValueError("Jacobian enclosure must be nonempty and square")
     if decimal_digits < 0:
         raise ValueError("decimal_digits must be nonnegative")
-    A = [[RI.point(int(i == j))-J[i][j] for j in range(n)]
-         for i in range(n)]
-    return _rational_midpoint_inverse(A, decimal_digits)
+    return _rational_midpoint_inverse(J, decimal_digits)
