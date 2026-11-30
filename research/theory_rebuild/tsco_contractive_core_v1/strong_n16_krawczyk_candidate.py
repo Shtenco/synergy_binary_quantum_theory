@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Assemble and attempt a rational Krawczyk certificate for strong n=16.
+
+This is a candidate verifier, not a proof by successful construction alone.
+A proof is reported only if the interval residual, interval Jacobian,
+preconditioner nonsingularity, weighted defect bound, and strict box
+inclusion all pass.
+"""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+import json
+import math
+
+import numpy as np
+
+from analytic_coupled_jacobian import iterate_fixed_point, pack_state
+from rational_interval_arithmetic import (
+    RI,
+    forcing_n16_enclosures,
+    krawczyk_inclusion,
+    rational_krawczyk_preconditioner,
+    strong_n16_candidate_resolvent_enclosures,
+    strong_n16_full_interval_jacobian,
+    strong_n16_interval_map_residual,
+    strong_n16_metric_optimizer_enclosure,
+    strong_n16_metric_optimizer_field_derivative,
+)
+
+
+def rationalize_float(value: float, digits: int = 12) -> Fraction:
+    """Convert a finite float through its decimal rendering to an exact Q."""
+    if not math.isfinite(float(value)):
+        raise ValueError("non-finite numerical candidate")
+    return Fraction(format(float(value), f".{digits}g"))
+
+
+def _box(center, radius):
+    return [RI(x-r, x+r) for x, r in zip(center, radius)]
+
+
+def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
+                    logit_radius=Fraction(1, 10**7), digits=14,
+                    interval_bits=96, log_bits=96,
+                    preconditioner_digits=8):
+    n = 16
+    forcing_float = 4.0*np.sin(2.0*np.pi*np.arange(n)/n)
+    state_float = iterate_fixed_point(
+        forcing_float, q0=0.01, chi=10.0, theta=0.05,
+        iterations=iterations
+    )
+    psi_f, memory_f, metric_f, lengths_f = state_float
+    logits_f = np.log(lengths_f[:-1]/lengths_f[-1])
+    center_float = np.concatenate((psi_f, memory_f, metric_f, logits_f))
+    center = [rationalize_float(x, digits) for x in center_float]
+    radii = ([state_radius]*(3*n) + [logit_radius]*(n-1))
+
+    psi_box = _box(center[:n], radii[:n])
+    memory_box = _box(center[n:2*n], radii[n:2*n])
+    metric_box = _box(center[2*n:3*n], radii[2*n:3*n])
+    logit_box = _box(center[3*n:], radii[3*n:])
+    forcing = forcing_n16_enclosures(bits=interval_bits)
+
+    # Resolvent enclosures cover the entire logit box, not only its center.
+    resolvent = strong_n16_candidate_resolvent_enclosures(
+        center[3*n:], radius=logit_radius, bits=interval_bits,
+        exp_bits=interval_bits,
+        preconditioner_digits=preconditioner_digits
+    )
+
+    # Evaluate F(y0)-y0 at point state coordinates, while retaining
+    # resolvents valid throughout the enclosing logit box.
+    point_psi = [RI.point(x) for x in center[:n]]
+    point_memory = [RI.point(x) for x in center[n:2*n]]
+    point_metric = [RI.point(x) for x in center[2*n:3*n]]
+    point_logits = [RI.point(x) for x in center[3*n:]]
+    residual_data = strong_n16_interval_map_residual(
+        point_psi, point_memory, point_metric, point_logits,
+        forcing, resolvent, bits=interval_bits,
+        tanh_bits=interval_bits, log_bits=log_bits
+    )
+
+    # The optimizer derivative uses the KKT output lengths for this same
+    # psi box; no independent geometry box is substituted.
+    optimizer_box = strong_n16_metric_optimizer_enclosure(
+        psi_box, bits=interval_bits, log_bits=log_bits
+    )
+    optimizer_derivative = strong_n16_metric_optimizer_field_derivative(
+        psi_box, optimizer_box["lengths"], bits=interval_bits
+    )
+    jacobian = strong_n16_full_interval_jacobian(
+        psi_box, memory_box, metric_box, forcing,
+        resolvent, optimizer_derivative,
+        tanh_bits=interval_bits, bits=interval_bits
+    )
+
+    preconditioner = rational_krawczyk_preconditioner(
+        jacobian, decimal_digits=preconditioner_digits
+    )
+    certificate = krawczyk_inclusion(
+        center=center, radii=radii,
+        residual=residual_data["residual"],
+        jacobian=jacobian, preconditioner=preconditioner
+    )
+
+    return {
+        "center": center,
+        "radii": radii,
+        "resolvent": resolvent,
+        "residual": residual_data["residual"],
+        "jacobian": jacobian,
+        "preconditioner": preconditioner,
+        "certificate": certificate,
+        "numerical_fixed_point_residual_inf": float(np.max(np.abs(
+            pack_state(__import__("coupled_metric_core").coupled_step(
+                *state_float, forcing_float, q0=0.01, chi=10.0, theta=0.05
+            )) - pack_state(state_float)
+        ))),
+        "metric_contrast": float(lengths_f.max()/lengths_f.min()),
+        "iterations": iterations,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--iterations", type=int, default=500)
+    parser.add_argument("--state-radius", default="1e-7")
+    parser.add_argument("--logit-radius", default="1e-7")
+    parser.add_argument("--digits", type=int, default=14)
+    parser.add_argument("--bits", type=int, default=96)
+    parser.add_argument("--preconditioner-digits", type=int, default=8)
+    args = parser.parse_args()
+    report = build_candidate(
+        iterations=args.iterations,
+        state_radius=Fraction(args.state_radius),
+        logit_radius=Fraction(args.logit_radius),
+        digits=args.digits, interval_bits=args.bits,
+        log_bits=args.bits,
+        preconditioner_digits=args.preconditioner_digits
+    )
+    cert = report["certificate"]
+    print(json.dumps({
+        "dimension": len(report["center"]),
+        "iterations": report["iterations"],
+        "numerical_fixed_point_residual_inf":
+            report["numerical_fixed_point_residual_inf"],
+        "metric_contrast": report["metric_contrast"],
+        "strict_inclusion": cert["strict_inclusion"],
+        "unique_zero_certificate": cert["unique_zero_certificate"],
+        "contraction_bound": str(cert["contraction_bound"]),
+        "center_correction": [str(x) for x in cert["center_correction"]],
+        "image": [[str(x.lo), str(x.hi)] for x in cert["image"]],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
