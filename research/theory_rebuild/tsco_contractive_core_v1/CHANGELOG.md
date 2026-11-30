@@ -245,3 +245,17 @@ This is a replacement theory branch, not a source-compatible patch.
 - Increased the Krawczyk preconditioner proposal precision to 12 significant
   decimal digits. No successful strong-coupling inclusion is claimed until
   the new CI run reports its exact margins and beta.
+
+
+## 2026-12-01 — exact interval acceleration and certificate-gated CI
+
+- Added exact point-interval multiplication fast paths, including negative
+  scalar ordering, with direct regression tests.
+- Reused geometry-resolvent Jacobian-vector products across output blocks,
+  eliminating redundant interval matvec computation without changing
+  formulas.
+- Improved numerical weight proposals using midpoint defect plus interval
+  Jacobian radius; exact Fraction checks still accept or reject.
+- Added `--require-certificate` to make the candidate exit nonzero unless
+  strict Krawczyk inclusion and the exact weighted defect bound both pass.
+- Added an always-uploaded JSON candidate report artifact to the workflow.
