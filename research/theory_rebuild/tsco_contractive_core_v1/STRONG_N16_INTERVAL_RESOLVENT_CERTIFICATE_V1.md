@@ -187,3 +187,45 @@ derivative. These tests have been committed but have not been executed in
 CI. This closes the optimizer-output derivative block only; it does not
 supply the other field/memory/metric-state columns or the full 63-by-63
 Jacobian.
+
+
+## Assembly of the full interval Jacobian
+
+A new assembler combines the previously enclosed derivative blocks into a
+single (63\times63) interval matrix in coordinates
+((\psi,I,g,z)), where (z\in\mathbb R^{15}). It accepts interval boxes
+for the three 16-vectors and forcing, the interval resolvent family and its
+15 geometry derivatives, and the (15\times16) variational-optimizer
+derivative.
+
+The assembled blocks follow the differentiated update equations:
+[
+D_\psi\psi^+=\operatorname{diag}(1-\tanh^2 s)\,aP,
+\quad D_I\psi^+=b\operatorname{diag}(1-\tanh^2s),
+\quad D_g\psi^+=c\operatorname{diag}(1-\tanh^2s),
+]
+[
+D_z\psi^+_{(:,k)}
+=\operatorname{diag}(1-\tanh^2s)\,a(\partial_{z_k}P)\psi,
+]
+[
+D_\psi I^+=(1-r)(P+\delta\operatorname{diag}(1-\tanh^2\psi)),
+\quad D_I I^+=rI,
+\quad D_z I^+_{(:,k)}=(1-r)(\partial_{z_k}P)\psi,
+]
+[
+D_\psi g^+=2\eta\lambda\kappa R\operatorname{diag}(\psi),
+\quad D_g g^+=R,
+\quad D_z g^+_{(:,k)}
+=(\partial_{z_k}R)g+\eta m(\partial_{z_k}R)h(\psi),
+]
+and (D_\psi z^+=D M(\psi)). Structural zero blocks are kept exactly
+zero. The hyperbolic-tangent slopes and all matrix-vector products are
+enclosed with rational intervals/outward dyadic rounding.
+
+The assembler is a reusable interval enclosure over whatever input boxes
+are supplied. A shape/sparsity regression now exercises it with the
+candidate geometry resolvents. This is not yet a fixed-point certificate:
+the field, memory, and metric-field input boxes used in a future Krawczyk
+step must still be justified by a validated residual/inclusion argument.
+No CI execution is currently confirmed.
