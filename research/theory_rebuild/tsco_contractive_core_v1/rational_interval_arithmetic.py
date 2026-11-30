@@ -719,12 +719,11 @@ def strong_n16_full_interval_jacobian(
         raise ValueError("all n=16 state and forcing vectors must have length 16")
     P = resolvent_data["P"]["inverse"]
     R = resolvent_data["R"]["inverse"]
-    dP = strong_n16_resolvent_logit_derivatives(
+    resolvent_derivatives = strong_n16_resolvent_logit_derivatives(
         resolvent_data, bits=bits
-    )["dP_dz"]
-    dR = strong_n16_resolvent_logit_derivatives(
-        resolvent_data, bits=bits
-    )["dR_dz"]
+    )
+    dP = resolvent_derivatives["dP_dz"]
+    dR = resolvent_derivatives["dR_dz"]
     G = optimizer_derivative["dlogits_dpsi"]
     if any(len(M) != n or any(len(row) != n for row in M)
            for M in (P, R)):
