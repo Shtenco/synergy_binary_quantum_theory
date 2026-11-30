@@ -388,6 +388,19 @@ def test_krawczyk_weighted_infinity_bound():
 
 
 
+def test_krawczyk_singular_preconditioner_cannot_be_certified():
+    from rational_interval_arithmetic import krawczyk_inclusion
+    out = krawczyk_inclusion(
+        center=[Fraction(0)], radii=[Fraction(1, 10)],
+        residual=[RI.point(0)],
+        jacobian=[[RI.point(1)]],
+        preconditioner=[[Fraction(0)]],
+    )
+    assert out["contraction_bound"] == 1
+    assert not out["preconditioner_nonsingularity_certified"]
+    assert not out["unique_zero_certificate"]
+
+
 def test_rational_krawczyk_preconditioner_inverts_midpoint_jacobian():
     from rational_interval_arithmetic import rational_krawczyk_preconditioner
     J = [
