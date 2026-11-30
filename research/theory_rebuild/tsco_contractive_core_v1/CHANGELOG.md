@@ -271,3 +271,14 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added a containment regression comparing dyadic and exact Krawczyk images.
 - Added exact per-row weighted defect bounds and the worst row index to the
   candidate report.
+
+
+## 2026-12-01 — integer kernels for outward-dyadic products
+
+- Reimplemented dyadic matrix and matrix-vector products using integer
+  endpoint pairs, four-corner integer products, and one outward division per
+  output entry.
+- Added mixed-sign rational interval tests comparing the integer kernels
+  against the exact Fraction matrix and vector products.
+- Preserved the exact Krawczyk beta, nonsingularity, and strict-inclusion
+  decision logic.

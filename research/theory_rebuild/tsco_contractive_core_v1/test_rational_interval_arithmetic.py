@@ -349,6 +349,39 @@ def test_krawczyk_inclusion_strict_and_unique_scalar():
     assert out["image"][0].hi == Fraction(6, 100)
 
 
+def test_dyadic_integer_matmul_and_matvec_enclose_exact_products():
+    from rational_interval_arithmetic import (
+        RI, interval_matmul, interval_matvec,
+        _dyadic_matmul, _dyadic_matvec,
+    )
+    A = [
+        [RI(Fraction(-2, 3), Fraction(4, 5)),
+         RI(Fraction(-1, 7), Fraction(2, 9))],
+        [RI(Fraction(3, 11), Fraction(5, 8)),
+         RI(Fraction(-4, 5), Fraction(-1, 6))],
+    ]
+    B = [
+        [RI(Fraction(-3, 4), Fraction(7, 5)),
+         RI(Fraction(2, 13), Fraction(5, 6))],
+        [RI(Fraction(-5, 9), Fraction(1, 3)),
+         RI(Fraction(-8, 7), Fraction(4, 11))],
+    ]
+    exact = interval_matmul(A, B)
+    dyadic = _dyadic_matmul(A, B, bits=96)
+    for i in range(2):
+        for j in range(2):
+            assert dyadic[i][j].lo <= exact[i][j].lo
+            assert dyadic[i][j].hi >= exact[i][j].hi
+
+    vector = [RI(Fraction(-2, 5), Fraction(3, 7)),
+              RI(Fraction(-4, 9), Fraction(5, 6))]
+    exact_vec = interval_matvec(A, vector)
+    dyadic_vec = _dyadic_matvec(A, vector, bits=96)
+    for i in range(2):
+        assert dyadic_vec[i].lo <= exact_vec[i].lo
+        assert dyadic_vec[i].hi >= exact_vec[i].hi
+
+
 def test_krawczyk_dyadic_products_enclose_exact_path():
     from rational_interval_arithmetic import krawczyk_inclusion
     args = dict(

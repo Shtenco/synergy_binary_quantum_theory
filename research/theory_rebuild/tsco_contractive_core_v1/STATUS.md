@@ -383,3 +383,17 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   Krawczyk image and does not weaken the certificate conditions.
 - The candidate reports the exact weighted row bounds and the worst row
   index, so any failed beta gate is directly diagnosable.
+
+
+## 2026-12-01 — integer-accumulated dyadic interval products
+
+- Replaced per-term Fraction dyadic matrix/vector accumulation with an
+  integer endpoint representation at scale 2^bits.
+- Every input endpoint is converted by exact integer floor/ceil. All four
+  corner products and dot-product sums are accumulated as integers at the
+  squared scale, then each output interval is rounded outward once.
+- Added 2x2 matrix and matrix-vector regressions with mixed-sign rational
+  intervals, checking containment of the exact Fraction products.
+- This affects only the arithmetic implementation of the outward-dyadic
+  enclosure; no floating-point arithmetic or weakened comparisons were
+  introduced.

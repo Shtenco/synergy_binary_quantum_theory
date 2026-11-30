@@ -296,3 +296,27 @@ The candidate uses 128-bit dyadic Krawczyk products while the final beta,
 strict-inclusion, and nonsingularity tests remain exact rational comparisons
 on the outward-enclosed values. A regression checks that the dyadic Krawczyk
 image contains the exact-rational image for a scalar example.
+
+
+## Integer-accumulated dyadic products
+
+The dyadic matrix kernels now use integer endpoint pairs instead of
+repeated Fraction operations. At scale S=2^bits, each rational interval
+[a,b] is enclosed by integer endpoints
+[ floor(a S), ceil(b S) ] / S using integer division only. For two such
+intervals, the four endpoint products are integers over S^2. A full dot
+product accumulates the minimum and maximum corner products as integers;
+one final floor/ceil division by S gives an outward enclosure on the 1/S
+grid. The same procedure is used for matrix-vector products.
+
+This is algebraically an interval matrix product: each input interval is
+first enlarged to its dyadic enclosure, interval multiplication is bounded
+by all four corners, and addition is exact at the common S^2 scale before
+the final outward rounding. It uses no binary floating-point values.
+Consequently the result contains the exact rational interval product.
+
+Regression tests compare these kernels against the exact Fraction
+`interval_matmul` and `interval_matvec` implementations on mixed-sign
+rational intervals. The Krawczyk 63x63 products benefit most because the
+integer work is performed with bounded-size numerators and a fixed scale,
+rather than carrying variable rational denominators through every term.

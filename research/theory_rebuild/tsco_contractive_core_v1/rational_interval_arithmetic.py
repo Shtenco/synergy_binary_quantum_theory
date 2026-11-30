@@ -416,36 +416,85 @@ def _dyadic_div(x, y, bits=80):
     return _dyadic_round_interval(as_interval(x)/as_interval(y), bits)
 
 
+def _scaled_floor(value, scale):
+    """Exact floor(value*scale) using integer arithmetic only."""
+    value = Q(value)
+    return (value.numerator*scale)//value.denominator
+
+
+def _scaled_ceil(value, scale):
+    """Exact ceil(value*scale) using integer arithmetic only."""
+    value = Q(value)
+    numerator = value.numerator*scale
+    return -((-numerator)//value.denominator)
+
+
+def _dyadic_integer_interval(value, scale):
+    """Outward-enclose a rational interval as integer endpoints / scale."""
+    value = as_interval(value)
+    return (_scaled_floor(value.lo, scale),
+            _scaled_ceil(value.hi, scale))
+
+
+def _dyadic_integer_dot(left, right, scale):
+    """Enclose a dot product of dyadic endpoint pairs at scale 1/scale.
+
+    Inputs are pairs (lo, hi) of integers representing intervals divided by
+    scale. Products therefore have denominator scale**2. Accumulation is
+    entirely integer; one final floor/ceil returns an outward enclosure on
+    the original dyadic grid.
+    """
+    lower = 0
+    upper = 0
+    for (alo, ahi), (blo, bhi) in zip(left, right):
+        products = (alo*blo, alo*bhi, ahi*blo, ahi*bhi)
+        lower += min(products)
+        upper += max(products)
+    return RI(Fraction(lower//scale, scale),
+              Fraction(-((-upper)//scale), scale))
+
+
 def _dyadic_matmul(A, B, bits=80):
+    """Outward-dyadic matrix product with integer accumulation.
+
+    Each input interval is first enclosed on a 2**-bits grid. Corner products
+    are accumulated as integers at the squared scale, then rounded outward
+    once per output entry. No floating-point arithmetic is used.
+    """
     if not A or not B or len(A[0]) != len(B):
         raise ValueError("incompatible matrices")
+    if any(len(row) != len(A[0]) for row in A):
+        raise ValueError("ragged left matrix")
+    if any(len(row) != len(B[0]) for row in B):
+        raise ValueError("ragged right matrix")
+    if bits < 1:
+        raise ValueError("bits must be positive")
+    scale = 1 << bits
+    left = [[_dyadic_integer_interval(x, scale) for x in row] for row in A]
+    right = [[_dyadic_integer_interval(x, scale) for x in row] for row in B]
     out = []
-    for i in range(len(A)):
+    for i in range(len(left)):
         row = []
-        for j in range(len(B[0])):
-            total = RI.point(0)
-            for k in range(len(B)):
-                total = _dyadic_add(
-                    total, _dyadic_mul(A[i][k], B[k][j], bits), bits
-                )
-            row.append(total)
+        for j in range(len(right[0])):
+            row.append(_dyadic_integer_dot(
+                left[i], [right[k][j] for k in range(len(right))], scale
+            ))
         out.append(row)
     return out
 
+
 def _dyadic_matvec(A, x, bits=80):
-    """Outward-dyadic interval matrix-vector product."""
+    """Outward-dyadic matrix-vector product with integer accumulation."""
     if not A or any(len(row) != len(x) for row in A):
         raise ValueError("incompatible matrix/vector")
+    if bits < 1:
+        raise ValueError("bits must be positive")
+    scale = 1 << bits
+    vector = [_dyadic_integer_interval(value, scale) for value in x]
     out = []
     for row in A:
-        total = RI.point(0)
-        for a, value in zip(row, x):
-            total = _dyadic_add(
-                total,
-                _dyadic_mul(as_interval(a), as_interval(value), bits),
-                bits
-            )
-        out.append(total)
+        left = [_dyadic_integer_interval(value, scale) for value in row]
+        out.append(_dyadic_integer_dot(left, vector, scale))
     return out
 
 
