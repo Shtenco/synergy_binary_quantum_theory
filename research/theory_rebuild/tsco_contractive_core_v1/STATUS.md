@@ -257,3 +257,18 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   CI run/status is available for the latest commits.
 - This closes only the geometry-to-resolvent derivative sub-block, not the
   full 63-by-63 Jacobian.
+
+
+## Interval derivative of the variational metric optimizer
+
+- Added a rational/outward-dyadic enclosure of the (15\times16) derivative
+  of the separable metric optimizer's log-ratio output with respect to the
+  16 field coordinates.
+- The differentiated KKT multiplier is included explicitly; the derivative
+  is tangent to the unit-length simplex, with an interval check that its
+  component sum contains zero.
+- Added exact-zero regression for constant fields and a nontrivial
+  nonconstant-field shape/positivity regression.
+- This closes only the (z^+\leftarrow\psi) Jacobian block. The full
+  63-by-63 interval Jacobian, validated state residual, Krawczyk inclusion,
+  and nonlinear invariant ball remain unproved. CI execution is unconfirmed.
