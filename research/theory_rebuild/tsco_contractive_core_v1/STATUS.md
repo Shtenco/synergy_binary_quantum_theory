@@ -245,3 +245,15 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - Scope is only the candidate geometry box. Exact fixed-point inclusion,
   interval 63x63 Jacobian, weighted neighborhood contraction, and
   invariant-ball proof remain open.
+
+
+## Interval derivatives of the n=16 resolvents
+
+- Added interval formulas for all 15 derivatives of the edge lengths,
+  dual masses, stiffness, and Laplacian with respect to log-length ratios.
+- Added interval enclosures for (\partial P/\partial z_k) and
+  (\partial R/\partial z_k) using the certified resolvent boxes.
+- Added shape/regression tests; execution remains unconfirmed because no
+  CI run/status is available for the latest commits.
+- This closes only the geometry-to-resolvent derivative sub-block, not the
+  full 63-by-63 Jacobian.
