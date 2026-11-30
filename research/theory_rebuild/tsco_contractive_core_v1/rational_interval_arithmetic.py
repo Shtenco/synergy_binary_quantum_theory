@@ -854,10 +854,10 @@ def _optimizer_multiplier_root(loads, theta, bits=160, iterations=220):
         return sum((_optimizer_length_at_multiplier(lam, q, theta, bits)
                     for q in loads), RI.point(0))
     lo = Fraction(1)
-    while total(lo).hi < 1:
+    while total(lo).lo < 1:
         lo /= 2
     hi = Fraction(1)
-    while total(hi).lo > 1:
+    while total(hi).hi > 1:
         hi *= 2
     for _ in range(iterations):
         mid = (lo+hi)/2
