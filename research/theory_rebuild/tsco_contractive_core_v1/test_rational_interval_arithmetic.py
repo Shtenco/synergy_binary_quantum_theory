@@ -308,3 +308,42 @@ def test_strong_n16_full_interval_jacobian_has_63x63_shape_and_sparsity():
     # Geometry update has no direct memory, metric, or geometry columns.
     assert all(J[48+i][j] == RI.point(0)
                for i in range(15) for j in range(16, 63))
+
+
+
+def test_krawczyk_inclusion_strict_and_unique_scalar():
+    from rational_interval_arithmetic import krawczyk_inclusion
+    out = krawczyk_inclusion(
+        center=[Fraction(0)], radii=[Fraction(1, 10)],
+        residual=[RI.point(Fraction(-1, 20))],
+        jacobian=[[RI(Fraction(9, 10), Fraction(11, 10))]],
+        preconditioner=[[Fraction(1)]]
+    )
+    assert out["contraction_bound"] == Fraction(1, 10)
+    assert out["strict_inclusion"]
+    assert out["unique_zero_certificate"]
+    assert out["image"][0].lo == Fraction(4, 100)
+    assert out["image"][0].hi == Fraction(6, 100)
+
+
+def test_krawczyk_uses_symmetric_domain_and_rejects_failed_inclusion():
+    from rational_interval_arithmetic import krawczyk_inclusion
+    # Defect is one-sided [0, 1/10]. Multiplication by [-r,r] must
+    # produce a symmetric spread [-r/10,r/10], not [0,r/10].
+    out = krawczyk_inclusion(
+        center=[Fraction(0)], radii=[Fraction(1, 10)],
+        residual=[RI.point(Fraction(0))],
+        jacobian=[[RI(Fraction(9, 10), Fraction(1))]],
+        preconditioner=[[Fraction(1)]]
+    )
+    assert out["image"][0] == RI(Fraction(-1, 100), Fraction(1, 100))
+    assert out["strict_inclusion"] and out["unique_zero_certificate"]
+
+    failed = krawczyk_inclusion(
+        center=[Fraction(0)], radii=[Fraction(1, 10)],
+        residual=[RI.point(Fraction(1, 5))],
+        jacobian=[[RI.point(1)]],
+        preconditioner=[[Fraction(1)]]
+    )
+    assert not failed["strict_inclusion"]
+    assert not failed["unique_zero_certificate"]
