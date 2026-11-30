@@ -791,7 +791,8 @@ def strong_n16_full_interval_jacobian(
     return J
 
 
-def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner):
+def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
+                       weights=None):
     """Verify a rational Krawczyk inclusion for an interval Jacobian box.
 
     center and radii define B=center+[-radii,radii]. residual encloses
@@ -800,7 +801,8 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner):
     and contraction checks. A nonsingular C is required.
 
     The uniqueness check uses ||I-C*DF(B)||_infinity < 1, a sufficient
-    uniform contraction/regularity condition on the convex box.
+    uniform contraction/regularity condition on the convex box. Optional
+    positive weights select the weighted infinity norm for this test.
     """
     x0 = [Q(x) for x in center]
     rad = [Q(x) for x in radii]
@@ -816,13 +818,20 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner):
         raise ValueError("preconditioner must be square and match state size")
     if any(r <= 0 for r in rad):
         raise ValueError("all box radii must be strictly positive")
+    w = [Fraction(1)]*n if weights is None else [Q(x) for x in weights]
+    if len(w) != n or any(x <= 0 for x in w):
+        raise ValueError("weights must be positive and match state dimension")
     # Exact rational inversion is used solely to reject singular C.
     rational_matrix_inverse(C)
 
     CJ = interval_matmul(C, J)
     defect = [[RI.point(int(i == j))-CJ[i][j] for j in range(n)]
               for i in range(n)]
-    beta = matrix_inf_norm_upper(defect)
+    beta = max((
+        sum((defect[i][j].abs_upper()*w[j] for j in range(n)),
+            Fraction(0))/w[i]
+        for i in range(n)
+    ), default=Fraction(0))
     correction = interval_matvec(C, f0)
     centered = [RI.point(x0[i])-correction[i] for i in range(n)]
     symmetric_radii = [RI(-r, r) for r in rad]
