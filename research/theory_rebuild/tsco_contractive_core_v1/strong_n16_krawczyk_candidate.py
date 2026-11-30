@@ -21,7 +21,6 @@ from rational_interval_arithmetic import (
     forcing_n16_enclosures,
     fixed_point_equation_jacobian,
     krawczyk_inclusion,
-    rational_krawczyk_preconditioner,
     strong_n16_candidate_resolvent_enclosures,
     strong_n16_full_interval_jacobian,
     strong_n16_interval_map_residual,
@@ -39,6 +38,30 @@ def rationalize_float(value: float, digits: int = 12) -> Fraction:
 
 def _box(center, radius):
     return [RI(x-r, x+r) for x, r in zip(center, radius)]
+
+
+def _numerical_rational_preconditioner(jacobian, digits=12):
+    """Propose an exact-rational C from a floating inverse of midpoint DG.
+
+    The numerical inversion is only a proposal. The exact interval defect
+    bound in krawczyk_inclusion is the acceptance test and proves C
+    nonsingular whenever the resulting bound is below one.
+    """
+    midpoint = np.array([
+        [float((x.lo+x.hi)/2) for x in row] for row in jacobian
+    ], dtype=float)
+    if midpoint.ndim != 2 or midpoint.shape[0] != midpoint.shape[1]:
+        raise ValueError("equation Jacobian midpoint must be square")
+    if not np.all(np.isfinite(midpoint)):
+        raise ValueError("equation Jacobian midpoint is non-finite")
+    try:
+        inverse = np.linalg.inv(midpoint)
+    except np.linalg.LinAlgError as exc:
+        raise ArithmeticError("numerical midpoint inverse proposal is singular") from exc
+    if not np.all(np.isfinite(inverse)):
+        raise ArithmeticError("numerical midpoint inverse proposal is non-finite")
+    return [[rationalize_float(value, digits) for value in row]
+            for row in inverse]
 
 
 def _positive_defect_weights(jacobian, preconditioner, digits=10):
@@ -61,7 +84,7 @@ def _positive_defect_weights(jacobian, preconditioner, digits=10):
 def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
                     logit_radius=Fraction(1, 10**7), digits=14,
                     interval_bits=96, log_bits=96,
-                    preconditioner_digits=8):
+                    preconditioner_digits=12, resolvent_digits=12):
     n = 16
     forcing_float = 4.0*np.sin(2.0*np.pi*np.arange(n)/n)
     state_float = iterate_fixed_point(
@@ -81,10 +104,18 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
     forcing = forcing_n16_enclosures(bits=interval_bits)
 
     # Resolvent enclosures cover the entire logit box, not only its center.
+    # The full-box resolvents feed the interval Jacobian. The center-only
+    # resolvents independently tighten G(center); using a full logit box for
+    # G(center) is valid but needlessly widens the Krawczyk center correction.
     resolvent = strong_n16_candidate_resolvent_enclosures(
         center[3*n:], radius=logit_radius, bits=interval_bits,
         exp_bits=interval_bits,
-        preconditioner_digits=preconditioner_digits
+        preconditioner_digits=resolvent_digits
+    )
+    center_resolvent = strong_n16_candidate_resolvent_enclosures(
+        center[3*n:], radius=Fraction(0), bits=interval_bits,
+        exp_bits=interval_bits,
+        preconditioner_digits=resolvent_digits
     )
 
     # Evaluate F(y0)-y0 at point state coordinates, while retaining
@@ -95,7 +126,7 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
     point_logits = [RI.point(x) for x in center[3*n:]]
     residual_data = strong_n16_interval_map_residual(
         point_psi, point_memory, point_metric, point_logits,
-        forcing, resolvent, bits=interval_bits,
+        forcing, center_resolvent, bits=interval_bits,
         tanh_bits=interval_bits, log_bits=log_bits
     )
 
@@ -118,8 +149,8 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
     # DG(B)=DT(B)-I.  Passing DT itself would certify the wrong equation.
     jacobian = fixed_point_equation_jacobian(map_jacobian)
     fixed_point_value = residual_data["residual"]
-    preconditioner = rational_krawczyk_preconditioner(
-        jacobian, decimal_digits=preconditioner_digits
+    preconditioner = _numerical_rational_preconditioner(
+        jacobian, digits=preconditioner_digits
     )
     weights = _positive_defect_weights(jacobian, preconditioner)
     certificate = krawczyk_inclusion(
@@ -133,6 +164,7 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
         "center": center,
         "radii": radii,
         "resolvent": resolvent,
+        "center_resolvent": center_resolvent,
         "residual": residual_data["residual"],
         "map_jacobian": map_jacobian,
         "jacobian": jacobian,
@@ -156,7 +188,8 @@ def main():
     parser.add_argument("--logit-radius", default="1e-7")
     parser.add_argument("--digits", type=int, default=14)
     parser.add_argument("--bits", type=int, default=96)
-    parser.add_argument("--preconditioner-digits", type=int, default=8)
+    parser.add_argument("--preconditioner-digits", type=int, default=12)
+    parser.add_argument("--resolvent-preconditioner-digits", type=int, default=12)
     args = parser.parse_args()
     report = build_candidate(
         iterations=args.iterations,
@@ -164,7 +197,8 @@ def main():
         logit_radius=Fraction(args.logit_radius),
         digits=args.digits, interval_bits=args.bits,
         log_bits=args.bits,
-        preconditioner_digits=args.preconditioner_digits
+        preconditioner_digits=args.preconditioner_digits,
+        resolvent_digits=args.resolvent_preconditioner_digits
     )
     cert = report["certificate"]
     margins = [
@@ -183,7 +217,9 @@ def main():
         "metric_contrast": report["metric_contrast"],
         "resolvent_P_neumann_beta": str(report["resolvent"]["P"]["beta"]),
         "resolvent_R_neumann_beta": str(report["resolvent"]["R"]["beta"]),
-        "preconditioner_nonsingular": True,
+        "center_resolvent_P_neumann_beta": str(report["center_resolvent"]["P"]["beta"]),
+        "center_resolvent_R_neumann_beta": str(report["center_resolvent"]["R"]["beta"]),
+        "preconditioner_nonsingular": cert["preconditioner_nonsingular"],
         "strict_inclusion": cert["strict_inclusion"],
         "minimum_inclusion_margin": str(min(margins)),
         "nonpositive_inclusion_margin_indices": [
