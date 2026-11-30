@@ -2,9 +2,10 @@
 """Exact rational and outward-dyadic interval primitives for TSCO validation.
 
 Endpoints are Fractions. Exact rational operations and fixed-grid outward
-rounding are both provided. The module certifies selected geometry and
-resolvent quantities; it does not yet enclose the full 63-dimensional
-nonlinear Jacobian or prove an invariant ball.
+rounding are provided for n=16 geometry, resolvents, optimizer derivatives,
+the complete 63-dimensional Jacobian, and the nonlinear map residual.
+The routines are proof components; a full strong-coupling fixed-point
+inclusion and invariant contraction ball are not yet certified.
 """
 from dataclasses import dataclass
 from fractions import Fraction
