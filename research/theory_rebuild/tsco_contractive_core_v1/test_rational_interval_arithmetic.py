@@ -373,7 +373,7 @@ def test_krawczyk_weighted_infinity_bound():
 
 
 
-def test_rational_krawczyk_preconditioner_inverts_midpoint_of_I_minus_J():
+def test_rational_krawczyk_preconditioner_inverts_midpoint_jacobian():
     from rational_interval_arithmetic import rational_krawczyk_preconditioner
     J = [
         [RI(Fraction(49, 100), Fraction(51, 100)), RI.point(0)],
