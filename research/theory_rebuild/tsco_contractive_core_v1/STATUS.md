@@ -286,3 +286,19 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   Krawczyk inclusion, or invariant-ball proof has been completed.
 - CI execution remains unconfirmed; the latest commit has no reported
   status checks or associated workflow runs.
+
+
+
+## Exact-rational Krawczyk verifier
+
+- Added a generic Krawczyk operator for rational centers/box radii,
+  interval residuals, interval Jacobians, and rational preconditioners.
+- Computes the symmetric-domain image (x_0-CF(x_0)+(I-CJ(B))[-r,r])
+  with outward interval arithmetic, verifies strict componentwise inclusion,
+  and checks a weighted infinity-norm contraction bound.
+- Rejects singular preconditioners by exact rational inversion.
+- Added synthetic tests for a successful scalar inclusion, a one-sided
+  defect interval, and a failed inclusion.
+- This is a proof primitive, not yet a certificate for the strong n=16
+  nonlinear map. Its 63-dimensional residual and validated state box remain
+  open. CI execution remains unconfirmed.
