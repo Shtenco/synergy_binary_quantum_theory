@@ -236,3 +236,33 @@ def test_strong_n16_interval_resolvent_logit_derivatives_have_full_shapes():
             assert len(matrix) == 16
             assert all(len(row) == 16 for row in matrix)
             assert all(x.lo <= x.hi for row in matrix for x in row)
+
+
+
+def test_strong_n16_metric_optimizer_interval_derivative_shapes_and_constraint():
+    from rational_interval_arithmetic import (
+        strong_n16_metric_optimizer_field_derivative
+    )
+    n = 16
+    lengths = [RI(Fraction(1, n), Fraction(1, n)) for _ in range(n)]
+    psi = [RI(Fraction(i-8, 20), Fraction(i-8, 20))
+           for i in range(n)]
+    out = strong_n16_metric_optimizer_field_derivative(psi, lengths)
+    J = out["dlogits_dpsi"]
+    assert len(J) == 15
+    assert all(len(row) == 16 for row in J)
+    assert all(x.lo <= x.hi for row in J for x in row)
+    assert any(x.abs_upper() > 0 for row in J for x in row)
+    assert all(x.lo > 0 for x in out["kkt_curvature"])
+
+
+def test_strong_n16_metric_optimizer_derivative_vanishes_at_constant_field():
+    from rational_interval_arithmetic import (
+        strong_n16_metric_optimizer_field_derivative
+    )
+    n = 16
+    lengths = [RI(Fraction(1, n), Fraction(1, n)) for _ in range(n)]
+    psi = [RI.point(Fraction(2, 5)) for _ in range(n)]
+    out = strong_n16_metric_optimizer_field_derivative(psi, lengths)
+    assert all(x == RI.point(0)
+               for row in out["dlogits_dpsi"] for x in row)
