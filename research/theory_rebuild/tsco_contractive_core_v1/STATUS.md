@@ -321,3 +321,7 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - Added `strong_n16_interval_map_residual`, which assembles all 63 components of `F(y)-y` from interval field, memory, metric, forcing, and supplied P/R inverse enclosures.
 - Added regression cases for the uniform optimizer and residual-vector structure.
 - Boundary: this primitive has not yet been applied to the strong-coupling candidate's complete 63-coordinate center and radii. No Krawczyk inclusion or fixed-point proof is claimed. Its caller must ensure that the supplied P/R inverse enclosures cover the logit box.
+
+
+- Added `strong_n16_krawczyk_candidate.py` to connect the candidate state, interval residual, interval Jacobian, and Krawczyk verifier. Execution remains pending.
+- Corrected the rational Krawczyk preconditioner: it now inverts the midpoint of `DF`, not `I-DF`; the latter is not the required preconditioner for the implemented Krawczyk operator.
