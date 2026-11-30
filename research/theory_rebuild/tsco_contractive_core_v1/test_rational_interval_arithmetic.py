@@ -21,7 +21,7 @@ def test_matrix_product_contains_all_endpoint_products():
 
 def test_neumann_inverse_certificate_for_near_identity_family():
     A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI.point(0)],
-         [RI(0), RI(Fraction(199, 200), Fraction(201, 200))]]
+         [RI.point(0), RI(Fraction(199, 200), Fraction(201, 200))]]
     R = [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
     result = verify_inverse_neumann(R, A)
     assert result["eta"] == Fraction(1, 100)
@@ -61,8 +61,8 @@ def test_exact_forcing_enclosures_have_symmetry_and_special_values():
 
 def test_interval_inverse_encloses_every_diagonal_member():
     from rational_interval_arithmetic import enclose_interval_matrix_inverse
-    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(0)],
-         [RI(0), RI(Fraction(199, 200), Fraction(201, 200))]]
+    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI.point(0)],
+         [RI.point(0), RI(Fraction(199, 200), Fraction(201, 200))]]
     result = enclose_interval_matrix_inverse(
         A, [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
     )
@@ -77,7 +77,7 @@ def test_interval_inverse_encloses_every_diagonal_member():
 def test_interval_inverse_handles_small_off_diagonal_uncertainty():
     from rational_interval_arithmetic import enclose_interval_matrix_inverse
     A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(Fraction(-1, 100), Fraction(1, 100))],
-         [RI(-1, 100), RI(Fraction(99, 100), Fraction(101, 100))]]
+         [RI(Fraction(-1, 100), Fraction(1, 100)), RI(Fraction(99, 100), Fraction(101, 100))]]
     result = enclose_interval_matrix_inverse(
         A, [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
     )
