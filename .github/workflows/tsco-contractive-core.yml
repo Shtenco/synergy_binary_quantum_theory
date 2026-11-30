@@ -45,4 +45,4 @@ jobs:
             --state-radius 1e-7 \
             --logit-radius 1e-7 \
             --bits 96 \
-            --preconditioner-digits 8
+            --preconditioner-digits 12
