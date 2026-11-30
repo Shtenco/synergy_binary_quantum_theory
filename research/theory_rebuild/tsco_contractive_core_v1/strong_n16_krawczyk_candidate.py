@@ -40,6 +40,23 @@ def _box(center, radius):
     return [RI(x-r, x+r) for x, r in zip(center, radius)]
 
 
+def _positive_defect_weights(jacobian, preconditioner, digits=10):
+    """Numerically propose positive weights; exact Krawczyk check decides validity."""
+    n = len(jacobian)
+    Jmid = np.array([
+        [float((x.lo+x.hi)/2) for x in row] for row in jacobian
+    ], dtype=float)
+    C = np.array([[float(x) for x in row] for row in preconditioner],
+                 dtype=float)
+    defect_abs = np.abs(np.eye(n)-C@Jmid)
+    values, vectors = np.linalg.eig(defect_abs)
+    index = int(np.argmax(values.real))
+    vector = np.abs(vectors[:, index].real)
+    floor = max(float(vector.max())*1e-12, 1e-30)
+    vector = np.maximum(vector, floor)
+    vector /= vector.max()
+    return [rationalize_float(x, digits) for x in vector]
+
 def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
                     logit_radius=Fraction(1, 10**7), digits=14,
                     interval_bits=96, log_bits=96,
@@ -103,10 +120,12 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
         residual_data["residual"][i] + RI.point(center[i])
         for i in range(63)
     ]
+    weights = _positive_defect_weights(jacobian, preconditioner)
     certificate = krawczyk_inclusion(
         center=center, radii=radii,
         residual=fixed_point_value,
-        jacobian=jacobian, preconditioner=preconditioner
+        jacobian=jacobian, preconditioner=preconditioner,
+        weights=weights
     )
 
     return {
@@ -116,6 +135,7 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
         "residual": residual_data["residual"],
         "jacobian": jacobian,
         "preconditioner": preconditioner,
+        "weights": weights,
         "certificate": certificate,
         "numerical_fixed_point_residual_inf": float(np.max(np.abs(
             pack_state(__import__("coupled_metric_core").coupled_step(
@@ -154,6 +174,7 @@ def main():
         "strict_inclusion": cert["strict_inclusion"],
         "unique_zero_certificate": cert["unique_zero_certificate"],
         "contraction_bound": str(cert["contraction_bound"]),
+        "weights_min": str(min(report["weights"])),
         "image": [[str(x.lo), str(x.hi)] for x in cert["image"]],
     }, indent=2))
 
