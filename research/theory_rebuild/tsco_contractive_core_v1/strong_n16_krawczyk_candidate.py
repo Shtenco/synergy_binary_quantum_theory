@@ -3,8 +3,9 @@
 
 This is a candidate verifier, not a proof by successful construction alone.
 A proof is reported only if the interval residual, interval Jacobian,
-preconditioner nonsingularity, weighted defect bound, and strict box
-inclusion all pass.
+a weighted defect bound below one and strict box inclusion all pass.
+The floating inverse is only a rational preconditioner proposal; exact
+interval arithmetic validates its use and certifies nonsingularity.
 """
 from __future__ import annotations
 
@@ -219,7 +220,9 @@ def main():
         "resolvent_R_neumann_beta": str(report["resolvent"]["R"]["beta"]),
         "center_resolvent_P_neumann_beta": str(report["center_resolvent"]["P"]["beta"]),
         "center_resolvent_R_neumann_beta": str(report["center_resolvent"]["R"]["beta"]),
-        "preconditioner_nonsingular": cert["preconditioner_nonsingular"],
+        "preconditioner_nonsingularity_certified": cert[
+            "preconditioner_nonsingularity_certified"
+        ],
         "strict_inclusion": cert["strict_inclusion"],
         "minimum_inclusion_margin": str(min(margins)),
         "nonpositive_inclusion_margin_indices": [
