@@ -12,6 +12,14 @@ def test_exact_outward_arithmetic_and_square():
     assert (x * RI.point(Fraction(-2, 3))) == RI(Fraction(-1, 3), Fraction(2, 9))
 
 
+def test_point_interval_multiplication_fast_path_exact():
+    x = RI(Fraction(-2), Fraction(3))
+    assert RI.point(Fraction(4))*x == RI(Fraction(-8), Fraction(12))
+    assert x*RI.point(Fraction(-2)) == RI(Fraction(-6), Fraction(4))
+    assert RI.point(0)*x == RI.point(0)
+    assert RI.point(Fraction(-3, 2))*RI(Fraction(-2), Fraction(5)) == RI(Fraction(-15, 2), Fraction(3))
+
+
 def test_matrix_product_contains_all_endpoint_products():
     A = [[RI(1, 2), RI(-1, 1)]]
     B = [[RI(2, 3)], [RI(4, 5)]]
