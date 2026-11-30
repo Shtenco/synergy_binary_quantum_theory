@@ -382,5 +382,5 @@ def test_rational_krawczyk_preconditioner_inverts_midpoint_of_I_minus_J():
     C = rational_krawczyk_preconditioner(J, decimal_digits=8)
     assert C == [
         [Fraction(2), Fraction(0)],
-        [Fraction(0), Fraction(40, 29)]
+        [Fraction(0), Fraction(40, 11)]
     ]
