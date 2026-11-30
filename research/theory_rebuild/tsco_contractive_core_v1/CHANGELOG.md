@@ -152,3 +152,13 @@ This is a replacement theory branch, not a source-compatible patch.
   assembly of cycle geometry from those boxes.
 - Added synthetic tests. The strongly coupled n=16 center box and its
   interval resolvents are still not certified.
+
+
+## 2026-11-30 — strong n=16 candidate interval resolvents
+
+- Added an outward-dyadic pipeline from a rational logit box to interval
+  cycle geometry and both resolvent matrix families.
+- Added rational midpoint preconditioners and an exact induced-infinity
+  Neumann bound for inverse enclosures.
+- Added a strong-coupling regression test and documented its precise scope.
+- The candidate box is not yet proved to contain the exact fixed point.
