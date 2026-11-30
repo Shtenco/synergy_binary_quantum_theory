@@ -9,7 +9,7 @@ def test_exact_outward_arithmetic_and_square():
     x = RI(Fraction(-1, 3), Fraction(1, 2))
     assert x.square() == RI(0, Fraction(1, 4))
     assert (x + RI.point(Fraction(1, 3))).lo == 0
-    assert (x * RI(Fraction(-2, 3))) == RI(Fraction(-1, 3), Fraction(2, 9))
+    assert (x * RI.point(Fraction(-2, 3))) == RI(Fraction(-1, 3), Fraction(2, 9))
 
 
 def test_matrix_product_contains_all_endpoint_products():
