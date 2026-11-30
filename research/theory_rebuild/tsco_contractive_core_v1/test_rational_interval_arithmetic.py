@@ -167,3 +167,38 @@ def test_softmax_cycle_laplacian_interval_bridge():
     assert len(out["lengths"]) == 4
     assert all(x.lo > 0 for x in out["lengths"])
     assert all(x.lo <= x.hi for row in out["laplacian"] for x in row)
+
+
+def test_strong_n16_candidate_geometry_has_certified_resolvent_enclosures():
+    from rational_interval_arithmetic import (
+        strong_n16_candidate_resolvent_enclosures
+    )
+    z = [
+        Fraction("-0.000285576060"),
+        Fraction("-2.367343047620"),
+        Fraction("-3.315742855623"),
+        Fraction("-3.329664639661"),
+        Fraction("-3.329664639661"),
+        Fraction("-3.315742855623"),
+        Fraction("-2.367343047620"),
+        Fraction("-0.000285576060"),
+        Fraction("0.000000000000"),
+        Fraction("-2.366779458306"),
+        Fraction("-3.315723599309"),
+        Fraction("-3.329664448516"),
+        Fraction("-3.329664448516"),
+        Fraction("-3.315723599309"),
+        Fraction("-2.366779458306"),
+    ]
+    out = strong_n16_candidate_resolvent_enclosures(
+        z, radius=Fraction(1, 10**12), bits=80,
+        exp_bits=80, preconditioner_digits=12
+    )
+    assert len(out["lengths"]) == 16
+    assert all(x.lo > 0 for x in out["lengths"])
+    assert out["P"]["beta"] < Fraction(1, 10**7)
+    assert out["R"]["beta"] < Fraction(1, 10**8)
+    assert out["P"]["entry_error_bound"] < Fraction(1, 10**7)
+    assert out["R"]["entry_error_bound"] < Fraction(1, 10**8)
+    assert all(x.lo <= x.hi for row in out["P"]["inverse"] for x in row)
+    assert all(x.lo <= x.hi for row in out["R"]["inverse"] for x in row)
