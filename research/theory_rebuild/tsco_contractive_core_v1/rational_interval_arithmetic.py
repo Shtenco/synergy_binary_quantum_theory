@@ -972,6 +972,16 @@ def strong_n16_interval_map_residual(
     return {"residual": residual, "mapped_state": mapped,
             "optimizer": optimizer}
 
+def fixed_point_equation_jacobian(map_jacobian):
+    """Convert an interval DT enclosure into DG=DT-I for G(x)=T(x)-x."""
+    J = [[as_interval(x) for x in row] for row in map_jacobian]
+    n = len(J)
+    if n == 0 or any(len(row) != n for row in J):
+        raise ValueError("map Jacobian enclosure must be nonempty and square")
+    return [[J[i][j]-RI.point(int(i == j)) for j in range(n)]
+            for i in range(n)]
+
+
 def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
                        weights=None):
     """Verify a rational Krawczyk inclusion for an interval Jacobian box.
