@@ -200,8 +200,8 @@ state box whose inclusion has been established.
 
 
 A helper now constructs a rational candidate preconditioner by exactly
-inverting a decimal-rationalized midpoint of I-J(B). This is not itself
-a proof: the complete interval Krawczyk check still verifies nonsingularity
+inverting a decimal-rationalized midpoint of J(B), as required by the
+Krawczyk defect I-CJ(B). This is not itself a proof: the complete interval Krawczyk check still verifies nonsingularity
 of the candidate and strict inclusion using the full interval Jacobian.
 
 
