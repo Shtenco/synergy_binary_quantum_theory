@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact rational interval primitives for validated finite-dimensional bounds.
+"""Exact rational and outward-dyadic interval primitives for TSCO validation.
 
-Endpoints are Fractions, so every arithmetic operation is outward exact.
-This module intentionally does not claim to enclose TSCO transcendental
-operations or its 63-dimensional Jacobian yet.
+Endpoints are Fractions. Exact rational operations and fixed-grid outward
+rounding are both provided. The module certifies selected geometry and
+resolvent quantities; it does not yet enclose the full 63-dimensional
+nonlinear Jacobian or prove an invariant ball.
 """
 from dataclasses import dataclass
 from fractions import Fraction
