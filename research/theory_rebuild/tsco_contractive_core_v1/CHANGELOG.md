@@ -170,3 +170,13 @@ This is a replacement theory branch, not a source-compatible patch.
   Laplacian, and both resolvents with respect to all 15 logit coordinates.
 - Added regression tests for derivative matrix dimensions and interval
   validity. Full Jacobian and fixed-point ball certificates remain open.
+
+
+## 2026-11-30 — interval metric-optimizer derivative
+
+- Added outward interval differentiation of the separable variational
+  optimizer in all 16 field directions, including the KKT multiplier
+  correction and conversion to 15 log-length-ratio outputs.
+- Added simplex-tangency and constant-field zero-derivative checks.
+- The new block complements the previously enclosed geometry-to-resolvent
+  derivatives; it does not yet constitute the full state Jacobian.
