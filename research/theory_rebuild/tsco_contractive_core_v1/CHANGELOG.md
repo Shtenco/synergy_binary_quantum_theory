@@ -162,3 +162,11 @@ This is a replacement theory branch, not a source-compatible patch.
   Neumann bound for inverse enclosures.
 - Added a strong-coupling regression test and documented its precise scope.
 - The candidate box is not yet proved to contain the exact fixed point.
+
+
+## 2026-11-30 — interval derivatives of n=16 resolvents
+
+- Added outward interval differentiation of the softmax geometry, cycle
+  Laplacian, and both resolvents with respect to all 15 logit coordinates.
+- Added regression tests for derivative matrix dimensions and interval
+  validity. Full Jacobian and fixed-point ball certificates remain open.
