@@ -323,5 +323,5 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - Boundary: this primitive has not yet been applied to the strong-coupling candidate's complete 63-coordinate center and radii. No Krawczyk inclusion or fixed-point proof is claimed. Its caller must ensure that the supplied P/R inverse enclosures cover the logit box.
 
 
-- Added `strong_n16_krawczyk_candidate.py` to connect the candidate state, interval residual, interval Jacobian, and Krawczyk verifier. Execution remains pending.
-- Corrected the rational Krawczyk preconditioner: it now inverts the midpoint of `DF`, not `I-DF`; the latter is not the required preconditioner for the implemented Krawczyk operator.
+- Added `strong_n16_krawczyk_candidate.py` to connect the candidate state, interval residual, interval Jacobian, and Krawczyk verifier. The driver now consistently treats the fixed-point equation as G(x)=T(x)-x: it passes the interval enclosure of T(x0)-x0 and transforms the map Jacobian enclosure to DT(B)-I before constructing the preconditioner.
+- A previous draft incorrectly paired T(x0) with DT(B), which would have certified the wrong zero equation. That draft is superseded. The corrected driver has not yet been executed; no strong-coupling fixed-point proof is claimed.
