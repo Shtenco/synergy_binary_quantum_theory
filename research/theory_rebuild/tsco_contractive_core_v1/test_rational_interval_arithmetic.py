@@ -370,3 +370,17 @@ def test_krawczyk_weighted_infinity_bound():
     assert out["contraction_bound"] == Fraction(1, 10)
     assert out["strict_inclusion"]
     assert out["unique_zero_certificate"]
+
+
+
+def test_rational_krawczyk_preconditioner_inverts_midpoint_of_I_minus_J():
+    from rational_interval_arithmetic import rational_krawczyk_preconditioner
+    J = [
+        [RI(Fraction(49, 100), Fraction(51, 100)), RI.point(0)],
+        [RI.point(0), RI(Fraction(1, 4), Fraction(3, 10))]
+    ]
+    C = rational_krawczyk_preconditioner(J, decimal_digits=8)
+    assert C == [
+        [Fraction(2), Fraction(0)],
+        [Fraction(0), Fraction(40, 29)]
+    ]
