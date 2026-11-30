@@ -208,3 +208,9 @@ This is a replacement theory branch, not a source-compatible patch.
 
 - Added a rational Krawczyk preconditioner builder based on the exact inverse
   of a decimal-rationalized midpoint of I-J(B), with a regression test.
+
+## 2026-11-30 — interval map residual
+- Added rational logarithm bounds, a KKT-based interval metric-optimizer enclosure, and a 63-component interval map-residual evaluator for the strong n=16 model.
+- Added tests for the uniform metric optimizer and synthetic residual structure.
+- Corrected KKT multiplier bracketing so endpoint inequalities certify the root bracket even when an interval evaluation overlaps the target value one.
+- CI/test execution and the full strong-coupling Krawczyk certificate remain unconfirmed.
