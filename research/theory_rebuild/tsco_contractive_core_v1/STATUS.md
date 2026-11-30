@@ -312,3 +312,12 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   inverse of the midpoint of I-J(B), plus a regression for exact
   midpoint inversion. The candidate is accepted only after the Krawczyk
   verifier checks it against the full interval Jacobian.
+
+
+## Strong n=16 interval map residual — new primitive
+
+- Added rational-log enclosures using power-of-two range reduction and a rigorously bounded atanh series.
+- Added an interval enclosure for the separable `tau=0` metric optimizer. The common KKT multiplier is bracketed by monotonicity between the all-lower-load and all-upper-load scalar problems; edge lengths and log-ratios are then enclosed with rational square-root and logarithm bounds.
+- Added `strong_n16_interval_map_residual`, which assembles all 63 components of `F(y)-y` from interval field, memory, metric, forcing, and supplied P/R inverse enclosures.
+- Added regression cases for the uniform optimizer and residual-vector structure.
+- Boundary: this primitive has not yet been applied to the strong-coupling candidate's complete 63-coordinate center and radii. No Krawczyk inclusion or fixed-point proof is claimed. Its caller must ensure that the supplied P/R inverse enclosures cover the logit box.
