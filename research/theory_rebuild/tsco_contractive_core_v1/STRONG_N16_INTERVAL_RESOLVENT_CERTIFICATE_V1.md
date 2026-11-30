@@ -151,3 +151,39 @@ the required 16-by-16 shape and valid interval endpoints. It has not yet
 been executed by CI. The result is not the full 63-by-63 Jacobian: field,
 memory, metric-field, and variational-optimizer derivative blocks remain
 to be enclosed.
+
+
+## Interval derivative of the variational metric optimizer
+
+The interval layer now encloses the remaining geometry-output derivative
+block (D_psi z^+), with dimensions (15\times16), for interval boxes
+of the field and normalized edge lengths. For edge differences
+(d_i=\psi_{i+1}-\psi_i), loads
+(q_i=q_0+\chi d_i^2), and KKT curvature
+[
+A_i=\frac{q_i}{\ell_i^3}+\frac{\theta}{\ell_i^2},
+]
+the differentiated stationarity equations give
+[
+b_{ij}=\frac{\chi d_i}{\ell_i^2}
+(\mathbf1_{j=i+1}-\mathbf1_{j=i}),\qquad
+\Lambda_j=\frac{\sum_i b_{ij}/A_i}{\sum_i1/A_i},
+]
+[
+\frac{\partial\ell_i^+}{\partial\psi_j}
+=\frac{b_{ij}-\Lambda_j}{A_i},\qquad
+\frac{\partial z_k^+}{\partial\psi_j}
+=\frac{1}{\ell_k}\frac{\partial\ell_k^+}{\partial\psi_j}
+-\frac{1}{\ell_{16}}\frac{\partial\ell_{16}^+}{\partial\psi_j}.
+]
+All operations are outward dyadic interval operations with rational
+parameters. The implementation also checks positivity of every KKT
+curvature interval and that the interval sum of length derivatives contains
+zero, the tangent constraint for the unit simplex.
+
+Two regression tests were added: nonconstant field produces a correctly
+shaped nontrivial enclosure, while a constant field gives the exact zero
+derivative. These tests have been committed but have not been executed in
+CI. This closes the optimizer-output derivative block only; it does not
+supply the other field/memory/metric-state columns or the full 63-by-63
+Jacobian.
