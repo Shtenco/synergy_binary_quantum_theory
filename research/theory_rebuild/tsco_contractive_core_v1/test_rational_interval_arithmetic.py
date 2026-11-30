@@ -202,3 +202,37 @@ def test_strong_n16_candidate_geometry_has_certified_resolvent_enclosures():
     assert out["R"]["entry_error_bound"] < Fraction(1, 10**8)
     assert all(x.lo <= x.hi for row in out["P"]["inverse"] for x in row)
     assert all(x.lo <= x.hi for row in out["R"]["inverse"] for x in row)
+
+
+def test_strong_n16_interval_resolvent_logit_derivatives_have_full_shapes():
+    from rational_interval_arithmetic import (
+        strong_n16_candidate_resolvent_enclosures,
+        strong_n16_resolvent_logit_derivatives
+    )
+    z = [
+        Fraction("-0.000285576060"),
+        Fraction("-2.367343047620"),
+        Fraction("-3.315742855623"),
+        Fraction("-3.329664639661"),
+        Fraction("-3.329664639661"),
+        Fraction("-3.315742855623"),
+        Fraction("-2.367343047620"),
+        Fraction("-0.000285576060"),
+        Fraction("0.000000000000"),
+        Fraction("-2.366779458306"),
+        Fraction("-3.315723599309"),
+        Fraction("-3.329664448516"),
+        Fraction("-3.329664448516"),
+        Fraction("-3.315723599309"),
+        Fraction("-2.366779458306"),
+    ]
+    data = strong_n16_candidate_resolvent_enclosures(z)
+    deriv = strong_n16_resolvent_logit_derivatives(data)
+    assert len(deriv["dL_dz"]) == 15
+    assert len(deriv["dP_dz"]) == 15
+    assert len(deriv["dR_dz"]) == 15
+    for family in ("dL_dz", "dP_dz", "dR_dz"):
+        for matrix in deriv[family]:
+            assert len(matrix) == 16
+            assert all(len(row) == 16 for row in matrix)
+            assert all(x.lo <= x.hi for row in matrix for x in row)
