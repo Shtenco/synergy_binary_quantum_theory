@@ -376,3 +376,172 @@ def interval_cycle_matrices_from_logits(logits, bits=96):
     L, mass, stiffness = cycle_laplacian_interval(lengths)
     return {"lengths": lengths, "laplacian": L,
             "mass": mass, "stiffness": stiffness}
+
+
+def _dyadic_round_interval(value, bits=80):
+    """Outward-round an interval to a fixed dyadic grid."""
+    from math import ceil, floor
+    value = as_interval(value)
+    scale = 1 << bits
+    lo = Fraction(floor(value.lo*scale), scale)
+    hi = Fraction(ceil(value.hi*scale), scale)
+    return RI(lo, hi)
+
+
+def _dyadic_add(x, y, bits=80):
+    return _dyadic_round_interval(as_interval(x)+as_interval(y), bits)
+
+
+def _dyadic_mul(x, y, bits=80):
+    return _dyadic_round_interval(as_interval(x)*as_interval(y), bits)
+
+
+def _dyadic_div(x, y, bits=80):
+    return _dyadic_round_interval(as_interval(x)/as_interval(y), bits)
+
+
+def _dyadic_matmul(A, B, bits=80):
+    if not A or not B or len(A[0]) != len(B):
+        raise ValueError("incompatible matrices")
+    out = []
+    for i in range(len(A)):
+        row = []
+        for j in range(len(B[0])):
+            total = RI.point(0)
+            for k in range(len(B)):
+                total = _dyadic_add(
+                    total, _dyadic_mul(A[i][k], B[k][j], bits), bits
+                )
+            row.append(total)
+        out.append(row)
+    return out
+
+
+def _dyadic_softmax(logits, radius, bits=80, exp_bits=80):
+    z = [as_interval(x) for x in logits]
+    radius = Q(radius)
+    if radius < 0:
+        raise ValueError("logit radius must be nonnegative")
+    exponentials = []
+    for x in z:
+        lo = exp_fraction_bounds(x.lo-radius, exp_bits).lo
+        hi = exp_fraction_bounds(x.hi+radius, exp_bits).hi
+        exponentials.append(_dyadic_round_interval(RI(lo, hi), bits))
+    exponentials.append(RI.point(1))
+    denominator = RI.point(0)
+    for item in exponentials:
+        denominator = _dyadic_add(denominator, item, bits)
+    lengths = [_dyadic_div(item, denominator, bits)
+               for item in exponentials]
+    if any(item.lo <= 0 for item in lengths):
+        raise ArithmeticError("softmax interval failed positivity")
+    return lengths
+
+
+def _dyadic_cycle_laplacian(lengths, bits=80):
+    ell = [as_interval(x) for x in lengths]
+    n = len(ell)
+    if n < 3 or any(x.lo <= 0 for x in ell):
+        raise ValueError("need at least three positive length intervals")
+    if not sum(ell, RI.point(0)).contains(1):
+        raise ValueError("length box does not contain normalized vectors")
+    half = RI.point(Fraction(1, 2))
+    mass = [_dyadic_mul(_dyadic_add(ell[i-1], ell[i], bits),
+                        half, bits) for i in range(n)]
+    stiffness = [[RI.point(0) for _ in range(n)] for _ in range(n)]
+    for i, length in enumerate(ell):
+        j = (i+1) % n
+        conductance = _dyadic_round_interval(length.reciprocal(), bits)
+        stiffness[i][i] = _dyadic_add(stiffness[i][i], conductance, bits)
+        stiffness[j][j] = _dyadic_add(stiffness[j][j], conductance, bits)
+        stiffness[i][j] = _dyadic_add(stiffness[i][j], -conductance, bits)
+        stiffness[j][i] = _dyadic_add(stiffness[j][i], -conductance, bits)
+    laplacian = [[_dyadic_div(stiffness[i][j], mass[i], bits)
+                  for j in range(n)] for i in range(n)]
+    return laplacian, mass, stiffness
+
+
+def _dyadic_resolvent_family(L, diffusion, shift, bits=80):
+    n = len(L)
+    return [[_dyadic_add(
+        RI.point(int(i == j)),
+        _dyadic_mul(RI.point(diffusion), L[i][j], bits), bits
+    ) + RI.point(shift if i == j else 0)
+        for j in range(n)] for i in range(n)]
+
+
+def _rational_midpoint_inverse(A, decimal_digits=12):
+    """Rational inverse of a decimal-rounded midpoint matrix."""
+    scale = 10**decimal_digits
+    midpoint = []
+    for row in A:
+        out = []
+        for x in row:
+            mid = (x.lo+x.hi)/2
+            out.append(Fraction(round(mid*scale), scale))
+        midpoint.append(out)
+    return rational_matrix_inverse(midpoint)
+
+
+def _norm_neumann_inverse_enclosure(A, preconditioner, bits=80):
+    """Rigorous inverse enclosure using an induced-infinity Neumann bound.
+
+    For E=I-R A and beta >= ||E||_infinity < 1,
+      ||A^{-1}-R||_infinity <= beta/(1-beta) * ||R||_infinity.
+    Every matrix product and bound is outward-rounded to a dyadic grid.
+    The final scalar radius bounds every individual inverse entry.
+    """
+    n = len(A)
+    if len(preconditioner) != n or any(len(row) != n for row in A):
+        raise ValueError("preconditioner dimensions do not match")
+    R = [[RI.point(x) for x in row] for row in preconditioner]
+    RA = _dyadic_matmul(R, A, bits)
+    defect = [[RI.point(int(i == j))-RA[i][j] for j in range(n)]
+              for i in range(n)]
+    beta = matrix_inf_norm_upper(defect)
+    if beta >= 1:
+        raise ArithmeticError("dyadic Neumann inverse certificate failed")
+    r_norm = max(sum((abs(Q(x)) for x in row), Fraction(0))
+                 for row in preconditioner)
+    error = beta/(1-beta)*r_norm
+    enclosure = [[RI(preconditioner[i][j]-error,
+                     preconditioner[i][j]+error)
+                  for j in range(n)] for i in range(n)]
+    return {"inverse": enclosure, "defect": defect,
+            "beta": beta, "preconditioner_inf_norm": r_norm,
+            "entry_error_bound": error, "preconditioner": preconditioner}
+
+
+def strong_n16_candidate_resolvent_enclosures(
+        center_logits, radius=Fraction(1, 10**12), bits=80,
+        exp_bits=80, preconditioner_digits=12):
+    """Certify P and R resolvents over a logit box near the n=16 candidate.
+
+    The candidate center is supplied explicitly as rational log-ratios.
+    This certifies resolvent enclosures for every geometry generated by the
+    box; it does NOT certify that the nonlinear fixed point lies in the box.
+    """
+    if len(center_logits) != 15:
+        raise ValueError("the n=16 cycle requires exactly 15 logits")
+    logits = [RI.point(Q(x)) for x in center_logits]
+    lengths = _dyadic_softmax(logits, radius, bits, exp_bits)
+    L, mass, stiffness = _dyadic_cycle_laplacian(lengths, bits)
+    AP = [[_dyadic_add(
+        RI.point(int(i == j)),
+        _dyadic_mul(RI.point(Fraction(3, 10)), L[i][j], bits), bits
+    ) for j in range(16)] for i in range(16)]
+    AR = [[_dyadic_add(
+        RI.point(int(i == j)),
+        _dyadic_mul(RI.point(Fraction(1, 10)),
+                    _dyadic_add(
+                        _dyadic_mul(RI.point(Fraction(1, 5)), L[i][j], bits),
+                        RI.point(Fraction(6, 5) if i == j else 0), bits
+                    ), bits), bits
+    ) for j in range(16)] for i in range(16)]
+    P_pre = _rational_midpoint_inverse(AP, preconditioner_digits)
+    R_pre = _rational_midpoint_inverse(AR, preconditioner_digits)
+    P_result = _norm_neumann_inverse_enclosure(AP, P_pre, bits)
+    R_result = _norm_neumann_inverse_enclosure(AR, R_pre, bits)
+    return {"lengths": lengths, "laplacian": L, "mass": mass,
+            "stiffness": stiffness, "P_matrix": AP, "R_matrix": AR,
+            "P": P_result, "R": R_result}
