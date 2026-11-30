@@ -66,21 +66,39 @@ def _numerical_rational_preconditioner(jacobian, digits=12):
 
 
 def _positive_defect_weights(jacobian, preconditioner, digits=10):
-    """Numerically propose positive weights; exact Krawczyk check decides validity."""
+    """Propose positive weights using an interval-aware float majorant.
+
+    The exact Fraction Krawczyk verifier remains the acceptance gate. This
+    numerical majorant improves the weight proposal by including interval
+    radii, rather than taking an eigenvector of roundoff-level midpoint noise.
+    """
     n = len(jacobian)
     Jmid = np.array([
         [float((x.lo+x.hi)/2) for x in row] for row in jacobian
     ], dtype=float)
+    Jrad = np.array([
+        [float((x.hi-x.lo)/2) for x in row] for row in jacobian
+    ], dtype=float)
     C = np.array([[float(x) for x in row] for row in preconditioner],
                  dtype=float)
-    defect_abs = np.abs(np.eye(n)-C@Jmid)
-    values, vectors = np.linalg.eig(defect_abs)
-    index = int(np.argmax(values.real))
-    vector = np.abs(vectors[:, index].real)
-    floor = max(float(vector.max())*1e-12, 1e-30)
-    vector = np.maximum(vector, floor)
+    defect_majorant = np.abs(np.eye(n)-C@Jmid) + np.abs(C)@Jrad
+    defect_majorant = np.nextafter(defect_majorant, np.inf)
+    identity = np.eye(n)
+    try:
+        vector = np.linalg.solve(identity-defect_majorant,
+                                 np.ones(n, dtype=float))
+    except np.linalg.LinAlgError:
+        vector = np.full(n, np.nan, dtype=float)
+    if (not np.all(np.isfinite(vector))
+            or np.any(vector <= 0.0)):
+        values, vectors = np.linalg.eig(defect_majorant)
+        index = int(np.argmax(values.real))
+        vector = np.abs(vectors[:, index].real)
+        floor = max(float(vector.max())*1e-12, 1e-30)
+        vector = np.maximum(vector, floor)
     vector /= vector.max()
     return [rationalize_float(x, digits) for x in vector]
+
 
 def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
                     logit_radius=Fraction(1, 10**7), digits=14,
