@@ -220,3 +220,30 @@ These routines provide the residual side of a future Krawczyk check. They do not
 ## Strong n=16 Krawczyk candidate assembly
 
 Added `strong_n16_krawczyk_candidate.py` to assemble the 63-dimensional rational center and box, resolvent enclosures over the logit box, the fixed-point residual T(x0)-x0, the interval equation Jacobian DT(B)-I, the optimizer derivative using the optimizer's own interval output lengths, and the rational Krawczyk preconditioner. A first draft incorrectly supplied T(x0) and DT(B); that mismatch has been corrected. The driver has not yet been executed in the repository environment; no strong-coupling proof is claimed.
+
+
+## Krawczyk preconditioner: proposal versus proof
+
+The strong n=16 driver no longer performs an exact rational Gauss-Jordan
+inverse of its 63x63 midpoint Jacobian. It computes a floating-point inverse
+of the interval midpoint, converts every entry to an exact decimal rational,
+and treats this matrix only as a candidate preconditioner C. No floating-point
+claim is used in the final acceptance decision.
+
+The verifier forms I-C DG(B) with exact rational interval arithmetic and
+computes an exact weighted induced-norm upper bound beta. If beta<1, then C
+is necessarily nonsingular: if C were singular, C DG(x) would be singular
+for every x, so I-C DG(x) would have eigenvalue 1, contradicting the strict
+norm bound. Therefore the same exact test supplies the needed nonsingularity
+condition without explicitly inverting C. When beta>=1, the verifier does
+not certify nonsingularity or uniqueness.
+
+For the center correction, the driver separately encloses the resolvents at
+the rational center logits (zero logit radius). The full logit-box resolvents
+are retained for DG(B). This avoids contaminating G(x0) with variation that
+belongs only to the derivative box while preserving validated enclosures.
+
+This is a computational acceleration, not a relaxation: every coefficient
+of C is rational, the residual and Jacobian are interval enclosures, and the
+strict-inclusion and weighted-defect decisions remain exact. The candidate
+has not yet passed the complete 63D Krawczyk inclusion.
