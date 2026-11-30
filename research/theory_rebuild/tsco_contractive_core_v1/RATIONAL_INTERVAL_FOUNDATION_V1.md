@@ -166,3 +166,34 @@ around the computed fixed point has yet been constructed, and no rational
 preconditioners for that box have yet passed the M-matrix checks. The
 next task is to construct that state/length box and produce the two
 actual 16-by-16 resolvent enclosures.
+
+
+
+## Rational Krawczyk inclusion verifier
+
+The interval module now includes a generic exact-rational Krawczyk verifier.
+Given a rational box center (x_0), positive component radii (r), an
+interval enclosure of (F(x_0)), an interval Jacobian enclosure (J(B)),
+and a nonsingular rational preconditioner (C), it forms
+[
+K=x_0-CF(x_0)+(I-CJ(B))[-r,r].
+]
+The symmetric box multiplication is performed explicitly; this matters
+when an entry of (I-CJ(B)) is one-sided rather than centered at zero.
+
+The verifier checks strict componentwise inclusion (K\subset\operatorname{int}B)
+and computes the exact rational weighted infinity-norm bound
+[
+\beta=\max_i\frac{1}{w_i}
+\sum_j\sup|(I-CJ(B))_{ij}|w_j
+]
+for optional positive rational weights (w). It rejects singular (C)
+using exact Gauss-Jordan inversion. If strict inclusion holds and
+\(\beta<1\), the returned flag certifies a unique zero in the box under
+the stated interval-Jacobian hypotheses.
+
+Synthetic scalar tests cover successful inclusion, one-sided defect
+multiplication, and failed inclusion. They have been committed but not
+executed by CI. This is generic proof infrastructure only: the strong
+(n=16) model still lacks a validated 63-dimensional residual and a
+state box whose inclusion has been established.
