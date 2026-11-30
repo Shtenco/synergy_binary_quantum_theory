@@ -825,8 +825,10 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner):
     beta = matrix_inf_norm_upper(defect)
     correction = interval_matvec(C, f0)
     centered = [RI.point(x0[i])-correction[i] for i in range(n)]
+    symmetric_radii = [RI(-r, r) for r in rad]
     spread = [
-        sum((defect[i][j]*rad[j] for j in range(n)), RI.point(0))
+        sum((defect[i][j]*symmetric_radii[j] for j in range(n)),
+            RI.point(0))
         for i in range(n)
     ]
     image = [centered[i]+spread[i] for i in range(n)]
