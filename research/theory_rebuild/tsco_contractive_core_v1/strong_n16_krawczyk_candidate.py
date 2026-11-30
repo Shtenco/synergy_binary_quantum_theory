@@ -98,9 +98,14 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
     preconditioner = rational_krawczyk_preconditioner(
         jacobian, decimal_digits=preconditioner_digits
     )
+    # krawczyk_inclusion expects F(center), not F(center)-center.
+    fixed_point_value = [
+        residual_data["residual"][i] + RI.point(center[i])
+        for i in range(63)
+    ]
     certificate = krawczyk_inclusion(
         center=center, radii=radii,
-        residual=residual_data["residual"],
+        residual=fixed_point_value,
         jacobian=jacobian, preconditioner=preconditioner
     )
 
@@ -149,7 +154,6 @@ def main():
         "strict_inclusion": cert["strict_inclusion"],
         "unique_zero_certificate": cert["unique_zero_certificate"],
         "contraction_bound": str(cert["contraction_bound"]),
-        "center_correction": [str(x) for x in cert["center_correction"]],
         "image": [[str(x.lo), str(x.hi)] for x in cert["image"]],
     }, indent=2))
 
