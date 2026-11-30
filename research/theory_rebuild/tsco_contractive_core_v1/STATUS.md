@@ -272,3 +272,17 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - This closes only the (z^+\leftarrow\psi) Jacobian block. The full
   63-by-63 interval Jacobian, validated state residual, Krawczyk inclusion,
   and nonlinear invariant ball remain unproved. CI execution is unconfirmed.
+
+
+## Full n=16 interval Jacobian assembler
+
+- Added a reusable (63\times63) interval Jacobian assembler for coordinates
+  ((\psi,I,g,z)), combining the field, memory, metric-response,
+  geometry-to-resolvent, and variational-optimizer derivative blocks.
+- Included interval tanh slopes, resolvent geometry derivatives, and exact
+  structural zero blocks. Added a regression for dimensions and sparsity.
+- The assembler encloses derivatives over supplied input boxes. It does not
+  validate that a box contains the nonlinear fixed point; no residual,
+  Krawczyk inclusion, or invariant-ball proof has been completed.
+- CI execution remains unconfirmed; the latest commit has no reported
+  status checks or associated workflow runs.
