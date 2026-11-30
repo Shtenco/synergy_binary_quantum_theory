@@ -1042,10 +1042,12 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
 
 
 def rational_krawczyk_preconditioner(jacobian, decimal_digits=12):
-    """Build exact-rational C by inverting a rounded midpoint of DF.
+    """Invert a rounded midpoint of the equation Jacobian supplied by caller.
 
-    Krawczyk uses I-C*DF(B), so C must approximate DF(center)^(-1),
-    not (I-DF(center))^(-1). The full interval Jacobian still validates C.
+    For a fixed-point equation G(x)=T(x)-x, caller must supply DG=DT-I.
+    The Krawczyk defect is then I-C*DG(B), and C approximates DG(center)^-1.
+    This helper does not decide which nonlinear equation is being certified.
+    The full interval Krawczyk check validates C against the supplied box.
     """
     J = [[as_interval(x) for x in row] for row in jacobian]
     n = len(J)
