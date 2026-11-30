@@ -8,7 +8,7 @@ from rational_interval_arithmetic import (
 def test_exact_outward_arithmetic_and_square():
     x = RI(Fraction(-1, 3), Fraction(1, 2))
     assert x.square() == RI(0, Fraction(1, 4))
-    assert (x + RI(Fraction(1, 3))).lo == 0
+    assert (x + RI.point(Fraction(1, 3))).lo == 0
     assert (x * RI(Fraction(-2, 3))) == RI(Fraction(-1, 3), Fraction(2, 9))
 
 
@@ -20,7 +20,7 @@ def test_matrix_product_contains_all_endpoint_products():
 
 
 def test_neumann_inverse_certificate_for_near_identity_family():
-    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(0)],
+    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI.point(0)],
          [RI(0), RI(Fraction(199, 200), Fraction(201, 200))]]
     R = [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
     result = verify_inverse_neumann(R, A)
@@ -36,7 +36,7 @@ def test_neumann_rejects_unverified_inverse():
 def test_interval_matvec():
     got = interval_matvec([[RI(1, 2), RI(2, 3)]],
                           [RI(3, 4), RI(-1, 1)])[0]
-    assert got == RI(Fraction(-7, 24), Fraction(7, 6))
+    assert got == RI(0, 11)
 
 
 def test_sqrt_fraction_bounds_enclose_exact_roots():
@@ -76,7 +76,7 @@ def test_interval_inverse_encloses_every_diagonal_member():
 
 def test_interval_inverse_handles_small_off_diagonal_uncertainty():
     from rational_interval_arithmetic import enclose_interval_matrix_inverse
-    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(-1, 100)],
+    A = [[RI(Fraction(99, 100), Fraction(101, 100)), RI(Fraction(-1, 100), Fraction(1, 100))],
          [RI(-1, 100), RI(Fraction(99, 100), Fraction(101, 100))]]
     result = enclose_interval_matrix_inverse(
         A, [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
