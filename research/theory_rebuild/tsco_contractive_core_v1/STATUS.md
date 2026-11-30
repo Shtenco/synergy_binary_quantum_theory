@@ -306,3 +306,9 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 
 - Follow-up test added for the optional weighted infinity norm in the
   Krawczyk verifier, using an asymmetric positive rational weight vector.
+
+
+- Added rational_krawczyk_preconditioner() to construct a rational candidate
+  inverse of the midpoint of I-J(B), plus a regression for exact
+  midpoint inversion. The candidate is accepted only after the Krawczyk
+  verifier checks it against the full interval Jacobian.
