@@ -325,3 +325,25 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 
 - Added `strong_n16_krawczyk_candidate.py` to connect the candidate state, interval residual, interval Jacobian, and Krawczyk verifier. The driver now consistently treats the fixed-point equation as G(x)=T(x)-x: it passes the interval enclosure of T(x0)-x0 and transforms the map Jacobian enclosure to DT(B)-I before constructing the preconditioner.
 - A previous draft incorrectly paired T(x0) with DT(B), which would have certified the wrong zero equation. That draft is superseded. The corrected driver has not yet been executed; no strong-coupling fixed-point proof is claimed.
+
+
+## 2026-12-01 — fixed-point Krawczyk assembly hardening
+
+- The strong n=16 driver now certifies the correct zero equation G(x)=T(x)-x:
+  it uses G(x0)=T(x0)-x0 and DG(B)=DT(B)-I.
+- It builds separate resolvent enclosures: a point-center enclosure for
+  G(x0), avoiding unnecessary residual widening, and a full logit-box
+  enclosure for the interval Jacobian.
+- The 63x63 rational preconditioner is proposed by a floating-point inverse
+  of the interval-Jacobian midpoint and rationalized. It is only a proposal:
+  the exact Fraction interval defect test I-C DG(B) is the acceptance gate.
+- The strict weighted defect bound below one itself proves C nonsingular:
+  if C were singular, I-CJ would have eigenvalue one. The verifier now
+  records this implication rather than performing a costly exact 63x63
+  Gauss-Jordan inverse.
+- Added a singular-preconditioner regression. CI #8 completed the full
+  54-test suite successfully before its long exact-rational matrix inversion
+  was superseded by this validated faster route. CI #13 is testing the
+  current implementation and runs the full 63D candidate.
+- The candidate certificate is still unclaimed pending the exact output
+  of the current run.
