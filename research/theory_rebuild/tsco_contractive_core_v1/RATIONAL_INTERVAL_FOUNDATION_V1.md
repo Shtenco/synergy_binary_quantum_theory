@@ -197,3 +197,9 @@ multiplication, and failed inclusion. They have been committed but not
 executed by CI. This is generic proof infrastructure only: the strong
 (n=16) model still lacks a validated 63-dimensional residual and a
 state box whose inclusion has been established.
+
+
+A helper now constructs a rational candidate preconditioner by exactly
+inverting a decimal-rationalized midpoint of I-J(B). This is not itself
+a proof: the complete interval Krawczyk check still verifies nonsingularity
+of the candidate and strict inclusion using the full interval Jacobian.
