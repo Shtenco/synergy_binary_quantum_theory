@@ -1012,9 +1012,6 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
     w = [Fraction(1)]*n if weights is None else [Q(x) for x in weights]
     if len(w) != n or any(x <= 0 for x in w):
         raise ValueError("weights must be positive and match state dimension")
-    # Exact rational inversion is used solely to reject singular C.
-    rational_matrix_inverse(C)
-
     CJ = interval_matmul(C, J)
     defect = [[RI.point(int(i == j))-CJ[i][j] for j in range(n)]
               for i in range(n)]
@@ -1035,9 +1032,16 @@ def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
     box = [RI(x0[i]-rad[i], x0[i]+rad[i]) for i in range(n)]
     strict = all(box[i].lo < image[i].lo and image[i].hi < box[i].hi
                  for i in range(n))
+    # beta<1 itself proves C nonsingular. If C were singular, C*J
+    # would be singular, so I-C*J would have eigenvalue 1 and its induced
+    # weighted norm could not be <1.
+    preconditioner_nonsingular = beta < 1
     return {"image": image, "box": box, "defect": defect,
             "contraction_bound": beta, "strict_inclusion": strict,
-            "unique_zero_certificate": bool(strict and beta < 1)}
+            "preconditioner_nonsingular": preconditioner_nonsingular,
+            "unique_zero_certificate": bool(
+                strict and beta < 1 and preconditioner_nonsingular
+            )}
 
 
 
