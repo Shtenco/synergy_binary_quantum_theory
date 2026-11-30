@@ -347,3 +347,26 @@ def test_krawczyk_uses_symmetric_domain_and_rejects_failed_inclusion():
     )
     assert not failed["strict_inclusion"]
     assert not failed["unique_zero_certificate"]
+
+
+
+def test_krawczyk_weighted_infinity_bound():
+    from rational_interval_arithmetic import krawczyk_inclusion
+    # C=I and I-J has off-diagonal entries 1/5 and 1/100.
+    # The weight vector (10,1) gives max weighted row ratio 1/10.
+    J = [
+        [RI.point(1), RI.point(Fraction(-1, 5))],
+        [RI.point(Fraction(-1, 100)), RI.point(1)]
+    ]
+    out = krawczyk_inclusion(
+        center=[Fraction(0), Fraction(0)],
+        radii=[Fraction(1), Fraction(1)],
+        residual=[RI.point(0), RI.point(0)],
+        jacobian=J,
+        preconditioner=[[Fraction(1), Fraction(0)],
+                        [Fraction(0), Fraction(1)]],
+        weights=[Fraction(10), Fraction(1)]
+    )
+    assert out["contraction_bound"] == Fraction(1, 10)
+    assert out["strict_inclusion"]
+    assert out["unique_zero_certificate"]
