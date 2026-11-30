@@ -203,3 +203,15 @@ A helper now constructs a rational candidate preconditioner by exactly
 inverting a decimal-rationalized midpoint of I-J(B). This is not itself
 a proof: the complete interval Krawczyk check still verifies nonsingularity
 of the candidate and strict inclusion using the full interval Jacobian.
+
+
+## Interval logarithm, metric optimizer, and complete map residual
+
+The interval foundation now includes:
+- `log_fraction_bounds` and `log_interval`, using exact rational power-of-two reduction and a geometric tail bound for the atanh series;
+- `strong_n16_metric_optimizer_enclosure`, which brackets the KKT multiplier using monotonicity in the load vector, then encloses all 16 lengths and 15 log-length ratios;
+- `strong_n16_interval_map_residual`, which encloses the complete 63-dimensional residual (F(y)-y) for the strong n=16 map when supplied with P/R inverse enclosures covering the input logit box.
+
+The KKT multiplier bracket is certified by endpoint inequalities: the lower multiplier endpoint has total-length lower bound at least one, and the upper endpoint has total-length upper bound at most one. The root is monotone decreasing in the multiplier and increasing in every load.
+
+These routines provide the residual side of a future Krawczyk check. They do not by themselves show that the chosen state box contains a zero. In particular, the float64 stationary point has not yet been enclosed in all 63 coordinates, and no strict Krawczyk inclusion has been computed.
