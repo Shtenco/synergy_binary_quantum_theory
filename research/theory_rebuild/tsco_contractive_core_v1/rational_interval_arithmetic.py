@@ -49,6 +49,20 @@ class RI:
 
     def __mul__(self, other):
         other = as_interval(other)
+        # Fast exact path for a point interval times an interval. This is
+        # common in rational matrix-vector/matrix-matrix products (notably
+        # C*J in Krawczyk), and avoids four products plus min/max while
+        # preserving the exact outward interval.
+        if self.lo == self.hi:
+            c = self.lo
+            if c >= 0:
+                return RI(c*other.lo, c*other.hi)
+            return RI(c*other.hi, c*other.lo)
+        if other.lo == other.hi:
+            c = other.lo
+            if c >= 0:
+                return RI(c*self.lo, c*self.hi)
+            return RI(c*self.hi, c*self.lo)
         p = (self.lo*other.lo, self.lo*other.hi,
              self.hi*other.lo, self.hi*other.hi)
         return RI(min(p), max(p))
@@ -752,6 +766,15 @@ def strong_n16_full_interval_jacobian(
     ]
 
     dim = 4*n-1
+    # Reuse geometry-to-resolvent Jacobian-vector products across all
+    # affected output rows. Recomputing these inside the row loops caused
+    # hundreds of identical 16x16 interval matvecs.
+    dPpsi = [interval_matvec(dP[k], psi) for k in range(n-1)]
+    dR_metric = [interval_matvec(dR[k], metric_field)
+                 for k in range(n-1)]
+    dR_hfield = [interval_matvec(dR[k], hfield)
+                 for k in range(n-1)]
+
     J = [[RI.point(0) for _ in range(dim)] for _ in range(dim)]
     # Field output rows: psi+, columns (psi, memory, g, z).
     for i in range(n):
@@ -760,8 +783,7 @@ def strong_n16_full_interval_jacobian(
         J[i][n+i] = field_slope[i]*b
         J[i][2*n+i] = field_slope[i]*c
         for k in range(n-1):
-            dPpsi = interval_matvec(dP[k], psi)[i]
-            J[i][3*n+k] = field_slope[i]*(a*dPpsi)
+            J[i][3*n+k] = field_slope[i]*(a*dPpsi[k][i])
 
     # Memory output rows.
     for i in range(n):
@@ -772,7 +794,7 @@ def strong_n16_full_interval_jacobian(
             J[n+i][j] = value
         J[n+i][n+i] = RI.point(r)
         for k in range(n-1):
-            J[n+i][3*n+k] = (1-r)*interval_matvec(dP[k], psi)[i]
+            J[n+i][3*n+k] = (1-r)*dPpsi[k][i]
 
     # Metric-field output rows.
     metric_psi_gain = eta*2*lam*kappa
@@ -781,9 +803,9 @@ def strong_n16_full_interval_jacobian(
             J[2*n+i][2*n+j] = R[i][j]
             J[2*n+i][j] = metric_psi_gain*R[i][j]*psi[j]
         for k in range(n-1):
-            dR_g = interval_matvec(dR[k], metric_field)[i]
-            dR_h = interval_matvec(dR[k], hfield)[i]
-            J[2*n+i][3*n+k] = dR_g + eta*m*dR_h
+            J[2*n+i][3*n+k] = (
+                dR_metric[k][i] + eta*m*dR_hfield[k][i]
+            )
 
     # Metric optimizer output rows.
     for k in range(n-1):
