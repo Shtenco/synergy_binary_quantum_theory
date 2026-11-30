@@ -207,7 +207,8 @@ This is a replacement theory branch, not a source-compatible patch.
 
 
 - Added a rational Krawczyk preconditioner builder based on the exact inverse
-  of a decimal-rationalized midpoint of I-J(B), with a regression test.
+  of a decimal-rationalized midpoint of the supplied equation Jacobian, with
+  a regression test. For fixed points, the equation Jacobian is DT(B)-I.
 
 ## 2026-11-30 — interval map residual
 - Added rational logarithm bounds, a KKT-based interval metric-optimizer enclosure, and a 63-component interval map-residual evaluator for the strong n=16 model.
@@ -219,3 +220,14 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added a candidate driver assembling the rational 63D box, interval residual, interval Jacobian, and Krawczyk check.
 - Corrected the preconditioner to approximate `DF(center)^(-1)` rather than `(I-DF(center))^(-1)`.
 - Candidate execution and strict inclusion remain unverified.
+
+
+## 2026-12-01 — fixed-point Krawczyk equation correction
+
+- Corrected the 63D candidate driver to solve G(x)=T(x)-x=0 consistently.
+- The interval residual is now T(x0)-x0 and the interval Jacobian is DT(B)-I.
+- The rational preconditioner is built from the midpoint of DT-I, and the
+  weighted defect checks I-C(DT-I).
+- Added a regression for the interval transformation DT -> DT-I.
+- This repairs a mathematical mismatch in the previous candidate assembly;
+  execution and strict inclusion remain unverified.
