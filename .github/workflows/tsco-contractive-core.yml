@@ -37,3 +37,12 @@ jobs:
       - name: Run complete TSCO contractive-core test suite
         working-directory: research/theory_rebuild/tsco_contractive_core_v1
         run: python -m pytest -q
+      - name: Evaluate strong-coupling 63D Krawczyk candidate
+        working-directory: research/theory_rebuild/tsco_contractive_core_v1
+        run: |
+          python strong_n16_krawczyk_candidate.py \
+            --iterations 500 \
+            --state-radius 1e-7 \
+            --logit-radius 1e-7 \
+            --bits 96 \
+            --preconditioner-digits 8
