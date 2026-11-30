@@ -19,6 +19,7 @@ from analytic_coupled_jacobian import iterate_fixed_point, pack_state
 from rational_interval_arithmetic import (
     RI,
     forcing_n16_enclosures,
+    fixed_point_equation_jacobian,
     krawczyk_inclusion,
     rational_krawczyk_preconditioner,
     strong_n16_candidate_resolvent_enclosures,
@@ -106,20 +107,20 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
     optimizer_derivative = strong_n16_metric_optimizer_field_derivative(
         psi_box, optimizer_box["lengths"], bits=interval_bits
     )
-    jacobian = strong_n16_full_interval_jacobian(
+    map_jacobian = strong_n16_full_interval_jacobian(
         psi_box, memory_box, metric_box, forcing,
         resolvent, optimizer_derivative,
         tanh_bits=interval_bits, bits=interval_bits
     )
 
+    # The zero equation is G(x)=T(x)-x, so both inputs must be
+    # transformed consistently: G(center)=T(center)-center and
+    # DG(B)=DT(B)-I.  Passing DT itself would certify the wrong equation.
+    jacobian = fixed_point_equation_jacobian(map_jacobian)
+    fixed_point_value = residual_data["residual"]
     preconditioner = rational_krawczyk_preconditioner(
         jacobian, decimal_digits=preconditioner_digits
     )
-    # krawczyk_inclusion expects F(center), not F(center)-center.
-    fixed_point_value = [
-        residual_data["residual"][i] + RI.point(center[i])
-        for i in range(63)
-    ]
     weights = _positive_defect_weights(jacobian, preconditioner)
     certificate = krawczyk_inclusion(
         center=center, radii=radii,
@@ -133,6 +134,7 @@ def build_candidate(iterations=500, state_radius=Fraction(1, 10**7),
         "radii": radii,
         "resolvent": resolvent,
         "residual": residual_data["residual"],
+        "map_jacobian": map_jacobian,
         "jacobian": jacobian,
         "preconditioner": preconditioner,
         "weights": weights,
