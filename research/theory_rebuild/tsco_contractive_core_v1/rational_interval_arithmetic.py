@@ -791,6 +791,186 @@ def strong_n16_full_interval_jacobian(
     return J
 
 
+
+def _log_atanh_bounds(value, bits=128):
+    """Enclose log(value) for rational value in [1,2] by an atanh series."""
+    value = Q(value)
+    if value < 1 or value > 2 or bits < 8:
+        raise ValueError("log series input must lie in [1,2] and bits >= 8")
+    t = (value-1)/(value+1)
+    t2 = t*t
+    total = Fraction(0)
+    power = t
+    terms = max(16, bits)
+    for k in range(terms):
+        total += power/Fraction(2*k+1)
+        power *= t2
+    tail = 2*power/(Fraction(2*terms+1)*(1-t2)) if t else Fraction(0)
+    return RI(2*total, 2*total+tail)
+
+
+def log_fraction_bounds(value, bits=128):
+    """Outward rational enclosure of log(x), x>0, with exact power-of-two reduction."""
+    value = Q(value)
+    if value <= 0 or bits < 8:
+        raise ValueError("log requires a positive rational and bits >= 8")
+    k = 0
+    reduced = value
+    while reduced < 1:
+        reduced *= 2
+        k -= 1
+    while reduced >= 2:
+        reduced /= 2
+        k += 1
+    log_reduced = _log_atanh_bounds(reduced, bits)
+    log_two = _log_atanh_bounds(Fraction(2), bits)
+    return log_reduced + k*log_two
+
+
+def log_interval(value, bits=128):
+    """Monotone outward enclosure of log on a strictly positive interval."""
+    value = as_interval(value)
+    if value.lo <= 0:
+        raise ValueError("log interval must be strictly positive")
+    return RI(log_fraction_bounds(value.lo, bits).lo,
+              log_fraction_bounds(value.hi, bits).hi)
+
+
+def _optimizer_length_at_multiplier(multiplier, load, theta, bits=160):
+    """Interval enclosure of one KKT edge length at rational multiplier/load."""
+    multiplier, load, theta = Q(multiplier), Q(load), Q(theta)
+    radicand = theta*theta + 2*multiplier*load
+    root = sqrt_fraction_bounds(radicand, bits)
+    return (RI.point(theta)+root)/(2*multiplier)
+
+
+def _optimizer_multiplier_root(loads, theta, bits=160, iterations=220):
+    """Bracket the unique multiplier for sum_i ell_i(lambda,loads_i)=1."""
+    loads = [Q(x) for x in loads]
+    theta = Q(theta)
+    if not loads or any(x <= 0 for x in loads) or theta <= 0:
+        raise ValueError("optimizer loads and theta must be positive")
+    def total(lam):
+        return sum((_optimizer_length_at_multiplier(lam, q, theta, bits)
+                    for q in loads), RI.point(0))
+    lo = Fraction(1)
+    while total(lo).hi < 1:
+        lo /= 2
+    hi = Fraction(1)
+    while total(hi).lo > 1:
+        hi *= 2
+    for _ in range(iterations):
+        mid = (lo+hi)/2
+        value = total(mid)
+        if value.lo > 1:
+            lo = mid
+        elif value.hi < 1:
+            hi = mid
+        else:
+            # The exact sum is too close to one for this square-root
+            # precision; retain the already valid enclosing bracket.
+            break
+    return RI(lo, hi)
+
+
+def strong_n16_metric_optimizer_enclosure(
+        psi, q0=Fraction(1, 100), chi=Fraction(10),
+        theta=Fraction(1, 20), bits=160, log_bits=128):
+    """Enclose the tau=0 metric optimizer and its 15 log-ratio outputs.
+
+    Monotonicity in each load brackets the common KKT multiplier between
+    the all-lower-load and all-upper-load scalar roots. This encloses the
+    optimizer for every field vector in the supplied interval box.
+    """
+    field = [as_interval(x) for x in psi]
+    if len(field) != 16:
+        raise ValueError("strong n=16 optimizer requires 16 field intervals")
+    q0, chi, theta = Q(q0), Q(chi), Q(theta)
+    if q0 <= 0 or chi < 0 or theta <= 0:
+        raise ValueError("require q0>0, chi>=0, theta>0")
+    edge = [_dyadic_add(field[(i+1) % 16], -field[i], bits)
+            for i in range(16)]
+    loads = [_dyadic_add(
+        RI.point(q0),
+        _dyadic_mul(RI.point(chi),
+                    _dyadic_mul(edge[i], edge[i], bits), bits)
+    ) for i in range(16)]
+    lambda_lo = _optimizer_multiplier_root(
+        [x.lo for x in loads], theta, bits
+    ).lo
+    lambda_hi = _optimizer_multiplier_root(
+        [x.hi for x in loads], theta, bits
+    ).hi
+    lengths = []
+    for load in loads:
+        lower = _optimizer_length_at_multiplier(
+            lambda_hi, load.lo, theta, bits
+        ).lo
+        upper = _optimizer_length_at_multiplier(
+            lambda_lo, load.hi, theta, bits
+        ).hi
+        lengths.append(RI(lower, upper))
+    if any(x.lo <= 0 for x in lengths):
+        raise ArithmeticError("optimizer interval lost strict positivity")
+    logits = [log_interval(lengths[i]/lengths[-1], log_bits)
+              for i in range(15)]
+    return {"lengths": lengths, "logits": logits,
+            "loads": loads, "multiplier": RI(lambda_lo, lambda_hi)}
+
+
+def strong_n16_interval_map_residual(
+        psi, memory, metric_field, logits, forcing, resolvent_data,
+        q0=Fraction(1, 100), chi=Fraction(10),
+        theta=Fraction(1, 20), a=Fraction(1, 5),
+        b=Fraction(1, 20), c=Fraction(1, 50),
+        r=Fraction(4, 5), delta=Fraction(1, 10),
+        eta=Fraction(1, 10), mu=Fraction(1),
+        lam=Fraction(1, 5), kappa=Fraction(1, 10),
+        bits=128, tanh_bits=128, log_bits=128):
+    """Enclose F(y)-y for y=(psi,memory,g,logits) in n=16 coordinates.
+
+    The caller supplies P/R inverse enclosures covering the current logit
+    box. The optimizer output is enclosed independently from the field box.
+    """
+    psi = [as_interval(x) for x in psi]
+    memory = [as_interval(x) for x in memory]
+    metric_field = [as_interval(x) for x in metric_field]
+    logits = [as_interval(x) for x in logits]
+    forcing = [as_interval(x) for x in forcing]
+    if any(len(v) != 16 for v in (psi, memory, metric_field, forcing)):
+        raise ValueError("state and forcing blocks must each have length 16")
+    if len(logits) != 15:
+        raise ValueError("logit block must have length 15")
+    P, R = resolvent_data["P"]["inverse"], resolvent_data["R"]["inverse"]
+    if len(P) != 16 or len(R) != 16:
+        raise ValueError("resolvent enclosures must be 16x16")
+    a, b, c, r, delta = map(Q, (a, b, c, r, delta))
+    eta, mu, lam, kappa = map(Q, (eta, mu, lam, kappa))
+    m = mu+lam
+    Ppsi = interval_matvec(P, psi)
+    preactivation = [a*Ppsi[i]+b*memory[i]+c*(metric_field[i]-1)
+                     +forcing[i] for i in range(16)]
+    psi_next = [tanh_interval(x, tanh_bits) for x in preactivation]
+    psi_tanh = [tanh_interval(x, tanh_bits) for x in psi]
+    memory_next = [
+        r*memory[i]+(1-r)*(Ppsi[i]+delta*psi_tanh[i])
+        for i in range(16)
+    ]
+    hfield = [RI.point(1)+(lam*kappa/m)*psi[i].square()
+              for i in range(16)]
+    Rg = interval_matvec(R, metric_field)
+    Rh = interval_matvec(R, hfield)
+    metric_next = [Rg[i]+eta*m*Rh[i] for i in range(16)]
+    optimizer = strong_n16_metric_optimizer_enclosure(
+        psi, q0=q0, chi=chi, theta=theta, bits=bits,
+        log_bits=log_bits
+    )
+    mapped = psi_next+memory_next+metric_next+optimizer["logits"]
+    current = psi+memory+metric_field+logits
+    residual = [mapped[i]-current[i] for i in range(63)]
+    return {"residual": residual, "mapped_state": mapped,
+            "optimizer": optimizer}
+
 def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner,
                        weights=None):
     """Verify a rational Krawczyk inclusion for an interval Jacobian box.
