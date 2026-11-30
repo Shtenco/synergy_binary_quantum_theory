@@ -191,3 +191,16 @@ This is a replacement theory branch, not a source-compatible patch.
   structure.
 - The routine is a derivative enclosure for supplied boxes only; validated
   fixed-point inclusion and local nonlinear contraction remain open.
+
+
+
+## 2026-12-01 — exact-rational Krawczyk verifier
+
+- Added a generic exact-rational Krawczyk inclusion checker with interval
+  residual/Jacobian inputs, nonsingular rational preconditioner validation,
+  symmetric box multiplication, and optional weighted infinity norm.
+- Added scalar regressions for strict inclusion, one-sided interval defects,
+  and rejection of a box that fails inclusion.
+- The checker is not yet applied to the strong n=16 model because its
+  63-dimensional interval residual and validated state box are not yet
+  available.
