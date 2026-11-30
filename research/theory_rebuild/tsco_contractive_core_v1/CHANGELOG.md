@@ -231,3 +231,17 @@ This is a replacement theory branch, not a source-compatible patch.
 - Added a regression for the interval transformation DT -> DT-I.
 - This repairs a mathematical mismatch in the previous candidate assembly;
   execution and strict inclusion remain unverified.
+
+
+## 2026-12-01 — strong-coupling Krawczyk computational acceleration
+
+- Split center residual and full-box Jacobian resolvent enclosures.
+- Replaced the expensive exact inverse of the 63x63 midpoint by a floating
+  inverse proposal rationalized entry-by-entry; exact interval defect checks
+  remain the sole acceptance gate.
+- Removed the redundant exact inverse check of C: an exact weighted defect
+  bound below one already implies C is nonsingular. Added a regression that
+  a singular C cannot receive a certificate.
+- Increased the Krawczyk preconditioner proposal precision to 12 significant
+  decimal digits. No successful strong-coupling inclusion is claimed until
+  the new CI run reports its exact margins and beta.
