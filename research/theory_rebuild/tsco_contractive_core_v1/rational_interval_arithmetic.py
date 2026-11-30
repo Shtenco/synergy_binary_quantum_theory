@@ -694,3 +694,99 @@ def strong_n16_metric_optimizer_field_derivative(
     return {"dlogits_dpsi": dlogits_dpsi,
             "edge_gradient": edge, "loads": loads,
             "kkt_curvature": curvature}
+
+
+def strong_n16_full_interval_jacobian(
+        psi, memory, metric_field, forcing, resolvent_data,
+        optimizer_derivative, a=Fraction(1, 5), b=Fraction(1, 20),
+        c=Fraction(1, 50), r=Fraction(4, 5), delta=Fraction(1, 10),
+        eta=Fraction(1, 10), mu=Fraction(1), lam=Fraction(1, 5),
+        kappa=Fraction(1, 10), tanh_bits=80, bits=80):
+    """Assemble an interval enclosure of the complete 63x63 TSCO Jacobian.
+
+    Inputs are interval boxes for (psi, memory, metric field, forcing), the
+    certified n=16 P/R resolvent data and their 15 logit derivatives, and
+    the interval metric-optimizer derivative d(z+)/d(psi). This routine
+    encloses the derivative over the supplied boxes; it does not prove that
+    those boxes contain a fixed point.
+    """
+    psi = [as_interval(x) for x in psi]
+    memory = [as_interval(x) for x in memory]
+    metric_field = [as_interval(x) for x in metric_field]
+    forcing = [as_interval(x) for x in forcing]
+    n = 16
+    if any(len(v) != n for v in (psi, memory, metric_field, forcing)):
+        raise ValueError("all n=16 state and forcing vectors must have length 16")
+    P = resolvent_data["P"]["inverse"]
+    R = resolvent_data["R"]["inverse"]
+    dP = strong_n16_resolvent_logit_derivatives(
+        resolvent_data, bits=bits
+    )["dP_dz"]
+    dR = strong_n16_resolvent_logit_derivatives(
+        resolvent_data, bits=bits
+    )["dR_dz"]
+    G = optimizer_derivative["dlogits_dpsi"]
+    if any(len(M) != n or any(len(row) != n for row in M)
+           for M in (P, R)):
+        raise ValueError("resolvent matrices must be 16x16")
+    if len(G) != n-1 or any(len(row) != n for row in G):
+        raise ValueError("optimizer derivative must be 15x16")
+    if len(dP) != n-1 or len(dR) != n-1:
+        raise ValueError("resolvent derivative families must have 15 matrices")
+
+    a, b, c, r, delta = map(Q, (a, b, c, r, delta))
+    eta, mu, lam, kappa = map(Q, (eta, mu, lam, kappa))
+    m = mu + lam
+    Ppsi = interval_matvec(P, psi)
+    preactivation = [
+        a*Ppsi[i] + b*memory[i] + c*(metric_field[i]-1) + forcing[i]
+        for i in range(n)
+    ]
+    field_tanh = [tanh_interval(x, tanh_bits) for x in preactivation]
+    field_slope = [RI.point(1)-x.square() for x in field_tanh]
+    psi_tanh = [tanh_interval(x, tanh_bits) for x in psi]
+    memory_slope = [RI.point(1)-x.square() for x in psi_tanh]
+    hfield = [
+        RI.point(1) + (lam*kappa/m)*psi[i].square()
+        for i in range(n)
+    ]
+
+    dim = 4*n-1
+    J = [[RI.point(0) for _ in range(dim)] for _ in range(dim)]
+    # Field output rows: psi+, columns (psi, memory, g, z).
+    for i in range(n):
+        for j in range(n):
+            J[i][j] = field_slope[i]*(a*P[i][j])
+        J[i][n+i] = field_slope[i]*b
+        J[i][2*n+i] = field_slope[i]*c
+        for k in range(n-1):
+            dPpsi = interval_matvec(dP[k], psi)[i]
+            J[i][3*n+k] = field_slope[i]*(a*dPpsi)
+
+    # Memory output rows.
+    for i in range(n):
+        for j in range(n):
+            value = (1-r)*P[i][j]
+            if i == j:
+                value = value + (1-r)*delta*memory_slope[i]
+            J[n+i][j] = value
+        J[n+i][n+i] = RI.point(r)
+        for k in range(n-1):
+            J[n+i][3*n+k] = (1-r)*interval_matvec(dP[k], psi)[i]
+
+    # Metric-field output rows.
+    metric_psi_gain = eta*2*lam*kappa
+    for i in range(n):
+        for j in range(n):
+            J[2*n+i][2*n+j] = R[i][j]
+            J[2*n+i][j] = metric_psi_gain*R[i][j]*psi[j]
+        for k in range(n-1):
+            dR_g = interval_matvec(dR[k], metric_field)[i]
+            dR_h = interval_matvec(dR[k], hfield)[i]
+            J[2*n+i][3*n+k] = dR_g + eta*m*dR_h
+
+    # Metric optimizer output rows.
+    for k in range(n-1):
+        for j in range(n):
+            J[3*n+k][j] = G[k][j]
+    return J
