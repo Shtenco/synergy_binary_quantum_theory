@@ -228,3 +228,20 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - The actual n=16 fixed-point logit box is still not validated; hence its
   two resolvents, 63-by-63 Jacobian, weighted contraction inequality, and
   invariant-ball certificate remain open.
+
+
+## Strong n=16 candidate interval resolvents
+
+- Added outward-dyadic interval construction from a rational 15-logit box
+  centered on the rounded strong-coupling candidate.
+- Added exact-rational midpoint preconditioners and an induced-infinity
+  Neumann inverse enclosure for both (P=(I+0.3L)^{-1}) and
+  (R=(I+0.1(0.2L+1.2I))^{-1}).
+- Added a regression test requiring (\beta_P<10^{-7}) and
+  (\beta_R<10^{-8}).
+- An independent local prototype gives defects about (5.59e-9) and
+  (5.02e-10), respectively. These are preliminary values, not a claim
+  that the committed test has executed.
+- Scope is only the candidate geometry box. Exact fixed-point inclusion,
+  interval 63x63 Jacobian, weighted neighborhood contraction, and
+  invariant-ball proof remain open.
