@@ -302,3 +302,7 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 - This is a proof primitive, not yet a certificate for the strong n=16
   nonlinear map. Its 63-dimensional residual and validated state box remain
   open. CI execution remains unconfirmed.
+
+
+- Follow-up test added for the optional weighted infinity norm in the
+  Krawczyk verifier, using an asymmetric positive rational weight vector.
