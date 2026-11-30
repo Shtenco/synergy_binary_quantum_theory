@@ -204,3 +204,7 @@ This is a replacement theory branch, not a source-compatible patch.
 - The checker is not yet applied to the strong n=16 model because its
   63-dimensional interval residual and validated state box are not yet
   available.
+
+
+- Added a rational Krawczyk preconditioner builder based on the exact inverse
+  of a decimal-rationalized midpoint of I-J(B), with a regression test.
