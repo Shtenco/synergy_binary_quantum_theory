@@ -13,6 +13,7 @@ import argparse
 from fractions import Fraction
 import json
 import math
+import sys
 
 import numpy as np
 
@@ -209,6 +210,10 @@ def main():
     parser.add_argument("--bits", type=int, default=96)
     parser.add_argument("--preconditioner-digits", type=int, default=12)
     parser.add_argument("--resolvent-preconditioner-digits", type=int, default=12)
+    parser.add_argument(
+        "--require-certificate", action="store_true",
+        help="exit with status 2 unless strict inclusion and beta<1 are certified"
+    )
     args = parser.parse_args()
     report = build_candidate(
         iterations=args.iterations,
@@ -252,6 +257,13 @@ def main():
         "weights_min": str(min(report["weights"])),
         "weights_max": str(max(report["weights"])),
     }, indent=2))
+    if args.require_certificate and not cert["unique_zero_certificate"]:
+        print(
+            "Krawczyk certificate gate failed: strict inclusion and beta<1 "
+            "must both hold.",
+            file=sys.stderr
+        )
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
