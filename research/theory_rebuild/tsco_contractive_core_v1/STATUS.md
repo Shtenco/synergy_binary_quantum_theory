@@ -309,7 +309,7 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
 
 
 - Added rational_krawczyk_preconditioner() to construct a rational candidate
-  inverse of the midpoint of I-J(B), plus a regression for exact
+  inverse of the midpoint of J(B), plus a regression for exact
   midpoint inversion. The candidate is accepted only after the Krawczyk
   verifier checks it against the full interval Jacobian.
 
