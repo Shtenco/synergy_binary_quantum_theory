@@ -789,3 +789,50 @@ def strong_n16_full_interval_jacobian(
         for j in range(n):
             J[3*n+k][j] = G[k][j]
     return J
+
+
+def krawczyk_inclusion(center, radii, residual, jacobian, preconditioner):
+    """Verify a rational Krawczyk inclusion for an interval Jacobian box.
+
+    center and radii define B=center+[-radii,radii]. residual encloses
+    F(center), jacobian encloses DF(B), and preconditioner is a rational
+    point matrix C. Returns the Krawczyk image and exact strict-inclusion
+    and contraction checks. A nonsingular C is required.
+
+    The uniqueness check uses ||I-C*DF(B)||_infinity < 1, a sufficient
+    uniform contraction/regularity condition on the convex box.
+    """
+    x0 = [Q(x) for x in center]
+    rad = [Q(x) for x in radii]
+    f0 = [as_interval(x) for x in residual]
+    J = [[as_interval(x) for x in row] for row in jacobian]
+    C = [[Q(x) for x in row] for row in preconditioner]
+    n = len(x0)
+    if n == 0 or len(rad) != n or len(f0) != n:
+        raise ValueError("center, radii, and residual must have equal nonzero size")
+    if len(J) != n or any(len(row) != n for row in J):
+        raise ValueError("Jacobian enclosure must be square and match state size")
+    if len(C) != n or any(len(row) != n for row in C):
+        raise ValueError("preconditioner must be square and match state size")
+    if any(r <= 0 for r in rad):
+        raise ValueError("all box radii must be strictly positive")
+    # Exact rational inversion is used solely to reject singular C.
+    rational_matrix_inverse(C)
+
+    CJ = interval_matmul(C, J)
+    defect = [[RI.point(int(i == j))-CJ[i][j] for j in range(n)]
+              for i in range(n)]
+    beta = matrix_inf_norm_upper(defect)
+    correction = interval_matvec(C, f0)
+    centered = [RI.point(x0[i])-correction[i] for i in range(n)]
+    spread = [
+        sum((defect[i][j]*rad[j] for j in range(n)), RI.point(0))
+        for i in range(n)
+    ]
+    image = [centered[i]+spread[i] for i in range(n)]
+    box = [RI(x0[i]-rad[i], x0[i]+rad[i]) for i in range(n)]
+    strict = all(box[i].lo < image[i].lo and image[i].hi < box[i].hi
+                 for i in range(n))
+    return {"image": image, "box": box, "defect": defect,
+            "contraction_bound": beta, "strict_inclusion": strict,
+            "unique_zero_certificate": bool(strict and beta < 1)}
