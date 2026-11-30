@@ -311,6 +311,21 @@ def test_strong_n16_full_interval_jacobian_has_63x63_shape_and_sparsity():
 
 
 
+def test_fixed_point_equation_jacobian_subtracts_identity():
+    from rational_interval_arithmetic import (
+        RI, fixed_point_equation_jacobian,
+    )
+    map_jacobian = [
+        [RI(Fraction(89, 100), Fraction(91, 100)), RI.point(Fraction(1, 10))],
+        [RI.point(Fraction(-1, 5)), RI(Fraction(1, 4), Fraction(3, 10))],
+    ]
+    equation_jacobian = fixed_point_equation_jacobian(map_jacobian)
+    assert equation_jacobian == [
+        [RI(Fraction(-11, 100), Fraction(-9, 100)), RI.point(Fraction(1, 10))],
+        [RI.point(Fraction(-1, 5)), RI(Fraction(-3, 4), Fraction(-7, 10))],
+    ]
+
+
 def test_krawczyk_inclusion_strict_and_unique_scalar():
     from rational_interval_arithmetic import krawczyk_inclusion
     out = krawczyk_inclusion(
