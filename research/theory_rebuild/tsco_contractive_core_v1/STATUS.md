@@ -341,9 +341,31 @@ See `RATIONAL_INTERVAL_FOUNDATION_V1.md`.
   if C were singular, I-CJ would have eigenvalue one. The verifier now
   records this implication rather than performing a costly exact 63x63
   Gauss-Jordan inverse.
-- Added a singular-preconditioner regression. CI #8 completed the full
-  54-test suite successfully before its long exact-rational matrix inversion
-  was superseded by this validated faster route. CI #13 is testing the
-  current implementation and runs the full 63D candidate.
-- The candidate certificate is still unclaimed pending the exact output
-  of the current run.
+- Added a singular-preconditioner regression. The latest complete test pass
+  before the performance hardening succeeded; the 63D candidate stage then
+  ran substantially longer than the unit tests, motivating the latest exact
+  interval fast paths and derivative-product reuse.
+- The current workflow is fail-closed: it exits nonzero unless strict box
+  inclusion and the exact weighted defect bound beta<1 both pass, and it
+  uploads the numerical report even on failure. No strong-coupling
+  certificate is claimed until that report is inspected.
+
+
+## 2026-12-01 — exact interval performance and CI fail-closed gate
+
+- Added exact fast paths for multiplication of a point interval by a general
+  interval. These are algebraically identical to four-corner interval
+  multiplication and preserve outward exactness; the Krawczyk 63x63 product
+  uses this case extensively.
+- Cached the 15 geometry-resolvent Jacobian-vector products and reused them
+  across field, memory, and metric output rows instead of recomputing the same
+  interval matvecs hundreds of times.
+- Replaced midpoint-only numerical weight proposals with an interval-aware
+  floating majorant including both midpoint defect and interval Jacobian
+  radius. The exact rational verifier still makes the final decision.
+- Added direct regression tests for positive, negative, and zero point
+  interval multipliers.
+- The workflow now requires a true Krawczyk uniqueness flag to exit
+  successfully and uploads the detailed report even when the certificate
+  gate fails. A green workflow will therefore mean the strict inclusion and
+  beta<1 gates both passed, not merely that the script ran.
