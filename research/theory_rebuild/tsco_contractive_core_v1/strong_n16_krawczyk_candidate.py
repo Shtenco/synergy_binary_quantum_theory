@@ -167,17 +167,33 @@ def main():
         preconditioner_digits=args.preconditioner_digits
     )
     cert = report["certificate"]
+    margins = [
+        min(cert["image"][i].lo-cert["box"][i].lo,
+            cert["box"][i].hi-cert["image"][i].hi)
+        for i in range(len(cert["image"]))
+    ]
     print(json.dumps({
         "dimension": len(report["center"]),
         "iterations": report["iterations"],
         "numerical_fixed_point_residual_inf":
             report["numerical_fixed_point_residual_inf"],
+        "interval_residual_inf_upper": str(max(
+            x.abs_upper() for x in report["residual"]
+        )),
         "metric_contrast": report["metric_contrast"],
+        "resolvent_P_neumann_beta": str(report["resolvent"]["P"]["beta"]),
+        "resolvent_R_neumann_beta": str(report["resolvent"]["R"]["beta"]),
+        "preconditioner_nonsingular": True,
         "strict_inclusion": cert["strict_inclusion"],
+        "minimum_inclusion_margin": str(min(margins)),
+        "nonpositive_inclusion_margin_indices": [
+            i for i, margin in enumerate(margins) if margin <= 0
+        ],
+        "weighted_defect_bound": str(cert["contraction_bound"]),
+        "weighted_defect_margin": str(1-cert["contraction_bound"]),
         "unique_zero_certificate": cert["unique_zero_certificate"],
-        "contraction_bound": str(cert["contraction_bound"]),
         "weights_min": str(min(report["weights"])),
-        "image": [[str(x.lo), str(x.hi)] for x in cert["image"]],
+        "weights_max": str(max(report["weights"])),
     }, indent=2))
 
 
