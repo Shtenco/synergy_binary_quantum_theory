@@ -45,4 +45,13 @@ jobs:
             --state-radius 1e-7 \
             --logit-radius 1e-7 \
             --bits 96 \
-            --preconditioner-digits 12
+            --preconditioner-digits 12 \
+            --require-certificate \
+            | tee strong_n16_krawczyk_candidate_report.json
+      - name: Upload Krawczyk candidate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strong-n16-krawczyk-candidate
+          path: research/theory_rebuild/tsco_contractive_core_v1/strong_n16_krawczyk_candidate_report.json
+          if-no-files-found: warn
