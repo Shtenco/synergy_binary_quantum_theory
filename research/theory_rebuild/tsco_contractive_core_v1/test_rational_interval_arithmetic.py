@@ -384,3 +384,55 @@ def test_rational_krawczyk_preconditioner_inverts_midpoint_of_I_minus_J():
         [Fraction(2), Fraction(0)],
         [Fraction(0), Fraction(40, 11)]
     ]
+
+
+def test_rational_log_enclosure_and_uniform_optimizer():
+    from fractions import Fraction
+    from rational_interval_arithmetic import (
+        RI, log_fraction_bounds, log_interval,
+        strong_n16_metric_optimizer_enclosure,
+    )
+
+    zero = log_fraction_bounds(Fraction(1), bits=96)
+    assert zero.lo == 0 and zero.hi == 0
+    log_two = log_fraction_bounds(Fraction(2), bits=96)
+    assert log_two.lo > 0
+    assert log_two.hi-log_two.lo < Fraction(1, 10**20)
+    assert log_interval(RI.point(1), bits=96) == RI.point(0)
+
+    result = strong_n16_metric_optimizer_enclosure(
+        [RI.point(0) for _ in range(16)], bits=128, log_bits=96
+    )
+    assert len(result["lengths"]) == 16
+    assert len(result["logits"]) == 15
+    assert all(x.contains(Fraction(1, 16)) for x in result["lengths"])
+    assert all(x.contains(0) for x in result["logits"])
+    assert result["multiplier"].lo > 0
+
+
+def test_strong_n16_interval_map_residual_shape_and_metric_term():
+    from fractions import Fraction
+    from rational_interval_arithmetic import (
+        RI, strong_n16_interval_map_residual,
+    )
+
+    identity = [[RI.point(int(i == j)) for j in range(16)]
+                for i in range(16)]
+    resolvents = {
+        "P": {"inverse": identity},
+        "R": {"inverse": identity},
+    }
+    result = strong_n16_interval_map_residual(
+        [RI.point(0) for _ in range(16)],
+        [RI.point(0) for _ in range(16)],
+        [RI.point(1) for _ in range(16)],
+        [RI.point(0) for _ in range(15)],
+        [RI.point(0) for _ in range(16)],
+        resolvents,
+    )
+    assert len(result["residual"]) == 63
+    # With P=R=I, psi=I=0, g=1 and h=1, g+ = 1 + eta*m = 1.12.
+    for item in result["residual"][32:48]:
+        assert item.contains(Fraction(3, 25))
+    for item in result["residual"][48:]:
+        assert item.contains(0)
