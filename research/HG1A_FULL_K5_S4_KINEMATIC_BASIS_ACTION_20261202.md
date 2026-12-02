@@ -46,11 +46,11 @@ U_{p_2p_1}(v)
 \]
 at all five vertices. It verifies that each local discrepancy is scalar to tolerance and that the product of the five scalar phases is 1. It also checks unitarity of every local map and exact composition of the ten edge labels.
 
-The default matrix of finite tests covers uniform doubled spins \(s_2=1,2,3,4\), including half-integer and integer sectors. The test is finite and does not claim a theorem for all spin assignments.
+The default matrix of finite tests covers uniform doubled spins \(s_2=1,2,3,4\), including half-integer and integer sectors, plus a deterministic nonuniform integer-spin assignment on all ten edges. The nonuniform case tests actual edge-label transport rather than a uniform-spin special case. The test is finite and does not claim a theorem for all spin assignments.
 
 ## 4. Implementation
 
-- \`scripts/bqg_k5_full_s4_basis_action_gate.py\` constructs the five local induced matrices for all 24 elements, checks local unitarity, projective scalar residuals, global phase cancellation, and edge relabelling composition.
+- \`scripts/bqg_k5_full_s4_basis_action_gate.py\` constructs the five local induced matrices for all 24 elements, checks local unitarity, projective scalar residuals, global phase cancellation, and edge relabelling composition in the uniform and nonuniform sectors.
 - \`.github/workflows/bqg-k5-full-s4-basis-action.yml\` runs the finite spin matrix and uploads a JSON artifact.
 
 The script's \`passed\` field refers only to these kinematic representation checks. It is not a Hamiltonian or physical constraint pass.
