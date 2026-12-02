@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite K5 boundary-stabilizer diagnostic for the fixed K=0 environment.
+"""Finite product-local overlap diagnostic; not a contracted K5 boundary test.
 
 This tests the induced relabeling of the four local legs at every leaf vertex
 under the S4 graph-automorphism subgroup fixing vertex 0. It includes the
@@ -123,25 +123,25 @@ def evaluate(spin2: int) -> dict:
         records.append({
             "permutation": list(image_tuple),
             "local": local,
-            "environment_overlap_real": float(total.real),
-            "environment_overlap_imag": float(total.imag),
-            "environment_overlap_abs": float(abs(total)),
+            "local_product_overlap_real": float(total.real),
+            "local_product_overlap_imag": float(total.imag),
+            "local_product_overlap_abs": float(abs(total)),
             "orientation_aware_local": oriented_local,
-            "orientation_aware_environment_overlap_real": float(oriented_total.real),
-            "orientation_aware_environment_overlap_imag": float(oriented_total.imag),
-            "orientation_aware_environment_overlap_abs": float(abs(oriented_total)),
+            "orientation_aware_local_product_overlap_real": float(oriented_total.real),
+            "orientation_aware_local_product_overlap_imag": float(oriented_total.imag),
+            "orientation_aware_local_product_overlap_abs": float(abs(oriented_total)),
         })
 
     stabilizer = [
         row for row in records
-        if abs(row["environment_overlap_abs"] - 1.0) < 1e-10
+        if abs(row["local_product_overlap_abs"] - 1.0) < 1e-10
     ]
     orientation_aware_stabilizer = [
         row for row in records
-        if abs(row["orientation_aware_environment_overlap_abs"] - 1.0) < 1e-10
+        if abs(row["orientation_aware_local_product_overlap_abs"] - 1.0) < 1e-10
     ]
     return {
-        "status": "finite recoupling-pattern stabilizer diagnostic",
+        "status": "finite product-local overlap diagnostic (not contracted boundary)",
         "spin2": spin2,
         "spin": spin2 / 2,
         "group": "S4 fixing K5 vertex 0",
@@ -152,20 +152,20 @@ def evaluate(spin2: int) -> dict:
         "orientation_aware_stabilizer": [
             row["permutation"] for row in orientation_aware_stabilizer
         ],
-        "distinct_orientation_aware_environment_overlap_abs": sorted({
+        "distinct_orientation_aware_local_product_overlap_abs": sorted({
             round(row["orientation_aware_environment_overlap_abs"], 12)
             for row in records
         }),
-        "distinct_environment_overlap_abs": sorted({
-            round(row["environment_overlap_abs"], 12) for row in records
+        "distinct_local_product_overlap_abs": sorted({
+            round(row["local_product_overlap_abs"], 12) for row in records
         }),
         "records": records,
         "scope_note": (
-            "Includes induced leg permutations and the epsilon_j duality map "
-            "whenever a canonical edge orientation flips, following the local "
-            "oriented-intertwiner convention. Still does not implement the full "
-            "spin-network contraction, global edge phase bookkeeping, boundary "
-            "dynamics, or Hamiltonian/master-operator covariance."
+            "Multiplies local tensor overlaps before contracting shared internal edges. "
+            "This is not a boundary-state overlap. Use "
+            "bqg_k5_contracted_boundary_stabilizer_gate.py for the contracted "
+            "rank-four environment. Neither script tests Hamiltonian/master-" 
+            "operator covariance or the physical kernel."
         ),
     }
 
