@@ -153,7 +153,7 @@ def evaluate(spin2: int) -> dict:
             row["permutation"] for row in orientation_aware_stabilizer
         ],
         "distinct_orientation_aware_local_product_overlap_abs": sorted({
-            round(row["orientation_aware_environment_overlap_abs"], 12)
+            round(row["orientation_aware_local_product_overlap_abs"], 12)
             for row in records
         }),
         "distinct_local_product_overlap_abs": sorted({
