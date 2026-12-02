@@ -123,7 +123,7 @@ HG-1 passes only when the repository contains:
 
 ### New finite implementation: full K5 kinematic action
 
-The branch now contains \`scripts/bqg_k5_full_s4_basis_action_gate.py\`. Unlike the earlier local node-0 permutation test, it relabels all ten K5 edge-spin labels, transports all five oriented intertwiner tensors, and applies the canonical edge-duality map \(\epsilon_j\) on every orientation reversal. It checks local unitarity and tests all 24×24 ordered group products in uniform doubled-spin sectors \(s_2=1,2,3,4\).
+The branch now contains \`scripts/bqg_k5_full_s4_basis_action_gate.py\`. Unlike the earlier local node-0 permutation test, it relabels all ten K5 edge-spin labels, transports all five oriented intertwiner tensors, and applies the canonical edge-duality map \(\epsilon_j\) on every orientation reversal. It checks local unitarity and tests all 24×24 ordered group products in uniform doubled-spin sectors \(s_2=1,2,3,4\), plus one deterministic nonuniform integer-spin assignment across all ten edges.
 
 For half-integer spins, a local vertex factor may be projective because \(\epsilon_j^2=-I\). The gate therefore checks that each local composition defect is a scalar phase and that the product of those phases over all five vertices is exactly one. Requiring each local phase to be +1 would be an incorrect test of the full graph action.
 
