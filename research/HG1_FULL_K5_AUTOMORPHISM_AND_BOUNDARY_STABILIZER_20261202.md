@@ -117,6 +117,64 @@ Therefore the correct current statement is:
 
 This finite result narrows the next implementation step: incorporate the actual orientation convention and verify that the induced action is a unitary representation of the 24-element graph stabilizer before promoting the order-two subgroup to a physical boundary symmetry.
 
+
+## 3C. Correction: contract the leaf environment before claiming a boundary stabilizer
+
+A methodological correction is required. The earlier script
+`bqg_k5_k0_boundary_stabilizer_gate.py` multiplied four local overlap
+magnitudes. That quantity is a **product-local diagnostic**, not the overlap
+of the full boundary environment: the four leaf tensors share six internal
+K4 edges, so their magnetic indices are contracted and are not independent.
+The earlier two-element result must not be described as the physical or
+contracted boundary stabilizer.
+
+A second implementation was added:
+`scripts/bqg_k5_contracted_boundary_stabilizer_gate.py`.
+
+It constructs the four oriented K=0 tensors at vertices 1..4, contracts all
+six internal edges of the induced K4, and leaves the four edges (0,v) open.
+This gives a rank-four boundary tensor
+[
+B_{m_1m_2m_3m_4}
+=sum_{\text{six internal magnetic indices}}
+T^{(1)}T^{(2)}T^{(3)}T^{(4)}.
+]
+The local tensors use the same Clebsch-Gordan K=0 pair-pair convention and
+the same `epsilon_j` orientation rule as
+`k5_peter_weyl_safe_hda_column.py`.
+
+For doubled spin (s_2=4), i.e. (j=2), an independent numerical
+reproduction of the contracted construction gives:
+
+- all 24 elements of the vertex stabilizer S4 were evaluated;
+- the normalized contracted boundary tensor has norm (0.04);
+- the contracted-boundary stabilizer has order **8**, not 2;
+- the eight elements are the subgroup preserving the two-pair partition
+  ({{1,2},{3,4}}), including exchange of the two pairs;
+- the remaining 16 permutations have normalized overlap magnitude (1/5=0.2);
+- the transported contracted tensor equals the corresponding permutation
+  of the four open axes, with maximum covariance residual 0 in the independent
+  floating-point reproduction;
+- the induced local action satisfies the S4 composition law at integer
+  (j=2), with maximum residual 0 in that reproduction.
+
+The previous order-two result therefore arose from multiplying local overlap
+magnitudes before accounting for the shared internal contractions. It is
+superseded as a statement about the boundary environment. It remains only a
+local-product statistic.
+
+### Corrected interpretation
+
+The fixed four-leaf K=0 environment, after contraction over the six internal
+K4 edges and with the four node-0 edges left open, has an eight-element
+stabilizer in this finite (j=2) model. This is a genuine contracted
+boundary-tensor result in the stated basis and orientation convention.
+
+It is **not** yet a physical symmetry theorem: no Hamiltonian/master-operator
+covariance, dynamical boundary state, physical inner product, or physical
+kernel has been tested. The numerical reproduction was performed independently
+of the GitHub-hosted script; CI execution of the new script remains pending.
+
 ## 4. Required induced action on the K5 basis
 
 A global basis label in the current sparse-state implementation has the form
