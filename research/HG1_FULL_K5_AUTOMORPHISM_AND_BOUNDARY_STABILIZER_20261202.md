@@ -73,6 +73,25 @@ In particular, the following three operations must not be conflated:
 
 The equality of (1) and (2) has not been established.
 
+
+## 3A. Exact local witness: the (K=0) pair-pair state is not fully permutation invariant
+
+At equal spin (j), the normalized (K=0) four-valent intertwiner in the chosen pair-coupling scheme is the product of singlets on pairs ((1,2)) and ((3,4)):
+[
+|b_{12|34}\rangle=|S_{12}\rangle\otimes|S_{34}\rangle,
+\qquad
+|S_{ab}\rangle=\frac1{\sqrt{2j+1}}\sum_{m=-j}^{j}
+(-1)^{j-m}|j,m\rangle_a|j,-m\rangle_b.
+]
+A permutation exchanging the second and third legs maps this pairing to the crossed pairing ( |b_{13|24}\rangle). Direct contraction of the four normalized singlet tensors gives
+[
+\left|\langle b_{12|34}|b_{13|24}\rangle\right|
+=\frac1{2j+1}.
+]
+For the multiplicity scan at (j=2), this overlap is (1/5), strictly less than one. Therefore the (K=0) vector is not an eigenvector (up to phase) of this leg transposition. This is an exact local representation-theoretic obstruction to treating a fixed pair-coupled (K=0) boundary tensor as invariant under arbitrary permutations of its four legs.
+
+This witness does not by itself compute the stabilizer of the **entire** four-node environment under the induced K5 action: the vertex permutation also moves the four neighboring vertices and their local leg orderings. The full boundary stabilizer still has to be calculated from the induced global representation. It does establish that invariance cannot be inferred merely from the fact that all four neighboring labels are written as (K=0).
+
 ## 4. Required induced action on the K5 basis
 
 A global basis label in the current sparse-state implementation has the form
