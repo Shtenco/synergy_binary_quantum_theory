@@ -129,6 +129,12 @@ For half-integer spins, a local vertex factor may be projective because \(\epsil
 
 The companion workflow is \`.github/workflows/bqg-k5-full-s4-basis-action.yml\`. Its execution artifact has not yet been verified. This is a kinematic basis-action gate only; it does not yet test the graph-changing constraint or master operator. HG-1A remains OPEN.
 
+### One-column operator covariance probe
+
+A second implementation, `scripts/bqg_k5_full_s4_sine_operator_covariance_probe.py`, now tests the actual production `safe_H_sine` action on one finite K5 column. For each of the 24 automorphisms fixing node 0, it compares the fully transported output with the constraint applied to the fully transported input. The reference column has all ten links at j=1/2, all five K labels zero, and link cutoff Jmax=3/2. The workflow is `.github/workflows/bqg-k5-full-s4-sine-operator-covariance.yml`.
+
+This is a finite single-column falsifier/control, not a full matrix identity. A failure is a concrete finite-regulator obstruction; a pass would not establish all-sector covariance, covariance of every primitive term, master-kernel preservation, or physical symmetry. The workflow artifact has not been verified and no numerical result is claimed. HG-1A/1B remain OPEN.
+
 ## 4. HG-6 — physical-kernel / selected-channel compatibility
 
 The physical kernel of a positive master operator is defined by
