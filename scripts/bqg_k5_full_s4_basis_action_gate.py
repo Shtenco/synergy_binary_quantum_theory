@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Finite full-K5 S4 basis-action gate with edge relabelling and epsilon phases.
+"""Finite full-K5 S4 basis action with edge relabelling and epsilon phases.
 
-This constructs the induced action on every node intertwiner factor, transports
-the ten edge-spin labels, and tests unitarity plus the *global* group law. Local
-intertwiner actions may be projective for half-integer edge spins; their phases
-must cancel in the tensor product over all five vertices.
+Constructs the induced action on every node intertwiner factor, transports
+all ten edge-spin labels, and tests unitarity plus the global group law.
+Local intertwiner actions may be projective for half-integer edge spins; their
+phases must cancel in the tensor product over all five vertices.
 
-This is a kinematic representation gate. It does not test Hamiltonian
-covariance or physical-kernel preservation.
+Kinematic representation gate only; no Hamiltonian covariance claim.
 """
 from __future__ import annotations
 
@@ -33,6 +32,10 @@ PERM_MAPS = tuple({0: 0, **dict(zip(LEAVES, p))} for p in PERMS)
 TOL = 2e-9
 
 
+def pkey(p):
+    return tuple(p[v] for v in VERTICES)
+
+
 def compose(first, second):
     """Return second after first."""
     return {v: second[first[v]] for v in VERTICES}
@@ -47,15 +50,15 @@ def relabel_spins(spins, permutation):
 
 
 def local_action(spins, source_vertex, permutation):
-    """Matrix from source intertwiner basis to the image-vertex basis."""
+    """Matrix from source intertwiner basis to its image-vertex basis."""
     target_vertex = permutation[source_vertex]
     source_local = PW.local_spins(spins, source_vertex)
     target_spins = relabel_spins(spins, permutation)
     target_local = PW.local_spins(target_spins, target_vertex)
     source_ks = PW.allowed_k2_t(*source_local)
     target_ks = PW.allowed_k2_t(*target_local)
-    if len(source_ks) != len(target_ks):
-        raise AssertionError("permutation changed local intertwiner dimension")
+    if not source_ks or len(source_ks) != len(target_ks):
+        raise AssertionError("permutation changed/emptied local intertwiner space")
 
     epsilon = {
         s: PW.epsilon_j(s)
@@ -69,114 +72,117 @@ def local_action(spins, source_vertex, permutation):
         transported = BOUNDARY.transform_local_tensor(
             source_tensor, source_vertex, permutation, epsilon
         )
-        target_basis = [
-            PW.oriented_intertwiner(target_vertex, target_local, Kout)
-            for Kout in target_ks
-        ]
-        for row, target_tensor in enumerate(target_basis):
+        for row, Kout in enumerate(target_ks):
+            target_tensor = PW.oriented_intertwiner(
+                target_vertex, target_local, Kout
+            )
             U[row, col] = np.vdot(target_tensor, transported)
     return U, source_ks, target_ks
 
 
 def phase_residual(A, B):
-    """Return scalar phase and normalized non-scalar residual for A ~= phase B."""
+    """Return phase and non-scalar residual for A ~= phase * B."""
     denom = np.vdot(B, B)
     phase = np.vdot(B, A) / denom if abs(denom) else 1.0 + 0.0j
     if abs(phase):
         phase /= abs(phase)
-    residual = float(np.linalg.norm(A - phase * B) /
-                     max(np.linalg.norm(A), np.linalg.norm(B), 1e-30))
+    residual = float(
+        np.linalg.norm(A - phase * B)
+        / max(np.linalg.norm(A), np.linalg.norm(B), 1e-30)
+    )
     return phase, residual
 
 
-def evaluate_uniform(spin2):
-    spins = (spin2,) * len(PW.EDGES)
-    actions = {}
-    dimensions = {}
+def evaluate_sector(spins, label):
+    if len(spins) != len(PW.EDGES):
+        raise ValueError("sector must specify all ten K5 edge spins")
+    for v in VERTICES:
+        if not PW.allowed_k2_t(*PW.local_spins(spins, v)):
+            raise ValueError(f"empty intertwiner space at vertex {v}")
+
+    cache = {}
+
+    def get_action(source_spins, permutation, vertex):
+        key = (source_spins, pkey(permutation), vertex)
+        if key not in cache:
+            cache[key] = local_action(source_spins, vertex, permutation)[0]
+        return cache[key]
+
     max_unitarity = 0.0
     for p in PERM_MAPS:
         for v in VERTICES:
-            U, source_ks, target_ks = local_action(spins, v, p)
-            err = float(np.linalg.norm(U.conj().T @ U - np.eye(len(source_ks))))
+            U = get_action(spins, p, v)
+            err = float(np.linalg.norm(U.conj().T @ U - np.eye(U.shape[1])))
             max_unitarity = max(max_unitarity, err)
-            actions[(tuple(p[x] for x in VERTICES), v)] = U
-            dimensions[(tuple(p[x] for x in VERTICES), v)] = (
-                len(source_ks), len(target_ks)
-            )
 
     max_local_projective_residual = 0.0
-    max_global_group_residual = 0.0
     max_global_phase_error = 0.0
-    max_edge_relabel_error = 0.0
-    projective_phase_counts = {}
+    max_edge_relabel_mismatch_count = 0
+    phase_pattern_counts = {}
     for p1 in PERM_MAPS:
-        p1key = tuple(p1[x] for x in VERTICES)
+        spins1 = relabel_spins(spins, p1)
         for p2 in PERM_MAPS:
-            p2key = tuple(p2[x] for x in VERTICES)
             combined = compose(p1, p2)
-            ckey = tuple(combined[x] for x in VERTICES)
             phase_product = 1.0 + 0.0j
             local_phases = []
             for v in VERTICES:
-                U1 = actions[(p1key, v)]
-                U2 = actions[(p2key, p1[v])]
-                direct = actions[(ckey, v)]
-                sequential = U2 @ U1
-                phase, residual = phase_residual(sequential, direct)
+                U1 = get_action(spins, p1, v)
+                U2 = get_action(spins1, p2, p1[v])
+                direct = get_action(spins, combined, v)
+                phase, residual = phase_residual(U2 @ U1, direct)
                 phase_product *= phase
                 local_phases.append(phase)
                 max_local_projective_residual = max(
                     max_local_projective_residual, residual
                 )
-            phase_error = abs(phase_product - 1.0)
-            max_global_phase_error = max(max_global_phase_error, phase_error)
-            # The local maps are square; a scalar phase on each factor induces
-            # the product phase on the full tensor-product intertwiner space.
-            max_global_group_residual = max(
-                max_global_group_residual,
-                max(phase_error, max_local_projective_residual)
+            max_global_phase_error = max(
+                max_global_phase_error, float(abs(phase_product - 1.0))
             )
-            label = tuple(sorted(round(float(np.angle(z)), 8) for z in local_phases))
-            projective_phase_counts[str(label)] = (
-                projective_phase_counts.get(str(label), 0) + 1
+            pattern = tuple(sorted(round(float(np.angle(z)), 8)
+                                   for z in local_phases))
+            phase_pattern_counts[str(pattern)] = (
+                phase_pattern_counts.get(str(pattern), 0) + 1
             )
-            sequential_spins = relabel_spins(
-                relabel_spins(spins, p1), p2
-            )
+            sequential = relabel_spins(spins1, p2)
             direct_spins = relabel_spins(spins, combined)
-            max_edge_relabel_error = max(
-                max_edge_relabel_error,
-                float(sum(a != b for a, b in zip(sequential_spins, direct_spins)))
+            max_edge_relabel_mismatch_count = max(
+                max_edge_relabel_mismatch_count,
+                sum(a != b for a, b in zip(sequential, direct_spins))
             )
 
+    max_global_residual = max(
+        max_local_projective_residual, max_global_phase_error
+    )
+    passed = (
+        max_unitarity < TOL
+        and max_local_projective_residual < TOL
+        and max_global_phase_error < TOL
+        and max_edge_relabel_mismatch_count == 0
+    )
     return {
-        "spin2": spin2,
-        "spin": spin2 / 2,
-        "local_intertwiner_dimensions": sorted(set(
-            len(PW.allowed_k2_t(*(PW.local_spins(spins, v))))
+        "label": label,
+        "edge_spin2": list(spins),
+        "edge_spin2_values": sorted(set(spins)),
+        "local_intertwiner_dimensions": [
+            len(PW.allowed_k2_t(*PW.local_spins(spins, v)))
             for v in VERTICES
-        )),
+        ],
         "permutations": len(PERM_MAPS),
         "ordered_group_pairs": len(PERM_MAPS) ** 2,
+        "local_action_matrices_checked": len(PERMS) * len(VERTICES),
         "max_local_unitarity_error": max_unitarity,
         "max_local_projective_non_scalar_residual": max_local_projective_residual,
         "max_global_projective_phase_error": max_global_phase_error,
-        "max_global_group_residual": max_global_group_residual,
-        "max_edge_relabel_mismatch_count": max_edge_relabel_error,
-        "local_projective_phase_pattern_counts": projective_phase_counts,
-        "passed": (
-            max_unitarity < TOL
-            and max_local_projective_residual < TOL
-            and max_global_phase_error < TOL
-            and max_edge_relabel_error == 0.0
-        ),
+        "max_edge_relabel_mismatch_count": max_edge_relabel_mismatch_count,
+        "local_projective_phase_pattern_counts": phase_pattern_counts,
+        "passed": passed,
         "scope": (
-            "Full K5 kinematic tensor-product basis action for uniform edge "
-            "spin: all ten edge labels are relabelled and all five local "
-            "intertwiner factors are transformed with canonical edge-orientation "
-            "duality maps. Local actions are allowed to be projective; only the "
-            "global tensor-product group law is required to be exact. No "
-            "Hamiltonian covariance or physical-kernel claim."
+            "Full K5 kinematic tensor-product basis action: all ten edge labels "
+            "are relabelled and all five local intertwiner factors are "
+            "transformed with canonical edge-orientation duality maps. Local "
+            "actions may be projective; the product phase over all five "
+            "vertices must cancel. No Hamiltonian covariance or physical-kernel "
+            "claim."
         ),
     }
 
@@ -186,12 +192,20 @@ def main():
     ap.add_argument("--spin2", type=int, nargs="+", default=[1, 2, 3, 4])
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    results = [evaluate_uniform(s2) for s2 in args.spin2]
+    sectors = [
+        evaluate_sector((s2,) * len(PW.EDGES), f"uniform_spin2_{s2}")
+        for s2 in args.spin2
+    ]
+    # A deterministic nonuniform integer-spin sector. The edge assignment
+    # gives a nonempty invariant space at every vertex and tests true edge
+    # relabelling, not merely a uniform-spin special case.
+    mixed = tuple(2 + 2 * ((u + v) % 3) for u, v in PW.EDGES)
+    sectors.append(evaluate_sector(mixed, "nonuniform_integer_spin_sector"))
     result = {
         "status": "finite full-K5 S4 kinematic representation diagnostic",
         "tolerance": TOL,
-        "sectors": results,
-        "passed": all(item["passed"] for item in results),
+        "sectors": sectors,
+        "passed": all(item["passed"] for item in sectors),
         "scope": "Kinematic representation only; no operator covariance.",
     }
     payload = json.dumps(result, indent=2, sort_keys=True)
