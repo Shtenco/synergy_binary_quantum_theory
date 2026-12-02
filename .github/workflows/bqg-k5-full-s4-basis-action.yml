@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --upgrade pip numpy scipy sympy
-      - name: Test K5 induced S4 action at integer and half-integer spins
+      - name: Test K5 induced S4 action at uniform and nonuniform edge-spin sectors
         run: |
           mkdir -p verification_results
           python scripts/bqg_k5_full_s4_basis_action_gate.py \
