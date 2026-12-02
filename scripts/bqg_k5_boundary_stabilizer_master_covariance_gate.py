@@ -77,6 +77,9 @@ def evaluate() -> dict:
     mnorm = float(np.linalg.norm(M, ord=2))
     if mnorm <= 1e-30:
         raise RuntimeError("local constraint Gram matrix is numerically zero")
+    gram_eigenvalues = np.linalg.eigvalsh(M).real
+    gram_min_eigenvalue = float(np.min(gram_eigenvalues))
+    gram_psd_passed = gram_min_eigenvalue >= -1e-10 * mnorm
 
     stabilizer_rows = boundary["stabilizer"]
     stabilizer = {tuple(row) for row in stabilizer_rows}
@@ -129,6 +132,9 @@ def evaluate() -> dict:
             for row in M
         ],
         "gram_spectral_norm": mnorm,
+        "gram_eigenvalues": [float(value) for value in gram_eigenvalues],
+        "gram_min_eigenvalue": gram_min_eigenvalue,
+        "gram_psd_passed": gram_psd_passed,
         "contracted_boundary_stabilizer_order": len(stabilizer),
         "contracted_boundary_stabilizer": [list(p) for p in sorted(stabilizer)],
         "permutations_tested": len(rows),
@@ -153,6 +159,8 @@ def evaluate() -> dict:
     # are well-formed; the covariance result remains an explicit data field.
     if len(rows) != 24 or max(unitary_errors) > 1e-10:
         raise AssertionError("S4 basis action failed its finite unitarity check")
+    if not gram_psd_passed:
+        raise AssertionError("constraint Gram matrix failed positive-semidefinite check")
     return result
 
 
