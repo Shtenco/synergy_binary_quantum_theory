@@ -51,16 +51,53 @@ def induced_leg_permutation(v: int, g: dict[int, int]) -> tuple[int, ...]:
     return tuple(old_order.index(inverse[target]) for target in target_order)
 
 
+def apply_axis(tensor: np.ndarray, axis: int, matrix: np.ndarray) -> np.ndarray:
+    moved = np.moveaxis(tensor, axis, 0)
+    transformed = np.tensordot(matrix, moved, axes=(1, 0))
+    return np.moveaxis(transformed, 0, axis)
+
+
+def oriented_k0_tensor(v: int, state: np.ndarray,
+                       epsilon: np.ndarray) -> np.ndarray:
+    """Match PW.oriented_intertwiner: dualize legs whose neighbor index is < v."""
+    result = state.copy()
+    for axis, w in enumerate(neighbors(v)):
+        if w < v:
+            result = apply_axis(result, axis, epsilon)
+    return result
+
+
+def orientation_aware_overlap(v: int, g: dict[int, int],
+                              state: np.ndarray,
+                              epsilon: np.ndarray) -> complex:
+    """Relabel legs and apply epsilon when a canonical edge orientation flips."""
+    inverse = {image: source for source, image in g.items()}
+    axes = induced_leg_permutation(v, g)
+    transformed = np.transpose(oriented_k0_tensor(v, state, epsilon),
+                               axes=axes)
+    for target_axis, target_neighbor in enumerate(neighbors(g[v])):
+        source_neighbor = inverse[target_neighbor]
+        old_forward = v < source_neighbor
+        new_forward = g[v] < target_neighbor
+        if old_forward != new_forward:
+            transformed = apply_axis(transformed, target_axis, epsilon)
+    target = oriented_k0_tensor(g[v], state, epsilon)
+    return complex(np.vdot(target, transformed))
+
+
 def evaluate(spin2: int) -> dict:
     state = k0_pair_pair_state(spin2)
+    epsilon = singlet_tensor(spin2) * math.sqrt(spin2 + 1)
     records = []
     for image_tuple in itertools.permutations(LEAVES):
         g = {0: 0, **{v: image_tuple[v - 1] for v in LEAVES}}
         local = []
+        oriented_local = []
         for v in LEAVES:
             axes = induced_leg_permutation(v, g)
             transformed = np.transpose(state, axes=axes)
             overlap = np.vdot(state, transformed)
+            oriented_overlap = orientation_aware_overlap(v, g, state, epsilon)
             local.append({
                 "vertex": v,
                 "image_vertex": g[v],
@@ -69,8 +106,19 @@ def evaluate(spin2: int) -> dict:
                 "overlap_imag": float(overlap.imag),
                 "overlap_abs": float(abs(overlap)),
             })
+            oriented_local.append({
+                "vertex": v,
+                "image_vertex": g[v],
+                "overlap_real": float(oriented_overlap.real),
+                "overlap_imag": float(oriented_overlap.imag),
+                "overlap_abs": float(abs(oriented_overlap)),
+            })
         total = complex(np.prod([
             complex(x["overlap_real"], x["overlap_imag"]) for x in local
+        ]))
+        oriented_total = complex(np.prod([
+            complex(x["overlap_real"], x["overlap_imag"])
+            for x in oriented_local
         ]))
         records.append({
             "permutation": list(image_tuple),
@@ -78,11 +126,19 @@ def evaluate(spin2: int) -> dict:
             "environment_overlap_real": float(total.real),
             "environment_overlap_imag": float(total.imag),
             "environment_overlap_abs": float(abs(total)),
+            "orientation_aware_local": oriented_local,
+            "orientation_aware_environment_overlap_real": float(oriented_total.real),
+            "orientation_aware_environment_overlap_imag": float(oriented_total.imag),
+            "orientation_aware_environment_overlap_abs": float(abs(oriented_total)),
         })
 
     stabilizer = [
         row for row in records
         if abs(row["environment_overlap_abs"] - 1.0) < 1e-10
+    ]
+    orientation_aware_stabilizer = [
+        row for row in records
+        if abs(row["orientation_aware_environment_overlap_abs"] - 1.0) < 1e-10
     ]
     return {
         "status": "finite recoupling-pattern stabilizer diagnostic",
@@ -92,15 +148,24 @@ def evaluate(spin2: int) -> dict:
         "tested_elements": len(records),
         "stabilizer_order": len(stabilizer),
         "stabilizer": [row["permutation"] for row in stabilizer],
+        "orientation_aware_stabilizer_order": len(orientation_aware_stabilizer),
+        "orientation_aware_stabilizer": [
+            row["permutation"] for row in orientation_aware_stabilizer
+        ],
+        "distinct_orientation_aware_environment_overlap_abs": sorted({
+            round(row["orientation_aware_environment_overlap_abs"], 12)
+            for row in records
+        }),
         "distinct_environment_overlap_abs": sorted({
             round(row["environment_overlap_abs"], 12) for row in records
         }),
         "records": records,
         "scope_note": (
-            "Tests only the product of local K=0 pair-pair recoupling tensors "
-            "under induced leg permutations. Does not include edge-orientation "
-            "duality phases, a full spin-network contraction, boundary dynamics, "
-            "or Hamiltonian/master-operator covariance."
+            "Includes induced leg permutations and the epsilon_j duality map "
+            "whenever a canonical edge orientation flips, following the local "
+            "oriented-intertwiner convention. Still does not implement the full "
+            "spin-network contraction, global edge phase bookkeeping, boundary "
+            "dynamics, or Hamiltonian/master-operator covariance."
         ),
     }
 
@@ -121,6 +186,10 @@ def main() -> int:
         assert result["tested_elements"] == 24
         assert result["stabilizer_order"] == 2
         assert result["stabilizer"] == [[1, 2, 3, 4], [1, 2, 4, 3]]
+        assert result["orientation_aware_stabilizer_order"] == 2
+        assert result["orientation_aware_stabilizer"] == [
+            [1, 2, 3, 4], [1, 2, 4, 3]
+        ]
     return 0
 
 
