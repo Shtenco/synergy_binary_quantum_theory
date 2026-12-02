@@ -1,7 +1,7 @@
 # HG-1B: Contracted Boundary Stabilizer versus the Local Master Operator
 
 **Date:** 2026-12-02  
-**Branch:** \`research/hypergates-s4-provenance-20261202\`  
+**Branch:** `research/hypergates-s4-provenance-20261202`  
 **Status:** finite diagnostic added; numerical execution pending  
 **Related PR:** #91
 
@@ -24,8 +24,8 @@ with the same zero-aware volume convention as the existing \(j=2\) multiplicity 
 
 For the five node-0 singlet basis states \(K_2\in\{0,2,4,6,8\}\), construct the five actual constraint images \(C_0|K_2\rangle\) with the four leaf nodes fixed to \(K=0\). Form the raw Gram matrix
 \[
-M_{ab}=\langle C_0|K_a\rangle,C_0|K_b\rangle\rangle
-       =\langle K_a|C_0^\dagger C_0|K_b\rangle.
+M_{ab}=\langle C_0 K_a,C_0 K_b\rangle_{\mathcal H_{\mathrm{out}}}
+       =\langle K_a,C_0^\dagger C_0 K_b\rangle_{\mathcal H_{\mathrm{in}}}.
 \]
 No \(S_4\) twirl is applied to \(M\).
 
@@ -39,9 +39,9 @@ The gate reports all 24 values, the maximum over the eight-element contracted-bo
 
 ## 3. Reproducible implementation
 
-- \`scripts/bqg_k5_contracted_boundary_stabilizer_gate.py\`: constructs the fully contracted leaf environment and its stabilizer.
-- \`scripts/bqg_k5_boundary_stabilizer_master_covariance_gate.py\`: constructs the actual \(j=2\) constraint Gram matrix and tests its covariance under the boundary stabilizer.
-- \`.github/workflows/bqg-k5-boundary-master-covariance.yml\`: installs the numerical dependencies, runs the gate, and uploads the JSON result.
+- `scripts/bqg_k5_contracted_boundary_stabilizer_gate.py`: constructs the fully contracted leaf environment and its stabilizer.
+- `scripts/bqg_k5_boundary_stabilizer_master_covariance_gate.py`: constructs the actual \(j=2\) constraint Gram matrix and tests its covariance under the boundary stabilizer.
+- `.github/workflows/bqg-k5-boundary-master-covariance.yml`: installs the numerical dependencies, runs the gate, and uploads the JSON result.
 
 The gate is deliberately diagnostic: a failure of \(\delta(p)\) for a boundary-stabilizer element is retained as a numerical obstruction and does not cause the workflow to discard its result. Structural failures (wrong stabilizer, malformed group action, or non-unitary basis action) do fail the run.
 
