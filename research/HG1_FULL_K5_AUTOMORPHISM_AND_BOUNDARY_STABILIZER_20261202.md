@@ -235,14 +235,14 @@ Pass criteria:
 - establish whether full (S_4) twirling is physical, whether only a subgroup is allowed, or whether a boundary-orbit average is required;
 - demonstrate preservation of the relevant physical kernel/projector.
 
-**Status: OPEN.** The fixed-(K=0) environment has not been shown invariant under the full vertex stabilizer.
+**Status: OPEN.** The contracted fixed-(K=0) environment has a computed order-eight stabilizer at j=2, strictly smaller than the full vertex stabilizer S4. The raw local-master covariance test under this subgroup is now implemented separately; its numerical execution is pending.
 
 ## 7. Immediate conclusions
 
 1. The correct candidate symmetry is known: (S_4=\operatorname{Stab}_{S_5}(0)\subset\operatorname{Aut}(K_5)).
 2. The existing node-0 permutation matrices are only local intertwiner-space matrices, not a full graph representation.
-3. The environment at nodes (1,dots,4) is fixed in a particular recoupling basis; its stabilizer must be calculated rather than assumed.
+3. For the stated j=2 pair-pair K=0 leaf environment, contraction over all six internal K4 edges gives an order-eight D8 stabilizer. This is not the full S4, and the earlier product-local order-two result is superseded for boundary claims.
 4. The exact twirl proves that the **twirled local matrix** is (S_4)-invariant. It does not prove that the full physical K5 master is (S_4)-invariant at the fixed boundary.
 5. HG-1 should be split into a graph-representation gate (HG-1A) and a boundary/covariance gate (HG-1B), then HG-6 kernel compatibility should be evaluated using the physically justified operator and symmetry sector.
 
-No numerical run, operator covariance pass, or physical validation is claimed in this document.
+### HG-1B follow-up: raw local-master probe\n\nThe new `scripts/bqg_k5_boundary_stabilizer_master_covariance_gate.py` constructs the actual finite node-0 sine-ordered Euclidean constraint Gram matrix M=C0†C0 from the five K2 columns at j=2. It tests U0(p)† M U0(p)=M without twirling, for all 24 permutations, and reports the defect separately on the eight-element contracted-boundary stabilizer and its complement. The companion workflow is `.github/workflows/bqg-k5-boundary-master-covariance.yml`.\n\nThis remains a boundary-conditioned quadratic-form test, not a full graph-changing operator intertwining proof. The GitHub Actions run/artifact has not yet been verified; no numerical covariance conclusion is claimed.\n\nNo physical validation is claimed in this document.
