@@ -2,10 +2,10 @@
 """Finite K5 boundary-stabilizer diagnostic for the fixed K=0 environment.
 
 This tests the induced relabeling of the four local legs at every leaf vertex
-under the S4 graph-automorphism subgroup fixing vertex 0. It deliberately
-isolates the recoupling-label tensor product from edge-orientation duality
-phases and from the full Hamiltonian. It is a diagnostic, not a physical
-operator-covariance proof.
+under the S4 graph-automorphism subgroup fixing vertex 0. It includes the
+epsilon_j duality map whenever a canonical edge orientation flips, following
+the local oriented-intertwiner convention. It remains a boundary-pattern
+diagnostic, not a full spin-network or operator-covariance proof.
 """
 from __future__ import annotations
 
