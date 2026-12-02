@@ -92,6 +92,31 @@ For the multiplicity scan at (j=2), this overlap is (1/5), strictly less than on
 
 This witness does not by itself compute the stabilizer of the **entire** four-node environment under the induced K5 action: the vertex permutation also moves the four neighboring vertices and their local leg orderings. The full boundary stabilizer still has to be calculated from the induced global representation. It does establish that invariance cannot be inferred merely from the fact that all four neighboring labels are written as (K=0).
 
+
+## 3B. Exhaustive finite K5 recoupling-pattern stabilizer at (j=2)
+
+A dedicated diagnostic was added at
+`scripts/bqg_k5_k0_boundary_stabilizer_gate.py`. It enumerates all 24 permutations in the vertex stabilizer of node 0. For each graph permutation, it derives the induced leg-axis permutation independently at each of the four leaf vertices from the code's canonical neighbor ordering. It then transforms the normalized (K=0) pair-pair tensor at each leaf and computes the overlap of the product environment pattern.
+
+For doubled spin (s_2=4), i.e. (j=2), the finite diagnostic gives:
+
+- elements tested: (24);
+- recoupling-pattern stabilizer order: (2);
+- stabilizer: identity and the transposition ((3\;4));
+- distinct absolute product-environment overlaps: (0.0016, 0.008, 0.04, 0.2, 1.0).
+
+The unit-overlap elements are precisely the two listed stabilizer elements. Since the induced action factorizes over the four local recoupling tensors, unit absolute product overlap is the condition that the product boundary pattern is preserved up to phase in this orientation-free recoupling-label model.
+
+### Interpretation boundary
+
+This is stronger than checking only one local leg permutation: all four leaf-node leg permutations are induced from the same graph automorphism and checked simultaneously. It is still not the full spin-network boundary stabilizer. The diagnostic intentionally does not include the edge-orientation duality maps (`epsilon_j`), edge contraction conventions, or any physical boundary amplitudes beyond the fixed local (K=0) recoupling tensors. It also does not test the Hamiltonian or master operator.
+
+Therefore the correct current statement is:
+
+> The fixed (K=0) **recoupling-pattern** at the four leaf vertices has a two-element stabilizer under the induced (S_4) relabeling action in the orientation-free canonical basis. The full physical boundary stabilizer and operator covariance remain OPEN.
+
+This finite result narrows the next implementation step: incorporate the actual orientation convention and verify that the induced action is a unitary representation of the 24-element graph stabilizer before promoting the order-two subgroup to a physical boundary symmetry.
+
 ## 4. Required induced action on the K5 basis
 
 A global basis label in the current sparse-state implementation has the form
