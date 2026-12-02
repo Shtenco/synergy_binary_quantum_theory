@@ -93,30 +93,21 @@ For the multiplicity scan at (j=2), this overlap is (1/5), strictly less than on
 This witness does not by itself compute the stabilizer of the **entire** four-node environment under the induced K5 action: the vertex permutation also moves the four neighboring vertices and their local leg orderings. The full boundary stabilizer still has to be calculated from the induced global representation. It does establish that invariance cannot be inferred merely from the fact that all four neighboring labels are written as (K=0).
 
 
-## 3B. Exhaustive finite K5 recoupling-pattern stabilizer at j=2
+## 3B. Historical product-local diagnostic (superseded for boundary claims)
 
-A dedicated diagnostic was added at
-`scripts/bqg_k5_k0_boundary_stabilizer_gate.py`. It enumerates all 24 permutations in the vertex stabilizer of node 0. For each graph permutation, it derives the induced leg-axis permutation independently at each of the four leaf vertices from the code's canonical neighbor ordering. It then transforms the normalized `K=0` pair-pair tensor at each leaf and computes the overlap of the product environment pattern. The script has two passes: an orientation-free axis relabeling and an orientation-aware pass that applies the repository's `epsilon_j` duality matrix whenever a canonical edge orientation flips, matching the convention in `oriented_intertwiner`.
+The first diagnostic, `scripts/bqg_k5_k0_boundary_stabilizer_gate.py`,
+enumerates all 24 permutations and multiplies four local overlap magnitudes.
+At doubled spin `s2=4`, it returns a two-element unit-overlap set for this
+**product-local statistic**. It includes both axis relabeling and the local
+`epsilon_j` orientation conversion.
 
-For doubled spin `s2=4`, i.e. `j=2`, both passes give the same finite stabilizer:
-
-- elements tested: 24;
-- recoupling-pattern stabilizer order: 2;
-- stabilizer: identity and the transposition ((3\;4));
-- distinct absolute product-environment overlaps in both passes: `0.0016`, `0.008`, `0.04`, `0.2`, `1.0`.
-
-The unit-overlap elements are precisely the two listed stabilizer elements. Since the induced action factorizes over the four local recoupling tensors, unit absolute product overlap is the condition that the product boundary pattern is preserved up to phase in the recoupling-label model with the stated local orientation conversion.
-
-### Interpretation boundary
-
-This is stronger than checking only one local leg permutation: all four leaf-node leg permutations are induced from the same graph automorphism and checked simultaneously. It also checks the local edge-orientation conversion using `epsilon_j` as defined by the repository's oriented-intertwiner convention. It is still not the full spin-network boundary stabilizer: global edge-contraction phases and the complete contracted spin-network state have not been independently reconstructed. It also does not test the Hamiltonian or master operator.
-
-Therefore the correct current statement is:
-
-> The fixed `K=0` **recoupling-pattern** at the four leaf vertices has a two-element stabilizer under the induced `S4` relabeling action, and this result is unchanged when the local `epsilon_j` orientation conversions are included. The full physical boundary stabilizer and operator covariance remain OPEN.
-
-This finite result narrows the next implementation step: incorporate the actual orientation convention and verify that the induced action is a unitary representation of the 24-element graph stabilizer before promoting the order-two subgroup to a physical boundary symmetry.
-
+This statistic is not the overlap of the boundary environment. The four
+leaf-node tensors share six internal K4 edges, and those magnetic indices
+must be contracted before calculating a boundary overlap. The product-local
+calculation omits these correlations. Consequently, its order-two result
+must not be used as the boundary stabilizer. It is retained only as a
+diagnostic of the individual local overlaps; the contracted calculation in
+Section 3C supersedes it for boundary-state statements.
 
 ## 3C. Correction: contract the leaf environment before claiming a boundary stabilizer
 
