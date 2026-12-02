@@ -201,7 +201,12 @@ def evaluate(spin2: int) -> dict:
     }
     if spin2 == 4:
         assert len(records) == 24
-        assert len(stabilizer) == 8
+        assert [row["permutation"] for row in stabilizer] == [
+            [1, 2, 3, 4], [1, 2, 4, 3],
+            [2, 1, 3, 4], [2, 1, 4, 3],
+            [3, 4, 1, 2], [3, 4, 2, 1],
+            [4, 3, 1, 2], [4, 3, 2, 1],
+        ]
         assert abs(norm - 0.04) < 1e-12
         assert abs(max_covariance_error) < 1e-12
         assert law_error < 1e-12
