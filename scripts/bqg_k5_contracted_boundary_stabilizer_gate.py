@@ -226,7 +226,7 @@ def main() -> int:
     print(payload)
     if args.output:
         with open(args.output, "w", encoding="utf-8") as stream:
-            stream.write(payload + "\\n")
+            stream.write(payload + "\n")
     return 0
 
 
