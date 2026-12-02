@@ -1,0 +1,155 @@
+# Full K5 Automorphism Lift: HG-1 Follow-up
+
+**Date:** 2026-12-02  
+**Status:** exact graph-theoretic identification; operator-level covariance remains OPEN  
+**Related:** PR #91, `HYPERGATE_AUDIT_S4_PROVENANCE_KERNEL_COMPATIBILITY_20261202.md`
+
+## 1. Exact graph-theoretic fact
+
+The graph used by the Peter-Weyl implementation is the complete graph
+[
+K_5=(V,E),qquad V=\{0,1,2,3,4\},quad
+E=\{\{u,v\}:0\le u<v\le4\}.
+]
+
+Its automorphism group is
+[
+\operatorname{Aut}(K_5)\cong S_5.
+]
+The subgroup fixing vertex (0) is
+[
+\operatorname{Stab}_{S_5}(0)\cong S_4,
+]
+acting by permuting vertices (1,2,3,4). Thus the local four-leg (S_4) is naturally the vertex stabilizer of the full K5 graph. It is not merely an arbitrary permutation group introduced at the node.
+
+This identifies the correct candidate global action for the local symmetry in the multiplicity scan.
+
+## 2. Why the existing local twirl is not yet that global action
+
+The current local multiplicity calculation uses
+[
+M_0=C_0^\dagger C_0,qquad C_0=H^{sine}_{E,0},
+]
+with all ten edge spins set equal and neighboring nodes (1,2,3,4) fixed at recoupling label (K=0). It then conjugates the node-0 recoupling matrix by the local four-leg representation and averages over all 24 permutations.
+
+The existing implementation explicitly computes the local representation by
+[
+(U_0(p))_{K'K}
+=\langle \iota_{K'},\operatorname{permuteAxes}_p(\iota_K)\rangle.
+]
+This is a valid representation on the isolated four-valent intertwiner space. It is not, by itself, the induced action on the full K5 spin-network basis.
+
+For a graph automorphism (g\in\operatorname{Stab}(0)), every edge and every vertex is relabeled:
+[
+\{u,v\}\mapsto\{g(u),g(v)\}.
+]
+The local leg permutation at **each** vertex (v) is induced by the map on its neighbor list, not just the permutation at vertex 0. Since the implementation stores edges in canonical order (u<v), orientation reversals also require the corresponding SU(2) duality map. The current code makes this convention explicit through:
+- `EDGES = combinations(VERT, 2)`;
+- `NEIG[v]` and `LEGIDX[(v,w)]`;
+- `epsilon_j(s)`;
+- `oriented_intertwiner(v,...)`;
+- `hit_mats(...)` and `apply_hit_branch(...)`.
+
+A full graph action must respect all of these conventions.
+
+## 3. Boundary stabilizer obstruction
+
+The local master diagnostic does not use an unconstrained full K5 state space with a symmetry-invariant environment. It fixes the four neighboring node recoupling labels to (K=0).
+
+Under a nontrivial element of (operatorname{Stab}(0)), the four neighboring vertices are permuted and the four legs at each such vertex are also permuted. Therefore the boundary/environment vector must transform by the induced local intertwiner representation at those vertices. It is not valid to assume that the tensor product of four fixed (K=0) labels is invariant.
+
+The correct boundary stabilizer is
+[
+G_b=\{g\in\operatorname{Stab}(0):U_{env}(g)|b\rangle
+=e^{i\theta_g}|b\rangle\}.
+]
+Until (G_b) is computed, the full (S_4) twirl at fixed boundary data is not justified as a physical symmetry average.
+
+In particular, the following three operations must not be conflated:
+
+1. **Local basis conjugation:** (U_0(p)^\dagger M_0(b)U_0(p)), with the environment frozen.
+2. **Covariant full-graph transformation:** (U_{full}(g)^\dagger M_0(b)U_{full}(g)), compared with (M_0(g\cdot b)).
+3. **Boundary-sector averaging:** averaging over an orbit or an invariant ensemble of boundary data, only if that averaging has a physical justification.
+
+The equality of (1) and (2) has not been established.
+
+## 4. Required induced action on the K5 basis
+
+A global basis label in the current sparse-state implementation has the form
+[
+\alpha=(\{s_{uv}\}_{u<v},\{K_v\}_{v\in V}).
+]
+
+For each (g\in S_5), construct (U_{full}(g)) by:
+
+1. Relabeling every edge spin (s_{uv}\mapsto s_{g^{-1}u,g^{-1}v}).
+2. At each vertex (v), deriving the permutation from the stored neighbor order `NEIG[v]` to the stored neighbor order `NEIG[g(v)]`.
+3. Applying the corresponding four-leg intertwiner transformation matrix at every vertex.
+4. Applying `epsilon_j(s)` or its adjoint whenever the canonical edge orientation is reversed.
+5. Including any phase required by the chosen intertwiner and edge-orientation conventions.
+6. Verifying unitarity and the group law (U_{full}(g_1g_2)=U_{full}(g_1)U_{full}(g_2)) on every tested fixed-spin sector.
+
+The action should be built first on exact finite-spin sectors, where all representation matrices can be checked independently.
+
+## 5. Operator covariance tests
+
+For the local constraint at vertex (v), the correct covariance relation is
+[
+U_{full}(g)^\dagger H_{E,v}U_{full}(g)
+\stackrel{?}{=}H_{E,g^{-1}(v)}
+]
+(up to the explicitly derived convention for active versus passive relabeling). The test must compare matrix elements on the same full finite K5 domain and must transform the boundary state as well.
+
+For the complete constraint family, verify the transformed sum and its master:
+[
+H_E=\sum_{v\in V}H_{E,v},qquad
+U_{full}(g)^\dagger H_EU_{full}(g)
+\stackrel{?}{=}H_E,
+]
+[
+M_{full}=H_E^\dagger H_E,qquad
+U_{full}(g)^\dagger M_{full}U_{full}(g)
+\stackrel{?}{=}M_{full}.
+]
+
+If the actual master is a sum of local squares or contains cross terms, use that exact implementation instead; do not replace it with (H_E^\dagger H_E) by assumption.
+
+The boundary-conditioned local block should be tested separately:
+[
+M_0(b)=B_b^\dagger M_{full,0}B_b,
+]
+and covariance should be checked against the transformed boundary (g\cdot b), not presumed at fixed (b).
+
+## 6. New implementation gates proposed
+
+### HG-1A — FULL-K5-AUTOMORPHISM-REPRESENTATION
+
+Pass criteria:
+- all 24 stabilizer elements are generated from graph relabelings;
+- each induced (U_{full}(g)) is unitary to a declared tolerance;
+- group multiplication table is satisfied;
+- edge orientation and vertex leg-order conventions are tested;
+- the result is independent of arbitrary basis-phase conventions.
+
+**Status: OPEN.** The graph-theoretic group identification is exact; the induced representation is not yet implemented by this audit.
+
+### HG-1B — BOUNDARY-STABILIZER-AND-COVARIANCE
+
+Pass criteria:
+- compute (G_b) for the actual fixed boundary/environment vector;
+- test local and full operator covariance under (G_b);
+- compare transformed boundary blocks (M_0(g\cdot b));
+- establish whether full (S_4) twirling is physical, whether only a subgroup is allowed, or whether a boundary-orbit average is required;
+- demonstrate preservation of the relevant physical kernel/projector.
+
+**Status: OPEN.** The fixed-(K=0) environment has not been shown invariant under the full vertex stabilizer.
+
+## 7. Immediate conclusions
+
+1. The correct candidate symmetry is known: (S_4=\operatorname{Stab}_{S_5}(0)\subset\operatorname{Aut}(K_5)).
+2. The existing node-0 permutation matrices are only local intertwiner-space matrices, not a full graph representation.
+3. The environment at nodes (1,dots,4) is fixed in a particular recoupling basis; its stabilizer must be calculated rather than assumed.
+4. The exact twirl proves that the **twirled local matrix** is (S_4)-invariant. It does not prove that the full physical K5 master is (S_4)-invariant at the fixed boundary.
+5. HG-1 should be split into a graph-representation gate (HG-1A) and a boundary/covariance gate (HG-1B), then HG-6 kernel compatibility should be evaluated using the physically justified operator and symmetry sector.
+
+No numerical run, operator covariance pass, or physical validation is claimed in this document.
