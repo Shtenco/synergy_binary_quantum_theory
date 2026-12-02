@@ -35,7 +35,7 @@ For each permutation \(p\in S_4\), let \(U_0(p)\) be the induced representation 
 \frac{\|U_0(p)^\dagger M U_0(p)-M\|_2}{\|M\|_2}.
 \]
 
-The gate reports all 24 values, the maximum over the eight-element contracted-boundary stabilizer, and the maximum over its 16-element complement. It separately checks unitarity of the node-0 representation matrices.
+The gate reports all 24 values, the maximum over the eight-element contracted-boundary stabilizer, and the maximum over its 16-element complement. It separately checks unitarity of the node-0 representation matrices and positive semidefiniteness of the raw Gram matrix.
 
 ## 3. Reproducible implementation
 
