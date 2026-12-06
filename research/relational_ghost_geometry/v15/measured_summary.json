@@ -1,0 +1,65 @@
+{
+  "scope": "Severe j<=1/2 closed K5 cutoff; all five nodes, 140 states, 24 terms per node per implementation. Separate open CV extension comparison, not physical proof.",
+  "all_nodes": 5,
+  "terms_per_ordering": 120,
+  "terms_total": 240,
+  "stacked": {
+    "E": {
+      "rank": 137,
+      "nullity": 3,
+      "minimum_positive_master": 0.021488415780094864
+    },
+    "H_delta": {
+      "rank": 139,
+      "nullity": 1,
+      "minimum_positive_master": 0.000027873110124527148,
+      "vacuum_residual": 7.035255456058633e-16,
+      "kernel_geo_max_weight": 7.6296221935092865e-31
+    },
+    "H_literal": {
+      "rank": 140,
+      "nullity": 0,
+      "minimum_positive_master": 0.000004295500872400616,
+      "vacuum_residual": 0.04598173369347984
+    }
+  },
+  "singular_thresholds": [
+    1e-12,
+    1e-10,
+    1e-8,
+    0.000001,
+    0.0001
+  ],
+  "stacked_H_difference_F": 1.5444789670320378,
+  "stacked_H_difference_op": 0.20951528545257292,
+  "max_H_hermitian_error": 4.749510767181568e-16,
+  "max_literal_omitted_volume_term": 5.920191416829117e-17,
+  "trace_geo_open_E": 723.619363199173,
+  "trace_geo_closed_E": 24.356964481437657,
+  "closed_over_open": 0.033659912545393716,
+  "volume_extension": {
+    "gauss_quartets": 7,
+    "max_Q_gauss_difference": 7.042883423571927e-16,
+    "max_V_gauss_difference": 7.991005122412147e-15,
+    "max_hh_identity_error": 2.35291988725007e-14,
+    "original_CV_F": [
+      3.4248806374165963,
+      3.4248806374165968,
+      3.4248806374165977,
+      1.478438020476528e-14
+    ],
+    "symmetric_CV_F": [
+      1.4218377043247825,
+      1.421837704324782,
+      1.4218377043247814,
+      1.421837704324783
+    ]
+  },
+  "node_matrix_sha256": [
+    "c33f98c03fc1048dfd78dd09202fda9a044b9200d7c2e33d51c66017ecb64166",
+    "51daa03a2afaae2811540647e70fc9d43ffb7c78605d9b4dcc499c8cfeb0513b",
+    "a492b35fd7cb2f128e1b734377b804a73d1e185b1d93d512d7887b1b8bf118d5",
+    "b316d2f613d1122be58843aa3bbd6ecf209bed0df80d609f66ac23a2e44b6292",
+    "e8205606547a49f39edcb147503bf7bf3c5d549690e0049d3bd6c317043e015c"
+  ]
+}
