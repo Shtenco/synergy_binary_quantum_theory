@@ -1,0 +1,117 @@
+{
+  "scope": "Exact kinematical metric and conditional necessary grading test, not a physical D or Lorentzian computation",
+  "block_metric_spectrum": {
+    "2": 1,
+    "5/4": 2,
+    "0": 3
+  },
+  "block_metric_rank": 3,
+  "block_metric_dimension": 6,
+  "block_metric_determinant": "0",
+  "orientation_states": [
+    {
+      "sign": 1,
+      "mean_flux_gram": "Matrix([[3/4, -1/4, -1/4], [-1/4, 3/4, -1/4], [-1/4, -1/4, 3/4]])",
+      "mean_gram_det": "1/4",
+      "effective_metric": "Matrix([[2, 1, 1], [1, 2, 1], [1, 1, 2]])"
+    },
+    {
+      "sign": -1,
+      "mean_flux_gram": "Matrix([[3/4, -1/4, -1/4], [-1/4, 3/4, -1/4], [-1/4, -1/4, 3/4]])",
+      "mean_gram_det": "1/4",
+      "effective_metric": "Matrix([[2, 1, 1], [1, 2, 1], [1, 1, 2]])"
+    }
+  ],
+  "HDA_even_cancellation_bounds": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "E_commutator_norm": 0.6165261497994222,
+      "necessary_B_column_norm_product": 0.13700581106653828,
+      "necessary_max_of_two_B_column_norms": 0.37014296030930843
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "E_commutator_norm": 0.6165261497994206,
+      "necessary_B_column_norm_product": 0.1370058110665379,
+      "necessary_max_of_two_B_column_norms": 0.37014296030930793
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "E_commutator_norm": 0.61652614979942,
+      "necessary_B_column_norm_product": 0.13700581106653778,
+      "necessary_max_of_two_B_column_norms": 0.37014296030930777
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "E_commutator_norm": 0.6165261497994198,
+      "necessary_B_column_norm_product": 0.13700581106653772,
+      "necessary_max_of_two_B_column_norms": 0.3701429603093077
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "E_commutator_norm": 0.6165261497994207,
+      "necessary_B_column_norm_product": 0.13700581106653792,
+      "necessary_max_of_two_B_column_norms": 0.37014296030930793
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "E_commutator_norm": 0.6165261497994199,
+      "necessary_B_column_norm_product": 0.13700581106653775,
+      "necessary_max_of_two_B_column_norms": 0.3701429603093077
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "E_commutator_norm": 0.6165261497994196,
+      "necessary_B_column_norm_product": 0.13700581106653767,
+      "necessary_max_of_two_B_column_norms": 0.3701429603093076
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "E_commutator_norm": 0.6165261497994207,
+      "necessary_B_column_norm_product": 0.13700581106653792,
+      "necessary_max_of_two_B_column_norms": 0.37014296030930793
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "E_commutator_norm": 0.6165261497994202,
+      "necessary_B_column_norm_product": 0.13700581106653784,
+      "necessary_max_of_two_B_column_norms": 0.3701429603093078
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "E_commutator_norm": 0.6165261497994198,
+      "necessary_B_column_norm_product": 0.13700581106653772,
+      "necessary_max_of_two_B_column_norms": 0.3701429603093077
+    }
+  ]
+}
