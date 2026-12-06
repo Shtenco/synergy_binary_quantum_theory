@@ -1,0 +1,74 @@
+{
+  "scope": "Fixed-spin K5 all-node product probe; no dynamical selection or inter-node entanglement claimed; no inference of physical kernel",
+  "single_node_probabilities": [
+    0.039436619718309876,
+    0.15774647887323967,
+    0.4024144869215293,
+    0.34225352112676044,
+    0.05814889336016098
+  ],
+  "w5_squared_projection": 0.000002418793152645042,
+  "w21_squared_projection": 0.00001171240966027275,
+  "excluded_by_w5": 0.9999975812068473,
+  "shells": [
+    {
+      "active_nodes": 0,
+      "dimension": 1,
+      "probability": 9.538902573811436e-8
+    },
+    {
+      "active_nodes": 1,
+      "dimension": 20,
+      "probability": 0.000011617020634534634
+    },
+    {
+      "active_nodes": 2,
+      "dimension": 160,
+      "probability": 0.0005659148623394728
+    },
+    {
+      "active_nodes": 3,
+      "dimension": 640,
+      "probability": 0.013784069146982865
+    },
+    {
+      "active_nodes": 4,
+      "dimension": 1280,
+      "probability": 0.16787027068289836
+    },
+    {
+      "active_nodes": 5,
+      "dimension": 1024,
+      "probability": 0.8177680328981188
+    }
+  ],
+  "explicit_enumeration_max_error": 4.440892098500626e-16,
+  "spectator_K0_mean_flux_gram": [
+    [
+      6,
+      -6,
+      0
+    ],
+    [
+      -6,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      6
+    ]
+  ],
+  "spectator_gram_eigenvalues": [
+    0,
+    6,
+    12
+  ],
+  "spectator_T_squared_expectation": 12,
+  "dimensions": {
+    "K5_j2": 3125,
+    "Q4_jhalf": 65536,
+    "Q4_j2": 152587890625
+  }
+}
