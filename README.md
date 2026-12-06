@@ -1467,3 +1467,8 @@ Provenance check for the older HDA controls: GitHub job lookup currently reports
 ### V28 — совместная компенсация второго уровня и адаптивное расширение
 
 [Отчёт V28](research/relational_ghost_geometry/v28/README.md). Симметричный fixed-K5 research candidate, локальная транскрипция исходных операторов. Совместная компенсация второго уровня на 78 even states: rank 77, residual 1.4455862463. 16 полных S5 орбит добавляют 1000 кинематических состояний; оптимизация в 24 invariant directions, 549216 новых маршрутов, 13524 выходных координат. Joint residual 1.1552222298, reduction squared residual 36.14%. Покрытие спиновых блоков источника не обеспечивает амплитудную компенсацию. Ненулевой kinematic weight всех пяти положительных объёмов 4.27344e-5 в нормированном trial state, не физический projector. Второй шаг не замкнут; full B psi2, convergence, physical kernel, HDA, Einstein equations, independent infoton remain open. Original production definition unchanged.
+
+
+### V35 — коллективный информационный сектор и квантовые возвраты
+
+[Отчёт V35](research/relational_ghost_geometry/v35/README.md). Для двух ориентационных произведений |±Y>^5 все 25 открытых евклидовых возвратов R_vw дают скалярное сжатие с максимальным численным дефектом 3.20e-15 (original) / 9.97e-16 (symmetric). Условие типа Knill–Laflamme для заданных E_v, не доказательство физического инфотона. 625 произведений возвратов раскрывают фазовую информацию: максимальный дефект 0.334278 / 0.116412. Исправлена фазовая ошибка V34: Z^5, а не X^5, различает вещественные cat states. Промежуточные проекторы, полный Lorentzian, физическое ядро, HDA, GR и спектральные полюса остаются открыты. Исходный production не изменён.
