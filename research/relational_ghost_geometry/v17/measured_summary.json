@@ -1,0 +1,65 @@
+{
+  "scope": "Binary SU(2) exchange algebra and candidate volume; not selection by original BQG histories",
+  "checks": {
+    "exchange_identity": 0,
+    "S4_orientation": 0,
+    "SU2_invariance": 0,
+    "Gauss_equivalence": 2.0921737776343855e-16,
+    "volume_Gauss_equivalence": 6.879734899013464e-16,
+    "Weyl_difference_identity": 0,
+    "charged_zero": 9.128541472390819e-32,
+    "collective_exchange_identity": 0,
+    "collective_symmetry_preservation": 0
+  },
+  "max_error": 6.879734899013464e-16,
+  "charge_sector_summary": [
+    {
+      "J": 0,
+      "dimension": 2,
+      "symmetric_norm": 0.4330127018922193,
+      "original_norm": 0.43301270189221924
+    },
+    {
+      "J": 1,
+      "dimension": 9,
+      "symmetric_norm": 9.128541472390819e-32,
+      "original_norm": 0.43301270189221924
+    },
+    {
+      "J": 2,
+      "dimension": 5,
+      "symmetric_norm": 3.851859888774472e-33,
+      "original_norm": 1.2460263941863317e-32
+    }
+  ],
+  "one_hit_charged_sectors": [
+    {
+      "intermediate_spin": 0,
+      "charge_half_dimension": 4,
+      "signed_spectrum": [
+        -0.10825317547305481,
+        -0.10825317547305481,
+        0.10825317547305481,
+        0.10825317547305481
+      ],
+      "charged_volume_norm": 0.32901850323812304,
+      "bounded_deformation_factor": 1.0710059171597632,
+      "charged_volume_difference_norm": 0.023362260584955455
+    },
+    {
+      "intermediate_spin": 1,
+      "charge_half_dimension": 6,
+      "signed_spectrum": [
+        -0.5412658773652747,
+        -0.5412658773652744,
+        6.041497772625374e-19,
+        1.2551264981211844e-16,
+        0.5412658773652744,
+        0.5412658773652745
+      ],
+      "charged_volume_norm": 0.7357077390956783,
+      "bounded_deformation_factor": 1.0272108843537415,
+      "charged_volume_difference_norm": 0.020019258206685146
+    }
+  ]
+}
