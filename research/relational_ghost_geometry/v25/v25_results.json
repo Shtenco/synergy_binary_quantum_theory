@@ -1,0 +1,675 @@
+{
+  "scope": "Open fixed-K5 symmetric candidate, full vacuum column node 0; all-node E on 30 bowtie states. No complete mixed-parity H or physical projector. Floating-point numerical checks, not interval-certified.",
+  "vacuum": {
+    "terms": 24,
+    "output_blocks": 27,
+    "output_coordinates": 30,
+    "max_spin2": 2,
+    "Ldag_norm": 0.21636919047367145,
+    "H_norm": 0.3846563386198603,
+    "H_norm_squared": 0.14796049884043663,
+    "significant_blocks": 3,
+    "off_bowtie_norm": 4.979175938082288e-16,
+    "max_term_gauss_leak": 7.440133342995184e-17,
+    "bowtie_reference_error": 6.360340774806538e-18,
+    "square_reference_error": 1.6969282781702138e-17,
+    "channels": [
+      {
+        "spins2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "amplitudes": [
+          [
+            -7.089171767988426e-17,
+            0.19232816930992994
+          ],
+          [
+            1.2647812316815065e-16,
+            0.11104072032383595
+          ]
+        ],
+        "norm": 0.22208144064767193
+      },
+      {
+        "spins2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            1
+          ]
+        ],
+        "amplitudes": [
+          [
+            8.32099779695812e-17,
+            0.19232816930993
+          ],
+          [
+            1.0094412112549131e-16,
+            -0.11104072032383605
+          ]
+        ],
+        "norm": 0.22208144064767202
+      },
+      {
+        "spins2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "amplitudes": [
+          [
+            1.1957372706762917e-16,
+            1.2721305490496585e-17
+          ],
+          [
+            3.1506486938385047e-18,
+            -0.2220814406476726
+          ]
+        ],
+        "norm": 0.2220814406476726
+      }
+    ],
+    "term_results": [
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          2,
+          3
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007514,
+        "gauss_leak": 6.975674429661557e-17,
+        "max_spin2": 2,
+        "seconds": 0.5713942740003404,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          2,
+          4
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007515,
+        "gauss_leak": 6.098574599321417e-17,
+        "max_spin2": 2,
+        "seconds": 0.49167123699953663,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          3,
+          2
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007512,
+        "gauss_leak": 6.899777237707261e-17,
+        "max_spin2": 2,
+        "seconds": 9.991277277998961,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          3,
+          4
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075165,
+        "gauss_leak": 6.970714056084981e-17,
+        "max_spin2": 2,
+        "seconds": 0.40420890000132204,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          4,
+          2
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075145,
+        "gauss_leak": 5.666969849421457e-17,
+        "max_spin2": 2,
+        "seconds": 9.579172103998644,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          1,
+          4,
+          3
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007516,
+        "gauss_leak": 6.688101193113042e-17,
+        "max_spin2": 2,
+        "seconds": 0.42913821900037874,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          1,
+          3
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075214,
+        "gauss_leak": 7.039979896557961e-17,
+        "max_spin2": 2,
+        "seconds": 9.23634435799977,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          1,
+          4
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075214,
+        "gauss_leak": 5.312058735908079e-17,
+        "max_spin2": 2,
+        "seconds": 0.38795521599968197,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          3,
+          1
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007519,
+        "gauss_leak": 6.637846255596004e-17,
+        "max_spin2": 2,
+        "seconds": 10.999227758000416,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          3,
+          4
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007522,
+        "gauss_leak": 6.979940489250697e-17,
+        "max_spin2": 2,
+        "seconds": 0.4445363720005844,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          4,
+          1
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007521,
+        "gauss_leak": 5.915038280928563e-17,
+        "max_spin2": 2,
+        "seconds": 9.62466403399958,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          2,
+          4,
+          3
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007522,
+        "gauss_leak": 6.713802220934863e-17,
+        "max_spin2": 2,
+        "seconds": 0.37966535899977316,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          1,
+          2
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075235,
+        "gauss_leak": 6.186564203012267e-17,
+        "max_spin2": 2,
+        "seconds": 9.568638193999504,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          1,
+          4
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007524,
+        "gauss_leak": 6.043228234780764e-17,
+        "max_spin2": 2,
+        "seconds": 0.3996786179995979,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          2,
+          1
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.0346144241500752,
+        "gauss_leak": 7.440133342995184e-17,
+        "max_spin2": 2,
+        "seconds": 9.599725530000796,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          2,
+          4
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007529,
+        "gauss_leak": 6.790674149850362e-17,
+        "max_spin2": 2,
+        "seconds": 0.3997526290004316,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          4,
+          1
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007523,
+        "gauss_leak": 6.86311601357943e-17,
+        "max_spin2": 2,
+        "seconds": 10.990120307000325,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          3,
+          4,
+          2
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.034614424150075256,
+        "gauss_leak": 5.96928989752499e-17,
+        "max_spin2": 2,
+        "seconds": 0.5277909899996303,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          1,
+          2
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075235,
+        "gauss_leak": 5.973111243522828e-17,
+        "max_spin2": 2,
+        "seconds": 10.817263617998833,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          1,
+          3
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.034614424150075256,
+        "gauss_leak": 5.644450932249252e-17,
+        "max_spin2": 2,
+        "seconds": 0.533068213999286,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          2,
+          1
+        ],
+        "output_blocks": 16,
+        "output_dimension": 19,
+        "norm": 0.03461442415007519,
+        "gauss_leak": 5.681470681878515e-17,
+        "max_spin2": 2,
+        "seconds": 9.84120774800067,
+        "orientation_sign": -1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          2,
+          3
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.034614424150075304,
+        "gauss_leak": 5.91238247784782e-17,
+        "max_spin2": 2,
+        "seconds": 0.397119062999991,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          3,
+          1
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007524,
+        "gauss_leak": 6.410507022781088e-17,
+        "max_spin2": 2,
+        "seconds": 9.605593632000819,
+        "orientation_sign": 1
+      },
+      {
+        "scope": "Single open adjoint ordered term on zero-spin vacuum, symmetric candidate, no physical kernel",
+        "edges": [
+          4,
+          3,
+          2
+        ],
+        "output_blocks": 15,
+        "output_dimension": 18,
+        "norm": 0.03461442415007526,
+        "gauss_leak": 5.960819191010704e-17,
+        "max_spin2": 2,
+        "seconds": 0.4184621540007356,
+        "orientation_sign": -1
+      }
+    ]
+  },
+  "bowtie_E": {
+    "states": 30,
+    "nodes": 5,
+    "paths": 607360,
+    "node_rows": [
+      {
+        "node": 0,
+        "dimension": 30,
+        "paths": 106752,
+        "output_blocks": 198,
+        "output_rows": 378,
+        "vacuum_residual": 5.200057005754728e-16,
+        "min_eigenvalue": 0.6499809716891131,
+        "max_eigenvalue": 2.7994659234839396,
+        "rank": 30,
+        "trace": 44.24035116536329,
+        "seconds": 18.991354321999097,
+        "gershgorin_lower": 0.33799260324550895
+      },
+      {
+        "node": 1,
+        "dimension": 30,
+        "paths": 124416,
+        "output_blocks": 258,
+        "output_rows": 507,
+        "vacuum_residual": 5.240983549822471e-16,
+        "min_eigenvalue": 0.6499809716891113,
+        "max_eigenvalue": 2.7994659234839387,
+        "rank": 30,
+        "trace": 44.24035116536331,
+        "seconds": 22.311776233000273,
+        "gershgorin_lower": 0.3379926032455076
+      },
+      {
+        "node": 2,
+        "dimension": 30,
+        "paths": 130304,
+        "output_blocks": 278,
+        "output_rows": 550,
+        "vacuum_residual": 5.260355018426575e-16,
+        "min_eigenvalue": 0.6499809716891121,
+        "max_eigenvalue": 2.7994659234839356,
+        "rank": 30,
+        "trace": 44.240351165363315,
+        "seconds": 25.404357445999267,
+        "gershgorin_lower": 0.3379926032455045
+      },
+      {
+        "node": 3,
+        "dimension": 30,
+        "paths": 127360,
+        "output_blocks": 269,
+        "output_rows": 533,
+        "vacuum_residual": 5.211733607048451e-16,
+        "min_eigenvalue": 0.6499809716891115,
+        "max_eigenvalue": 2.7994659234839387,
+        "rank": 30,
+        "trace": 44.240351165363336,
+        "seconds": 24.786697219000416,
+        "gershgorin_lower": 0.33799260324550406
+      },
+      {
+        "node": 4,
+        "dimension": 30,
+        "paths": 118528,
+        "output_blocks": 241,
+        "output_rows": 474,
+        "vacuum_residual": 5.260927052427343e-16,
+        "min_eigenvalue": 0.6499809716891128,
+        "max_eigenvalue": 2.79946592348394,
+        "rank": 30,
+        "trace": 44.24035116536334,
+        "seconds": 25.522129035000034,
+        "gershgorin_lower": 0.3379926032455045
+      }
+    ],
+    "joint_min": 5.888521159105924,
+    "joint_max": 7.890931683684977,
+    "joint_rank": 30,
+    "joint_trace": 221.20175582681657,
+    "joint_gershgorin_lower": 5.255285187416311,
+    "joint_eigenvalues": [
+      5.888521159105924,
+      6.483926497377365,
+      6.483926497377368,
+      6.483926497377371,
+      6.483926497377371,
+      6.483926497377372,
+      6.853988729413373,
+      7.1190443654294535,
+      7.119044365429454,
+      7.119044365429461,
+      7.119044365429462,
+      7.119044365429468,
+      7.625241590209296,
+      7.6252415902092965,
+      7.625241590209302,
+      7.625241590209307,
+      7.77766946604784,
+      7.777669466047844,
+      7.777669466047847,
+      7.77766946604785,
+      7.875617796161932,
+      7.875617796161939,
+      7.875617796161943,
+      7.875617796161947,
+      7.875617796161952,
+      7.890931683684964,
+      7.89093168368497,
+      7.890931683684972,
+      7.890931683684975,
+      7.890931683684977
+    ]
+  },
+  "conditional_exclusion": {
+    "carrier_dim": 31,
+    "all_even": true,
+    "reason": "E is odd, B even. E on bowtie span injective numerically; E annihilates vacuum analytically; B vacuum nonzero. Thus no exact joint H kernel on this carrier if these verified maps hold exactly. No conclusion for mixed parity or other input sectors."
+  },
+  "sha256": {
+    "vacuum_H_open.npz": "3f1d9390e0a465e8398da432868c88b01f721758eb1464c5ee1c0ce0a15aa464",
+    "bowtie_E_joint.npz": "d0afa1b44c6bb2363ca643e860ceeabe90d769d35d1bb002f4e6f4e1951c11b8"
+  }
+}
