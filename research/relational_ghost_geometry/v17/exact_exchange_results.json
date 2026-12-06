@@ -1,0 +1,38 @@
+{
+  "route_cocycle": {
+    "untwisted_commutator": "I",
+    "twisted_commutator": "-I",
+    "twisted_algebra_dimension": 4,
+    "physical_selection": "not derived"
+  },
+  "scope": "Exact integer exchange identities on finite binary carriers, not physical dynamics",
+  "integer_checks_passed": 19,
+  "floating_point_used": false,
+  "four_half": {
+    "dimension": 16,
+    "gauss_rank": 2,
+    "T_squared": "(3/16) P_G",
+    "T_spectrum": {
+      "0": 14,
+      "-sqrt(3)/4": 1,
+      "sqrt(3)/4": 1
+    }
+  },
+  "one_hit_spin_0": {
+    "charge_J": "1/2",
+    "dimension": 4,
+    "T_spectrum": {
+      "-sqrt(3)/16": 2,
+      "sqrt(3)/16": 2
+    }
+  },
+  "one_hit_spin_1": {
+    "charge_J": "1/2",
+    "dimension": 6,
+    "T_spectrum": {
+      "0": 2,
+      "-5 sqrt(3)/16": 2,
+      "5 sqrt(3)/16": 2
+    }
+  }
+}
