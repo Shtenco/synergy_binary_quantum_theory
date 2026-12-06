@@ -1,0 +1,92 @@
+{
+  "scope": "Exact finite signed S5 projection; numerical archived open E forms. Not physical kernel or particle spectrum.",
+  "exact": {
+    "representation_products": 1200,
+    "projector_rank": 2,
+    "one_site_nonidentity_exact_zero": 15,
+    "two_site_odd_Y_exact_zero": 40,
+    "non_scalar_compressions_by_weight": {
+      "1": 0,
+      "2": 38,
+      "3": 198
+    },
+    "traceless_ranks_exact": {
+      "all_1": 0,
+      "metric_1": 0,
+      "all_2": 2,
+      "metric_2": 1,
+      "all_3": 3,
+      "metric_3": 2
+    },
+    "OI_word": "YXZII",
+    "OI_compressed_eigenvalues_exact": [
+      "-1/sqrt(10)",
+      "+1/sqrt(10)"
+    ]
+  },
+  "numeric": {
+    "two_state_max_difference_all_weight_le_2": 3.3306690738754696e-16,
+    "normalized_information_expectations": [
+      -1.0,
+      1.0
+    ],
+    "archives": {
+      "original": {
+        "sha256": "91895e3938e1dbb41706d166e084dfe7aed385b29bffb23f8ebf60096358425d",
+        "invariant_master_eigenvalues": [
+          21.956280181928182,
+          22.61990828201629
+        ],
+        "master_gap": 0.6636281000881077,
+        "invariant_leakage": 0.8274971864441357,
+        "even_H_residual_lower": 3.1238352625456476,
+        "best_two_site_metric_word": "IIIZZ",
+        "metric_transition_abs": 0.30974414948913476,
+        "normalized_information_transition_abs": 1.0,
+        "single_transition_residue_eigenvalues": [
+          0.0,
+          1.0959414381427475
+        ],
+        "single_transition_residue_rank": 1,
+        "opposite_information_spectral_probabilities_compressed": [
+          [
+            0.5000000000000001,
+            0.5000000000000001
+          ],
+          [
+            0.5000000000000001,
+            0.5000000000000001
+          ]
+        ]
+      },
+      "symmetric": {
+        "sha256": "beb0d31837b9b3e0a110e96b875a051e91fcab03c06262921c73d7e0c0ddf52b",
+        "invariant_master_eigenvalues": [
+          12.011320471584549,
+          13.37346337554929
+        ],
+        "master_gap": 1.3621429039647417,
+        "invariant_leakage": 9.797934965434702e-15,
+        "even_H_residual_lower": 2.3104901328587353,
+        "best_two_site_metric_word": "IIIZZ",
+        "metric_transition_abs": 0.14627403867557195,
+        "normalized_information_transition_abs": 1.0,
+        "single_transition_residue_eigenvalues": [
+          0.0,
+          1.0213960943904627
+        ],
+        "single_transition_residue_rank": 1,
+        "opposite_information_spectral_probabilities_compressed": [
+          [
+            0.4999999999999999,
+            0.4999999999999999
+          ],
+          [
+            0.4999999999999999,
+            0.4999999999999999
+          ]
+        ]
+      }
+    }
+  }
+}
