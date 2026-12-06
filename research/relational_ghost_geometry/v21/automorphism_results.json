@@ -1,0 +1,1721 @@
+{
+  "scope": "Independent graph relabeling (not a continuum D), measured V20 fixed-spin Euclidean matrices; no physical HDA or full KKV.",
+  "archive_sha256": "91895e3938e1dbb41706d166e084dfe7aed385b29bffb23f8ebf60096358425d",
+  "E_adjoint_pair_error": 0.0,
+  "E_reconstruction_from_FR_error": 2.6645352591003757e-15,
+  "joint_E_min": 1.2550565369800353,
+  "commutant_gap": 11.276884337812676,
+  "commutant_numeric_nullity": 1,
+  "rank2_leakage_F_squared_lower_bound": 10.572079066699384,
+  "rank16_leakage_F_squared_lower_bound": 45.107537351250706,
+  "local_recoupling_leakage": 5.825801926571226e-16,
+  "representation_unitarity_error": 1.6256697166476652e-14,
+  "representation_law_error": 8.987247919656793e-15,
+  "K5_automorphism_order": 120,
+  "K5_covariant_count": 6,
+  "K5_diag_covariant_count": 6,
+  "K5_omitted_leg_preserving_count": 6,
+  "K5_max_covariance_error_F": 5.227904948271641,
+  "K5_max_master_error_F": 5.626949030607019,
+  "K5_covariance_on_preserving_max": 7.851909786870072e-14,
+  "K5_relabeling_skew_span_rank": 32,
+  "K5_relabeling_projection": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "commutator_F": 2.6253982860778238,
+      "relative_residual": 0.9749872154420788,
+      "fraction_squared_norm_in_relabeling_span": 0.04939992972450147
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "commutator_F": 2.6253982860778184,
+      "relative_residual": 0.974987215442079,
+      "fraction_squared_norm_in_relabeling_span": 0.049399929724501024
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "commutator_F": 2.6253982860778153,
+      "relative_residual": 0.9749872154420789,
+      "fraction_squared_norm_in_relabeling_span": 0.049399929724501246
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "commutator_F": 4.142755725490618,
+      "relative_residual": 0.9829974349971721,
+      "fraction_squared_norm_in_relabeling_span": 0.03371604278898044
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "commutator_F": 2.6253982860778184,
+      "relative_residual": 0.974987215442079,
+      "fraction_squared_norm_in_relabeling_span": 0.049399929724501024
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "commutator_F": 2.625398286077816,
+      "relative_residual": 0.9749872154420789,
+      "fraction_squared_norm_in_relabeling_span": 0.049399929724501246
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "commutator_F": 4.142755725490618,
+      "relative_residual": 0.9829974349971723,
+      "fraction_squared_norm_in_relabeling_span": 0.033716042788979994
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "commutator_F": 2.6253982860778278,
+      "relative_residual": 0.9749872154420787,
+      "fraction_squared_norm_in_relabeling_span": 0.04939992972450169
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "commutator_F": 4.142755725490617,
+      "relative_residual": 0.9829974349971725,
+      "fraction_squared_norm_in_relabeling_span": 0.03371604278897955
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "commutator_F": 3.814363624276532,
+      "relative_residual": 0.9831920802501751,
+      "fraction_squared_norm_in_relabeling_span": 0.033333333333333215
+    }
+  ],
+  "K5_stabilizer_comparison": {
+    "original": {
+      "stabilizer_order": 24,
+      "covariant_count_1e_9": 6,
+      "max_error_F": 2.5779620435223203,
+      "relative_max_error_F": 0.1004484402188344
+    },
+    "symmetric": {
+      "stabilizer_order": 24,
+      "covariant_count_1e_9": 24,
+      "max_error_F": 4.238873407111271e-14,
+      "relative_max_error_F": 2.8776228058114333e-15
+    }
+  },
+  "Q4": {
+    "vertices": 16,
+    "edges": 32,
+    "square_faces": 24,
+    "incidence_ranks": [
+      15,
+      17
+    ],
+    "square_boundaries_span_cycle_space": true,
+    "automorphisms_verified": 384,
+    "translations_commute": true,
+    "unit_spacing_leibniz_defect_max": 4,
+    "minimal_binary_spin_configurations": 131072,
+    "minimal_Gauss_dimension": 1566087,
+    "degree4_histogram": {
+      "0": 24455,
+      "2": 31168,
+      "1": 33888,
+      "4": 13076,
+      "5": 4816,
+      "3": 18528,
+      "6": 3504,
+      "8": 860,
+      "7": 576,
+      "9": 48,
+      "10": 128,
+      "12": 24,
+      "16": 1
+    },
+    "fixed_all_half_dimension": 65536
+  },
+  "all_permutations": [
+    {
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.42468183479716e-14,
+      "diagonal_error_F": 7.42468183479716e-14,
+      "master_error_F": 3.7289074747414535e-13
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        2,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564473,
+      "diagonal_error_F": 2.5779620435223123,
+      "master_error_F": 4.118541122842427
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        3,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223105,
+      "diagonal_error_F": 2.5779620435223105,
+      "master_error_F": 2.5779620435222976
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        3,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223114,
+      "master_error_F": 5.099845919195437
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.577962043522309,
+      "master_error_F": 5.099845919195435
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        4,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271639,
+      "diagonal_error_F": 2.5779620435223123,
+      "master_error_F": 5.626949030607003
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.140300226611983e-14,
+      "diagonal_error_F": 7.140300226611983e-14,
+      "master_error_F": 3.245757274779151e-13
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        1,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564474,
+      "diagonal_error_F": 2.577962043522312,
+      "master_error_F": 4.1185411228424265
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        3,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.577962043522311,
+      "diagonal_error_F": 2.577962043522311,
+      "master_error_F": 2.577962043522296
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        3,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271627,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.099845919195446
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        4,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.57796204352231,
+      "master_error_F": 5.099845919195441
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        4,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.626949030607012
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223145,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 2.57796204352231
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223123,
+      "master_error_F": 5.099845919195445
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        2,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223167,
+      "diagonal_error_F": 2.5779620435223167,
+      "master_error_F": 2.5779620435223145
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        2,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271626,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.099845919195451
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.582712131292964
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        4,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.577962043522318,
+      "master_error_F": 5.582712131292971
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        1,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.577962043522313,
+      "master_error_F": 5.099845919195446
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        1,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.626949030607012
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 5.09984591919545
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        2,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.626949030607017
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        3,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223194,
+      "master_error_F": 5.582712131292974
+    },
+    {
+      "permutation": [
+        0,
+        4,
+        3,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.5827121312929755
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        2,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.717670140741568e-14,
+      "diagonal_error_F": 7.717670140741568e-14,
+      "master_error_F": 3.741967333681376e-13
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        2,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564474,
+      "diagonal_error_F": 2.5779620435223123,
+      "master_error_F": 4.1185411228424265
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.577962043522311,
+      "diagonal_error_F": 2.577962043522311,
+      "master_error_F": 2.577962043522297
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        3,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223114,
+      "master_error_F": 5.099845919195438
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        4,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.57796204352231,
+      "master_error_F": 5.099845919195435
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        4,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223127,
+      "master_error_F": 5.626949030607004
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.851909786870072e-14,
+      "diagonal_error_F": 7.851909786870072e-14,
+      "master_error_F": 3.602639791518925e-13
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        0,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564475,
+      "diagonal_error_F": 2.577962043522311,
+      "master_error_F": 4.118541122842425
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        3,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223096,
+      "diagonal_error_F": 2.5779620435223096,
+      "master_error_F": 2.577962043522289
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        3,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271624,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.099845919195437
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        4,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.57796204352231,
+      "master_error_F": 5.09984591919544
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        4,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.626949030607013
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        0,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223145,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 2.5779620435223065
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.0998459191954435
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        2,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223145,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 2.577962043522303
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        2,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271624,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.099845919195444
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        4,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223167,
+      "master_error_F": 5.582712131292965
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        4,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.582712131292975
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        0,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.099845919195446
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223176,
+      "master_error_F": 5.626949030607012
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        2,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.577962043522315,
+      "master_error_F": 5.0998459191954515
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        2,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271639,
+      "diagonal_error_F": 2.577962043522319,
+      "master_error_F": 5.626949030607014
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        3,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223216,
+      "master_error_F": 5.582712131292972
+    },
+    {
+      "permutation": [
+        1,
+        4,
+        3,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.577962043522319,
+      "master_error_F": 5.582712131292977
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        1,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.019321712507858e-14,
+      "diagonal_error_F": 7.019321712507858e-14,
+      "master_error_F": 3.267552843864773e-13
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        1,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564474,
+      "diagonal_error_F": 2.577962043522312,
+      "master_error_F": 4.118541122842426
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        3,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.577962043522312,
+      "diagonal_error_F": 2.577962043522312,
+      "master_error_F": 2.5779620435222914
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        3,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271627,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.099845919195444
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        4,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223105,
+      "master_error_F": 5.099845919195438
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        4,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.577962043522315,
+      "master_error_F": 5.626949030607011
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        0,
+        3,
+        4
+      ],
+      "preserves_omitted_leg": true,
+      "covariance_error_F": 7.599816913286741e-14,
+      "diagonal_error_F": 7.599816913286741e-14,
+      "master_error_F": 3.6084016049845455e-13
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        0,
+        4,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 4.612263392564474,
+      "diagonal_error_F": 2.5779620435223105,
+      "master_error_F": 4.118541122842426
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        3,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.57796204352231,
+      "diagonal_error_F": 2.57796204352231,
+      "master_error_F": 2.5779620435222848
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        3,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271624,
+      "diagonal_error_F": 2.577962043522315,
+      "master_error_F": 5.099845919195438
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        4,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.57796204352231,
+      "master_error_F": 5.09984591919544
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        4,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 5.626949030607013
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        0,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223163,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 2.5779620435223114
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        0,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271624,
+      "diagonal_error_F": 2.577962043522318,
+      "master_error_F": 5.0998459191954515
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        1,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223136,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 2.5779620435222994
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        1,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271623,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.099845919195441
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.58271213129298
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        4,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223167,
+      "master_error_F": 5.58271213129298
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        0,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 5.099845919195452
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        0,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223207,
+      "master_error_F": 5.626949030607019
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 5.0998459191954515
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        1,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.626949030607017
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        3,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223194,
+      "master_error_F": 5.582712131292982
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        3,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223207,
+      "master_error_F": 5.5827121312929835
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        1,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223145,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 2.5779620435223114
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        1,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223123,
+      "master_error_F": 5.0998459191954435
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        2,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223167,
+      "diagonal_error_F": 2.5779620435223167,
+      "master_error_F": 2.577962043522311
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        2,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271626,
+      "diagonal_error_F": 2.577962043522317,
+      "master_error_F": 5.099845919195452
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        4,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.582712131292967
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        4,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223176,
+      "master_error_F": 5.582712131292967
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        0,
+        2,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.577962043522314,
+      "diagonal_error_F": 2.577962043522314,
+      "master_error_F": 2.577962043522309
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        0,
+        4,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271626,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.099845919195444
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        2,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223127,
+      "diagonal_error_F": 2.5779620435223127,
+      "master_error_F": 2.5779620435223025
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        2,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.099845919195444
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        4,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.582712131292967
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        4,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.582712131292971
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        0,
+        1,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.5779620435223163,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 2.5779620435223127
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        0,
+        4,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271625,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.0998459191954515
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 2.577962043522313,
+      "diagonal_error_F": 2.577962043522313,
+      "master_error_F": 2.5779620435223016
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        1,
+        4,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271624,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.099845919195445
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        4,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.582712131292979
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        4,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.577962043522317,
+      "master_error_F": 5.582712131292979
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        0,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.577962043522319,
+      "master_error_F": 5.582712131292962
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        0,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.57796204352232,
+      "master_error_F": 5.582712131292971
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        1,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223203,
+      "master_error_F": 5.582712131292965
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        1,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.582712131292975
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        2,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.57796204352232,
+      "master_error_F": 5.582712131292982
+    },
+    {
+      "permutation": [
+        3,
+        4,
+        2,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223216,
+      "master_error_F": 5.582712131292983
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.577962043522313,
+      "master_error_F": 5.099845919195446
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        1,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223154,
+      "master_error_F": 5.626949030607009
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        2,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271636,
+      "diagonal_error_F": 2.5779620435223136,
+      "master_error_F": 5.099845919195448
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        2,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271636,
+      "diagonal_error_F": 2.5779620435223163,
+      "master_error_F": 5.6269490306070145
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        3,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223194,
+      "master_error_F": 5.582712131292973
+    },
+    {
+      "permutation": [
+        4,
+        0,
+        3,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.577962043522316,
+      "master_error_F": 5.5827121312929755
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.099845919195447
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        0,
+        3,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223176,
+      "master_error_F": 5.62694903060701
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        2,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223145,
+      "master_error_F": 5.099845919195449
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271638,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.6269490306070145
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        3,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223216,
+      "master_error_F": 5.582712131292973
+    },
+    {
+      "permutation": [
+        4,
+        1,
+        3,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.582712131292978
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        0,
+        1,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271636,
+      "diagonal_error_F": 2.577962043522314,
+      "master_error_F": 5.099845919195451
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        0,
+        3,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271636,
+      "diagonal_error_F": 2.577962043522321,
+      "master_error_F": 5.626949030607019
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        1,
+        0,
+        3
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271636,
+      "diagonal_error_F": 2.577962043522313,
+      "master_error_F": 5.099845919195452
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        1,
+        3,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271637,
+      "diagonal_error_F": 2.5779620435223194,
+      "master_error_F": 5.626949030607017
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        3,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.2279049482716395,
+      "diagonal_error_F": 2.5779620435223194,
+      "master_error_F": 5.582712131292983
+    },
+    {
+      "permutation": [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.2279049482716395,
+      "diagonal_error_F": 2.5779620435223207,
+      "master_error_F": 5.582712131292983
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        0,
+        1,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.582712131292962
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        0,
+        2,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.227904948271641,
+      "diagonal_error_F": 2.57796204352232,
+      "master_error_F": 5.582712131292972
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        1,
+        0,
+        2
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223207,
+      "master_error_F": 5.582712131292967
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        1,
+        2,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.5779620435223185,
+      "master_error_F": 5.5827121312929755
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        2,
+        0,
+        1
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.57796204352232,
+      "master_error_F": 5.582712131292982
+    },
+    {
+      "permutation": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "preserves_omitted_leg": false,
+      "covariance_error_F": 5.22790494827164,
+      "diagonal_error_F": 2.577962043522321,
+      "master_error_F": 5.582712131292982
+    }
+  ]
+}
