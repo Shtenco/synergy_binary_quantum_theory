@@ -1,0 +1,171 @@
+{
+  "scope": "Exact audit of frozen C8 active shift and canonical multiplication by frozen Walsh characters; not physical history amplitudes of full gravitational theory. Alternative covering quotient separately labeled.",
+  "checks": {
+    "source_U8_order": true,
+    "source_two_tick_active_order": true,
+    "source_gray_hamming": true,
+    "source_half_lap_flips_both_bits": true,
+    "source_bit_flip_loop_is_trivial": true,
+    "source_bit_flips_commute": true,
+    "source_characters_commute": true,
+    "derive_first_flip_from_A_and_character": true,
+    "derive_second_flip_from_A_and_character": true,
+    "first_mixed_anticommutator": true,
+    "second_mixed_anticommutator": true,
+    "first_mixed_loop_minus_identity": true,
+    "second_mixed_loop_minus_identity": true,
+    "cross_bit_commutation": true,
+    "generator_involutions": true,
+    "sixteen_real_Weyl_matrices_orthogonal": true,
+    "two_rank_two_invariant_sectors": true,
+    "first_qubit_reduces_on_other_bit_flip_sectors": true,
+    "second_character_exchanges_sectors": true,
+    "alternative_cover_involutions": true,
+    "alternative_cover_commutator_deck": true,
+    "alternative_cover_deck_projectors": true,
+    "alternative_cover_negative_phase_only_odd": true,
+    "ordinary_average_kills_odd_deck": true,
+    "odd_deck_collapses_original_active_carrier": true
+  },
+  "passed": 25,
+  "source": {
+    "U8_order": 8,
+    "active": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "gray_to_binary": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "active_loop_phase": "+1",
+    "two_translation_loop_phase": "+1",
+    "half_lap": "flip both original bits"
+  },
+  "canonical_algebra": {
+    "dimension": 16,
+    "mixed_loop_phase": "-1",
+    "primitive_gauge_phase_inserted": false,
+    "first_flip": [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "second_flip": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "first_character": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "second_character": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "qubit_sectors_rank": [
+      2,
+      2
+    ],
+    "physical_selection": "OPEN"
+  },
+  "alternative_cover": {
+    "quotient": "k mod 4, NOT original active map",
+    "commutator": "U8^4",
+    "odd_deck_rank": 4,
+    "original_active_odd_projection_rank": 2,
+    "ordinary_average_odd_rank": 0,
+    "physical_selection": "OPEN"
+  }
+}
