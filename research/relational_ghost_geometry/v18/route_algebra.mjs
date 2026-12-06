@@ -1,0 +1,53 @@
+// Node.js >=18, standalone exact dyadic arithmetic for these small integer matrices.
+function audit(){
+ const I=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+ const mat=(n,f)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)));
+ const mm=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+ const tr=a=>a[0].map((_,i)=>a.map(r=>r[i]));
+ const add=(a,b)=>a.map((r,i)=>r.map((x,j)=>x+b[i][j]));
+ const mul=(s,a)=>a.map(r=>r.map(x=>s*x));
+ const eq=(a,b)=>a.every((r,i)=>r.every((v,j)=>v===b[i][j]));
+ const pow=(a,n)=>{let r=I(a.length);while(n--)r=mm(r,a);return r};
+ const diag=a=>mat(a.length,(i,j)=>i===j?a[i]:0);
+ const perm=(n,p)=>mat(n,(i,j)=>+(i===p(j)));
+ const slice=(a,inds)=>inds.map(i=>inds.map(j=>a[i][j]));
+ const checks={};const check=(name,b)=>{if(!b)throw Error(name);checks[name]=b};
+ const U=perm(8,k=>(k+1)%8),S=slice(pow(U,2),[0,2,4,6]),G=perm(4,k=>[0,1,3,2][k]),A=mm(mm(G,add(S,tr(S))),tr(G));
+ const X=perm(4,k=>k^2),Y=perm(4,k=>k^1),Z=diag([1,1,-1,-1]),W=diag([1,-1,1,-1]);
+ check("source_U8_order",eq(pow(U,8),I(8)));
+ check("source_two_tick_active_order",eq(pow(S,4),I(4)));
+ check("source_gray_hamming",eq(A,add(X,Y)));
+ check("source_half_lap_flips_both_bits",eq(mm(mm(G,pow(S,2)),tr(G)),mm(X,Y)));
+ check("source_bit_flip_loop_is_trivial",eq(mm(mm(X,Y),mm(X,Y)),I(4)));
+ check("source_bit_flips_commute",eq(mm(X,Y),mm(Y,X)));
+ check("source_characters_commute",eq(mm(Z,W),mm(W,Z)));
+ const ex=mul(.5,add(A,mul(-1,mm(mm(Z,A),Z)))),ey=mul(.5,add(A,mul(-1,mm(mm(W,A),W))));
+ check("derive_first_flip_from_A_and_character",eq(ex,X));
+ check("derive_second_flip_from_A_and_character",eq(ey,Y));
+ check("first_mixed_anticommutator",eq(mm(X,Z),mul(-1,mm(Z,X))));
+ check("second_mixed_anticommutator",eq(mm(Y,W),mul(-1,mm(W,Y))));
+ check("first_mixed_loop_minus_identity",eq(mm(mm(X,Z),mm(X,Z)),mul(-1,I(4))));
+ check("second_mixed_loop_minus_identity",eq(mm(mm(Y,W),mm(Y,W)),mul(-1,I(4))));
+ check("cross_bit_commutation",eq(mm(X,W),mm(W,X))&&eq(mm(Y,Z),mm(Z,Y)));
+ check("generator_involutions",[X,Y,Z,W].every(M=>eq(mm(M,M),I(4))));
+ const basis=[];for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)for(let d=0;d<2;d++)basis.push(mm(mm(pow(X,a),pow(Y,b)),mm(pow(Z,c),pow(W,d))));
+ const dot=(a,b)=>a.flat().reduce((s,x,i)=>s+x*b.flat()[i],0);
+ check("sixteen_real_Weyl_matrices_orthogonal",basis.every((M,i)=>basis.every((N,j)=>dot(M,N)===4*(i===j))));
+ const e=mul(.5,add(I(4),Y)),o=mul(.5,add(I(4),mul(-1,Y)));
+ check("two_rank_two_invariant_sectors",eq(mm(e,e),e)&&eq(mm(o,o),o)&&eq(add(e,o),I(4))&&e.reduce((s,r,i)=>s+r[i],0)===2&&o.reduce((s,r,i)=>s+r[i],0)===2);
+ check("first_qubit_reduces_on_other_bit_flip_sectors",[X,Z,A].every(M=>eq(mm(M,e),mm(e,M))));
+ check("second_character_exchanges_sectors",eq(mm(mm(W,e),W),o));
+ // This is explicitly NOT the original active quotient. It tests the proposed alternative cover.
+ const T=pow(U,4),F=perm(8,k=>(k+(k%2===0?1:-1)+8)%8),H=perm(8,k=>(k+(k%2===0?-1:1)+8)%8);
+ check("alternative_cover_involutions",eq(mm(F,F),I(8))&&eq(mm(H,H),I(8)));
+ check("alternative_cover_commutator_deck",eq(mm(mm(F,H),mm(F,H)),T));
+ const Pminus=mul(.5,add(I(8),mul(-1,T))),Pplus=mul(.5,add(I(8),T));
+ check("alternative_cover_deck_projectors",eq(mm(Pminus,Pminus),Pminus)&&eq(mm(Pplus,Pplus),Pplus));
+ check("alternative_cover_negative_phase_only_odd",eq(mm(add(mm(F,H),mm(H,F)),Pminus),mul(0,I(8)))&&eq(mm(add(mm(F,H),mul(-1,mm(H,F))),Pplus),mul(0,I(8))));
+ const avg=mul(1/8,Array.from({length:8},(_,i)=>pow(U,i)).reduce(add));
+ check("ordinary_average_kills_odd_deck",eq(mm(avg,Pminus),mul(0,I(8))));
+ const activeOdd=slice(Pminus,[0,2,4,6]);
+ check("odd_deck_collapses_original_active_carrier",activeOdd.reduce((s,r,i)=>s+r[i],0)===2&&eq(mm(activeOdd,activeOdd),activeOdd));
+ return {scope:"Exact audit of frozen C8 active shift and canonical multiplication by frozen Walsh characters; not physical history amplitudes of full gravitational theory. Alternative covering quotient separately labeled.",checks,passed:Object.keys(checks).length,source:{U8_order:8,active:[0,2,4,6],gray_to_binary:[0,1,3,2],active_loop_phase:"+1",two_translation_loop_phase:"+1",half_lap:"flip both original bits"},canonical_algebra:{dimension:basis.length,mixed_loop_phase:"-1",primitive_gauge_phase_inserted:false,first_flip:X,second_flip:Y,first_character:Z,second_character:W,qubit_sectors_rank:[2,2],physical_selection:"OPEN"},alternative_cover:{quotient:"k mod 4, NOT original active map",commutator:"U8^4",odd_deck_rank:4,original_active_odd_projection_rank:2,ordinary_average_odd_rank:0,physical_selection:"OPEN"}};
+}
+console.log(JSON.stringify(audit(),null,2));
