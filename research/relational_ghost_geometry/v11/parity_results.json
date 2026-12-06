@@ -1,0 +1,107 @@
+{
+  "scope": "Analytic fixed-K5 parity and necessary support for declared E, KKV Hermitian completion; numeric E-only archive checks; no Lorentzian amplitudes, no sufficient support, no physical kernel. Q4 square grade conditional on square-loop E.",
+  "dimensions": {
+    "total": 262,
+    "even": 200,
+    "odd": 62,
+    "geo_even": 32
+  },
+  "archive_sha256": "ad79cf73282c1a2488efd5a20e3bb4657b85d4b0e70f24cbbcfb14c22205e5e4",
+  "E_gram_cross_parity_max": 0,
+  "E_even_min": 9.446058154138875e-31,
+  "E_even_positive_min": 2.2306783056253616,
+  "E_odd_min": 1.4724539807445163,
+  "E_geo_schur_min": 21.547583235422728,
+  "necessary_norm_B_odd_to_odd_at_geo_weight": {
+    "0.1": 1.0315416542560556,
+    "0.5": 3.094624962768167,
+    "0.9": 9.283874888304503,
+    "0.95": 13.489157480864751,
+    "0.99": 30.791129605108665
+  },
+  "necessary_norm_S_odd_to_odd_beta_hbar_1_no_route_at_geo_weight": {
+    "0.1": 0.29012109025951566,
+    "0.5": 0.8703632707785469,
+    "0.9": 2.611089812335641,
+    "0.95": 3.793825541493211,
+    "0.99": 8.660005201436812
+  },
+  "nodes": [
+    {
+      "node": 0,
+      "E_triangle_masks": 6,
+      "L_even_masks_upper_bound": 16,
+      "EL_relative_masks_upper_bound": 26,
+      "odd_cycle_masks_excluded": 6,
+      "eligible_odd_input_configurations": 26,
+      "eligible_odd_input_states": 56,
+      "E_target_masks": 6,
+      "L_target_masks_covered_structurally": 6,
+      "E_geo_frobenius2": 144.7238726398345,
+      "E_geo_weight_outside_triangle_masks": 0,
+      "E_geo_weight_with_necessary_L_mask_coverage": 1
+    },
+    {
+      "node": 1,
+      "E_triangle_masks": 6,
+      "L_even_masks_upper_bound": 16,
+      "EL_relative_masks_upper_bound": 26,
+      "odd_cycle_masks_excluded": 6,
+      "eligible_odd_input_configurations": 26,
+      "eligible_odd_input_states": 56,
+      "E_target_masks": 6,
+      "L_target_masks_covered_structurally": 6,
+      "E_geo_frobenius2": 144.72387263983452,
+      "E_geo_weight_outside_triangle_masks": 0,
+      "E_geo_weight_with_necessary_L_mask_coverage": 1
+    },
+    {
+      "node": 2,
+      "E_triangle_masks": 6,
+      "L_even_masks_upper_bound": 16,
+      "EL_relative_masks_upper_bound": 26,
+      "odd_cycle_masks_excluded": 6,
+      "eligible_odd_input_configurations": 26,
+      "eligible_odd_input_states": 56,
+      "E_target_masks": 6,
+      "L_target_masks_covered_structurally": 6,
+      "E_geo_frobenius2": 144.7238726398346,
+      "E_geo_weight_outside_triangle_masks": 0,
+      "E_geo_weight_with_necessary_L_mask_coverage": 1
+    },
+    {
+      "node": 3,
+      "E_triangle_masks": 6,
+      "L_even_masks_upper_bound": 16,
+      "EL_relative_masks_upper_bound": 26,
+      "odd_cycle_masks_excluded": 6,
+      "eligible_odd_input_configurations": 26,
+      "eligible_odd_input_states": 56,
+      "E_target_masks": 6,
+      "L_target_masks_covered_structurally": 6,
+      "E_geo_frobenius2": 144.72387263983467,
+      "E_geo_weight_outside_triangle_masks": 0,
+      "E_geo_weight_with_necessary_L_mask_coverage": 1
+    },
+    {
+      "node": 4,
+      "E_triangle_masks": 6,
+      "L_even_masks_upper_bound": 16,
+      "EL_relative_masks_upper_bound": 26,
+      "odd_cycle_masks_excluded": 6,
+      "eligible_odd_input_configurations": 26,
+      "eligible_odd_input_states": 56,
+      "E_target_masks": 6,
+      "L_target_masks_covered_structurally": 6,
+      "E_geo_frobenius2": 144.72387263983467,
+      "E_geo_weight_outside_triangle_masks": 0,
+      "E_geo_weight_with_necessary_L_mask_coverage": 1
+    }
+  ],
+  "Q4_conditional_square_grading": {
+    "edges": 32,
+    "squares": 24,
+    "grade_one_edges": 12,
+    "odd_grade_squares": 24
+  }
+}
