@@ -1,0 +1,48 @@
+{
+  "scope": "Kinematic geometry of incomplete least-squares correction, not a physical kernel.",
+  "second": {
+    "norm_squared": 0.5699200285943856,
+    "positive_volume_count_weights": [
+      0.39926069958028687,
+      0.16489103707715783,
+      0.005575408260516569,
+      0.0,
+      0.0,
+      0.0001928836764154573
+    ],
+    "positive_volume_count_probabilities": [
+      0.7005556561417888,
+      0.2893231134266935,
+      0.00978279053337957,
+      0.0,
+      0.0,
+      0.00033843989812250204
+    ],
+    "mean_total_volume": 0.21064591615201017,
+    "mean_product_five_volumes": 4.175737076862328e-05,
+    "max_local_volume_eigenvalue": 1.3160740129524953
+  },
+  "trial": {
+    "norm_squared": 3.806376449294648,
+    "positive_volume_count_weights": [
+      3.6357171202805523,
+      0.16489103707715783,
+      0.005575408260516569,
+      0.0,
+      0.0,
+      0.0001928836764154573
+    ],
+    "positive_volume_count_probabilities": [
+      0.9551648841654324,
+      0.043319687181154524,
+      0.0014647548225425093,
+      0.0,
+      0.0,
+      5.0673830869040874e-05
+    ],
+    "mean_total_volume": 0.031539530615499335,
+    "mean_product_five_volumes": 6.252235494702624e-06,
+    "max_local_volume_eigenvalue": 1.3160740129524953
+  },
+  "odd_residual_normalized": 0.5665220335929495
+}
