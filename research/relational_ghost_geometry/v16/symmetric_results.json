@@ -1,0 +1,56 @@
+{
+  "scope": "Open E and K and C(V)/C(K) seed maps, selected exact return amplitude if completed, not full KKV or physical kernel. Same frozen coefficient conventions.",
+  "volume": "symmetric",
+  "input": "all-jhalf, uniform local Walsh (1,i)/sqrt(2) on five nodes",
+  "wall2": 7,
+  "source": 0,
+  "legs": [
+    {
+      "edge": 1,
+      "CV_norm": 0.2513477706186915,
+      "hh_identity_error": 4.0112268670744755e-15,
+      "CV_blocks": 2
+    },
+    {
+      "edge": 2,
+      "CV_norm": 0.25134777061869173,
+      "hh_identity_error": 4.050269877465154e-15,
+      "CV_blocks": 2,
+      "CK_norm": 0.7536944602724113,
+      "CK_blocks": 186
+    },
+    {
+      "edge": 3,
+      "CV_norm": 0.25134777061869135,
+      "hh_identity_error": 4.167023887872267e-15,
+      "CV_blocks": 2
+    },
+    {
+      "edge": 4,
+      "CV_norm": 0.2513477706186918,
+      "hh_identity_error": 3.9430627120991235e-15,
+      "CV_blocks": 2,
+      "CK_norm": 0.7536944602724113,
+      "CK_blocks": 186
+    }
+  ],
+  "E_norm": 1.6129121326531868,
+  "K_norm": 0.6402541244636948,
+  "E_blocks": 144,
+  "K_blocks": 144,
+  "E_gauss_leak": 2.340970014176949e-15,
+  "K_gauss_leak": 1.445427886275181e-15,
+  "selected_term": {
+    "edges": [
+      2,
+      3,
+      4
+    ],
+    "orientation_sign": 1,
+    "raw_return_re": 0.008709616534680295,
+    "raw_return_im": 0.0011065105941995604,
+    "middle_projected_output_norm": 0.16708132723265018,
+    "scope": "One exact scalar return, not full open output. Target restriction only on final middle output, no intermediate spin pruning."
+  },
+  "seconds": 114.75753320900003
+}
