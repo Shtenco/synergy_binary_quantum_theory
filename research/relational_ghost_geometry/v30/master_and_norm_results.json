@@ -1,0 +1,125 @@
+{
+  "scope": "Fixed K5 symmetric candidate, full H only on vacuum and normalized V26 triangle direction, finite-output norm bounds for second correction. Conditional on archived amplitudes and signed covariance. No interval certificate.",
+  "first_correction_norm": 1.4954786593931333,
+  "joint_compensation_error": 2.9092685784996227e-15,
+  "master": [
+    [
+      [
+        0.7398024942021834,
+        0.0
+      ],
+      [
+        -0.4946927791683745,
+        9.244463733058732e-33
+      ]
+    ],
+    [
+      [
+        -0.4946927791683745,
+        -9.244463733058732e-33
+      ],
+      [
+        1.416907368502597,
+        0.0
+      ]
+    ]
+  ],
+  "master_eigenvalues": [
+    0.4789062692789189,
+    1.6778035934258615
+  ],
+  "master_min_residual": 0.6920305407125605,
+  "min_state_coefficients": [
+    [
+      -0.884526152779683,
+      0.0
+    ],
+    [
+      -0.46649060553110056,
+      -8.717441746157106e-33
+    ]
+  ],
+  "first_continuation_residual": 0.866329820727647,
+  "B_triangle_joint_norm": 1.0421684601722472,
+  "finite_output_rows": 47,
+  "minimum_exact_norm": 1.8708138054923866,
+  "norm_residual_tradeoff": [
+    {
+      "radius": 0.0,
+      "residual": 0.697000586459293,
+      "dual_lower": 0.6970005864592929,
+      "joint_lower": 1.5585406916801983,
+      "lambda_": null,
+      "actual_norm": 0.0
+    },
+    {
+      "radius": 0.5,
+      "residual": 0.37753750985218065,
+      "dual_lower": 0.37753750985218104,
+      "joint_lower": 0.8441995360854734,
+      "lambda_": 0.38265563267056857,
+      "actual_norm": 0.5
+    },
+    {
+      "radius": 0.7565258146180309,
+      "residual": 0.2641229579094344,
+      "dual_lower": 0.2641229579094348,
+      "joint_lower": 0.590596888303812,
+      "lambda_": 0.13237662912286938,
+      "actual_norm": 0.7565258146180309
+    },
+    {
+      "radius": 1.0,
+      "residual": 0.18432850957926322,
+      "dual_lower": 0.1843285095792637,
+      "joint_lower": 0.4121710776104548,
+      "lambda_": 0.05218912447459783,
+      "actual_norm": 1.0
+    },
+    {
+      "radius": 1.4954786593931333,
+      "residual": 0.06926971972276348,
+      "dual_lower": 0.06926971972276402,
+      "joint_lower": 0.15489180208245826,
+      "lambda_": 0.009199796303014,
+      "actual_norm": 1.495478659393133
+    },
+    {
+      "radius": 1.6,
+      "residual": 0.04897396237944586,
+      "dual_lower": 0.04897396237944781,
+      "joint_lower": 0.10950910900796265,
+      "lambda_": 0.005815358803994283,
+      "actual_norm": 1.6000000000000083
+    },
+    {
+      "radius": 1.7,
+      "residual": 0.030336495367098777,
+      "dual_lower": 0.030336495367099196,
+      "joint_lower": 0.06783446583994124,
+      "lambda_": 0.0032641704016539556,
+      "actual_norm": 1.7
+    },
+    {
+      "radius": 1.8708138054923866,
+      "residual": 5.3999799133180127e-17,
+      "dual_lower": 0.0,
+      "joint_lower": 0.0,
+      "lambda_": 0.0,
+      "actual_norm": 1.8708138054923866
+    },
+    {
+      "radius": 2.0,
+      "residual": 5.3999799133180127e-17,
+      "dual_lower": 0.0,
+      "joint_lower": 0.0,
+      "lambda_": 0.0,
+      "actual_norm": 1.8708138054923866
+    }
+  ],
+  "source_sha256": {
+    "bqg_v26/joint_even_maps.npz": "f45f1bb6db9f5030103841f8ac0c990fc8fc89cc77dcd5023f5fff111607b774",
+    "bqg_v27/B_triangle_open.npz": "ee28309cfefd5041293aab4c4362b118197f56a8f084dfd3ed493b81704c8d24",
+    "bqg_v30/finite_output_test.npz": "dbc562f5545c636bd7ea61884ea52904b7863861331b908e1fd17d92ab904159"
+  }
+}
