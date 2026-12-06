@@ -1,0 +1,41 @@
+{
+  "scope": "Necessary odd-output residual on selected S5-invariant even V30 carrier (3508 kinematic states, 56 invariant directions) plus normalized uniform triangle. Full H not evaluated on even inputs. Not a global obstruction. Conditional on signed covariance and archived float amplitudes.",
+  "geo_indices": [
+    3,
+    4
+  ],
+  "reconstruction_error": 3.3411674073370954e-15,
+  "geo_orthonormality_error": 2.1158887982330375e-15,
+  "nuisance_rank": 54,
+  "schur_matrix": [
+    [
+      [
+        5.133731717891981,
+        1.6948588281453185e-32
+      ],
+      [
+        -0.09374039683173642,
+        2.0560065925585774e-17
+      ]
+    ],
+    [
+      [
+        -0.09374039683173639,
+        -2.056006592558577e-17
+      ],
+      [
+        5.738915386136436,
+        -1.3483628448538533e-32
+      ]
+    ]
+  ],
+  "schur_eigenvalues": [
+    5.119544322777781,
+    5.753102781250636
+  ],
+  "joint_residual_per_unit_geo_min": 2.26264100616465,
+  "joint_residual_per_unit_geo_max": 2.398562649015163,
+  "least_squares_check": 5.77592113683798e-16,
+  "orthogonality_error": 4.3175794790159475e-16,
+  "source_sha256": "f155ac13817bd7697a90a5a5bc5543d10955c97337aad49ceb928e454ead885f"
+}
