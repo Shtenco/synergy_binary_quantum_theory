@@ -26,3 +26,7 @@ Numerical quadrature orders 36 and 48: max difference across T/j^3, T^2/j^6, D a
 ## Next falsifiers
 
 D_j fails to vanish in dynamically selected states; shared-face shape mismatch persists; physical projection destroys candidate correlations; HDA anomaly does not vanish; spectral weight is negative or no independent stable pole. Any of these blocks promotion. Existing physical gates and proved registry counts remain unchanged.
+
+## V3 — Original dynamics selection audit
+
+[Report](v3/README.md), [executable](v3/w5_dynamic_selection.mjs), [results](v3/w5_dynamic_selection_results.json). Original archived Euclidean W5 positive form reanalysis: no zero sector, local j=2 Walsh probe overlaps the unique minimum mode by only 30.2666%; normalized heat filtering selects that mode and erases the distinction between mirrored probes. This is a restricted Euclidean diagnostic, not a physical selection theorem. Full Lorentzian joint amplitudes and all-node refinement remain open.
