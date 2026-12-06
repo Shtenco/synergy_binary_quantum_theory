@@ -1,0 +1,196 @@
+{
+  "scope": "Original vs alternative charged volume extension, not an approved operator change. Open CV on fixed all-jhalf K5 input, 32 columns, all four edges.",
+  "gauss_checks": [
+    {
+      "spins2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gauss_dim": 2,
+      "signed_Q_difference_on_Gauss": 0.0,
+      "volume_difference_on_Gauss": 6.575401777478186e-16
+    },
+    {
+      "spins2": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "gauss_dim": 3,
+      "signed_Q_difference_on_Gauss": 1.2347544792490153e-16,
+      "volume_difference_on_Gauss": 3.391035345306018e-15
+    },
+    {
+      "spins2": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "gauss_dim": 4,
+      "signed_Q_difference_on_Gauss": 7.042883423571927e-16,
+      "volume_difference_on_Gauss": 7.991005122412147e-15
+    },
+    {
+      "spins2": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "gauss_dim": 1,
+      "signed_Q_difference_on_Gauss": 0.0,
+      "volume_difference_on_Gauss": 1.3069074796946675e-16
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "gauss_dim": 2,
+      "signed_Q_difference_on_Gauss": 7.072187824640099e-17,
+      "volume_difference_on_Gauss": 1.7893865317138574e-15
+    },
+    {
+      "spins2": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "gauss_dim": 1,
+      "signed_Q_difference_on_Gauss": 0.0,
+      "volume_difference_on_Gauss": 0.0
+    },
+    {
+      "spins2": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "gauss_dim": 2,
+      "signed_Q_difference_on_Gauss": 1.7975306085301162e-16,
+      "volume_difference_on_Gauss": 2.9050257193465248e-15
+    }
+  ],
+  "max_Q_gauss_error": 7.042883423571927e-16,
+  "max_V_gauss_error": 7.991005122412147e-15,
+  "legs": [
+    {
+      "edge": 1,
+      "hh_identity_error": 2.2831867079790372e-14,
+      "original_CV_frobenius": 3.4248806374165963,
+      "symmetric_CV_frobenius": 1.4218377043247825,
+      "difference_frobenius": 2.550443908453256
+    },
+    {
+      "edge": 2,
+      "hh_identity_error": 2.320077259577481e-14,
+      "original_CV_frobenius": 3.4248806374165968,
+      "symmetric_CV_frobenius": 1.421837704324782,
+      "difference_frobenius": 2.5504439084532557
+    },
+    {
+      "edge": 3,
+      "hh_identity_error": 2.35291988725007e-14,
+      "original_CV_frobenius": 3.4248806374165977,
+      "symmetric_CV_frobenius": 1.4218377043247814,
+      "difference_frobenius": 2.5504439084532575
+    },
+    {
+      "edge": 4,
+      "hh_identity_error": 2.2540261773485768e-14,
+      "original_CV_frobenius": 1.478438020476528e-14,
+      "symmetric_CV_frobenius": 1.421837704324783,
+      "difference_frobenius": 1.4218377043247856
+    }
+  ],
+  "charged_checks": [
+    {
+      "spins2": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "charge_half_dim": 4,
+      "V_difference_on_charged_F": 0.6580370064762462
+    },
+    {
+      "spins2": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "charge_half_dim": 4,
+      "V_difference_on_charged_F": 0.6580370064762462
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "charge_half_dim": 4,
+      "V_difference_on_charged_F": 0.6580370064762461
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "charge_half_dim": 4,
+      "V_difference_on_charged_F": 0.6580370064762461
+    },
+    {
+      "spins2": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "charge_half_dim": 6,
+      "V_difference_on_charged_F": 0.9322717581303652
+    },
+    {
+      "spins2": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "charge_half_dim": 6,
+      "V_difference_on_charged_F": 0.9322717581303651
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "charge_half_dim": 6,
+      "V_difference_on_charged_F": 0.9322717581303653
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "charge_half_dim": 6,
+      "V_difference_on_charged_F": 0.15534146523886366
+    }
+  ]
+}
