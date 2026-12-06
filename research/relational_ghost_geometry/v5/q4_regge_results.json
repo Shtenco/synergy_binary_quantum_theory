@@ -1,0 +1,39 @@
+{
+  "scope": "Selected closed simplicial completions with equal physical edge lengths; no graph selection or continuum proof",
+  "Q4_16cell": {
+    "V": 8,
+    "E": 24,
+    "F": 32,
+    "T": 16,
+    "Euler": 0,
+    "hinge_incidence": {
+      "4": 24
+    },
+    "dihedral_angle": 1.2309594173407747,
+    "deficits": {
+      "4": 1.3593476378164873
+    },
+    "integral_R_at_a1": 65.24868661519139,
+    "volume_at_a1": 1.8856180831641265,
+    "average_R_times_a2": 34.60334157683832
+  },
+  "K5_4simplex_boundary": {
+    "V": 5,
+    "E": 10,
+    "F": 10,
+    "T": 5,
+    "Euler": 0,
+    "hinge_incidence": {
+      "3": 10
+    },
+    "dihedral_angle": 1.2309594173407747,
+    "deficits": {
+      "3": 2.590307055157262
+    },
+    "integral_R_at_a1": 51.80614110314524,
+    "volume_at_a1": 0.5892556509887895,
+    "average_R_times_a2": 87.91793683473871
+  },
+  "closest_integer_regular_hinge_valence": 5,
+  "minimum_abs_regular_hinge_deficit": 0.12838822047571252
+}
