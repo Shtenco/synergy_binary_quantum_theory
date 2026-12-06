@@ -1,0 +1,137 @@
+{
+  "scope": "Reanalysis of archived actual Euclidean W5 Gram; no full physical kernel, no new H_E or H_L amplitudes. W5 varies one local intertwiner with four K=0 spectators. Shifted heat filter is a diagnostic of the compressed positive form, not physical time or exact full-space projector.",
+  "source_run": 42121958625,
+  "source_job": 127576349782,
+  "input_K2": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "reproduced_eigenvalues": [
+    32.41356449685596,
+    32.81846748910238,
+    33.622888688188574,
+    34.120686195166414,
+    36.904965792583255
+  ],
+  "max_eigenpair_residual": 2.9409653779619757e-14,
+  "max_archived_spectrum_difference": 4.263256414560601e-14,
+  "minimum_gap": 0.40490299224642,
+  "min_singular_value_stacked_E": 5.6932911832134465,
+  "min_compensation_norm_for_minus_two_thirds_E": 3.795527455475631,
+  "max_G_imag": 1.265563501359149e-15,
+  "local_Walsh_jhalf_projection_weight": 0.22222222222222254,
+  "local_Walsh_j2_projection_weight": 0.03957584862934674,
+  "local_CG_gram_error": 5.551115123125783e-16,
+  "walsh_j2_coefficients": [
+    [
+      -0.09929327736346229,
+      -0.17198100124354557
+    ],
+    [
+      0.34396200248709125,
+      -0.19858655472692482
+    ],
+    [
+      0.3171807398477755,
+      0.5493731565986338
+    ],
+    [
+      -0.5066459719025409,
+      0.2925121882617717
+    ],
+    [
+      -0.12057040822706148,
+      -0.20883407293859094
+    ]
+  ],
+  "mirror_j2_coefficients": [
+    [
+      -0.09929327736346229,
+      0.17198100124354557
+    ],
+    [
+      0.34396200248709125,
+      0.19858655472692482
+    ],
+    [
+      0.3171807398477755,
+      -0.5493731565986338
+    ],
+    [
+      -0.5066459719025409,
+      -0.2925121882617717
+    ],
+    [
+      -0.12057040822706148,
+      0.20883407293859094
+    ]
+  ],
+  "mirror_conjugation_fidelity": 1.0000000000000004,
+  "walsh_energy": 32.962070822893615,
+  "mirror_energy": 32.96207082289362,
+  "ground_overlap": 0.3026664131724543,
+  "weights": [
+    0.3026664131724543,
+    0.4316934598188295,
+    0.1621688680095666,
+    0.10312661477924334,
+    0.00034464421990680833
+  ],
+  "coherent_mirror_fidelity": 1.7872629883913549e-31,
+  "heat_filter": [
+    {
+      "T": 0,
+      "ground_fidelity": 0.3026664131724543,
+      "seed_fidelity": 1.0000000000000004,
+      "mirror_fidelity": 2.4314865547888853e-31,
+      "energy": 32.96207082289362,
+      "unshifted_log_norm2": 6.661338147750937e-16
+    },
+    {
+      "T": 0.1,
+      "ground_fidelity": 0.3357191915513909,
+      "seed_fidelity": 0.9970339134133331,
+      "mirror_fidelity": 0.0001200584602373647,
+      "energy": 32.90265519488958,
+      "unshifted_log_norm2": -6.586356718082227
+    },
+    {
+      "T": 1,
+      "ground_fidelity": 0.590477755070013,
+      "seed_fidelity": 0.8439708740149318,
+      "mirror_fidelity": 0.05677294331486763,
+      "energy": 32.61066290912815,
+      "unshifted_log_norm2": -65.49542970489658
+    },
+    {
+      "T": 4,
+      "ground_fidelity": 0.9470262345470273,
+      "seed_fidelity": 0.47476240018965093,
+      "mirror_fidelity": 0.7994336977903902,
+      "energy": 32.43503988358279,
+      "unshifted_log_norm2": -260.44921151804834
+    },
+    {
+      "T": 16,
+      "ground_fidelity": 0.9999966340981361,
+      "seed_fidelity": 0.3039931733934744,
+      "mirror_fidelity": 0.9999865365401954,
+      "energy": 32.41356585971968,
+      "unshifted_log_norm2": -1038.4291845600685
+    },
+    {
+      "T": 32,
+      "ground_fidelity": 0.999999999992057,
+      "seed_fidelity": 0.3026684506712258,
+      "mirror_fidelity": 0.9999999999682274,
+      "energy": 32.41356449685915,
+      "unshifted_log_norm2": -2075.6632518253587
+    }
+  ],
+  "source_blob_sha": "0231c54d2e9a7fc9401995c999d3989f3f1f7648",
+  "source_ref": "research/bqg-v26-multiprecision-charge-20261109",
+  "source_path": "research/node1_fullstate_gate_2026_10_31/V04_CROSS_BRANCH_REAL_EUCLIDEAN_W5_LOG_EVIDENCE.json"
+}
