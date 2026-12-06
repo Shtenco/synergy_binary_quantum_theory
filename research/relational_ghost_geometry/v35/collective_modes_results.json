@@ -1,0 +1,384 @@
+{
+  "scope": "Kinematic 32D equal-half Gauss carrier, actual open E return Grams from V20/V22. No full H, physical projector or propagator. Five-qubit code only a comparator.",
+  "cat": {
+    "local_observable_max_difference_weight_lt5": 5.551115123125783e-17,
+    "Z5_expectations": [
+      0.9999999999999991,
+      -0.9999999999999991
+    ],
+    "X5_expectations": [
+      0.0,
+      0.0
+    ],
+    "orientation_compression": [
+      [
+        [
+          0.9999999999999998,
+          0.0
+        ],
+        [
+          8.807245256067761e-19,
+          0.0
+        ]
+      ],
+      [
+        [
+          -8.807245256067761e-19,
+          0.0
+        ],
+        [
+          -0.9999999999999998,
+          0.0
+        ]
+      ]
+    ]
+  },
+  "five_qubit_comparator": {
+    "nonidentity_weight_1_2_count": 105,
+    "max_compressed_entry": 3.2377556446278056e-16
+  },
+  "data": {
+    "original": {
+      "sha256": "91895e3938e1dbb41706d166e084dfe7aed385b29bffb23f8ebf60096358425d",
+      "cat_return_test": {
+        "max_nonscalar_return_fro": 3.2039444396036042e-15,
+        "sum_nonscalar_squared": 2.818505877392492e-29,
+        "sum_return_leakage_squared": 18.253851760247315,
+        "max_return_leakage_fro": 1.1909783150079103,
+        "master_compression": [
+          [
+            [
+              22.613105099974135,
+              3.460332741056053e-17
+            ],
+            [
+              6.994908521050078e-17,
+              7.16484854930189e-17
+            ]
+          ],
+          [
+            [
+              -7.277384891978261e-17,
+              -8.48566024381102e-17
+            ],
+            [
+              22.61310509997415,
+              -1.9009965686001122e-17
+            ]
+          ]
+        ],
+        "master_eigenvalues": [
+          22.613105099974135,
+          22.61310509997415
+        ]
+      },
+      "projected_double_return_test": {
+        "count": 625,
+        "max_nonscalar_fro": 0.3342783412994341,
+        "max_nonscalar_pair": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "max_nonscalar_matrix": [
+          [
+            [
+              1.2041651418693002,
+              -1.733755841783462e-05
+            ],
+            [
+              -0.1181852406503871,
+              0.20470284151122484
+            ]
+          ],
+          [
+            [
+              -0.11818524065038719,
+              -0.2047028415112248
+            ],
+            [
+              1.2041651418693018,
+              1.733755841778849e-05
+            ]
+          ]
+        ],
+        "max_real_cat_phase_difference": 0.23637048130077432,
+        "max_phase_pair": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "number_nonscalar_gt_1e_10": 578,
+        "label_gram_eigenvalues": [
+          3.429412199854179,
+          3.4316231955330116,
+          3.4316231955330134,
+          4.381626824239723,
+          7.938819684814211
+        ],
+        "label_gram_rank": 5
+      },
+      "five_qubit_return_test": {
+        "max_nonscalar_return_fro": 0.2686366832600606,
+        "sum_nonscalar_squared": 0.6726985976162556,
+        "sum_return_leakage_squared": 50.51443767328337,
+        "max_return_leakage_fro": 1.8069630515448902,
+        "master_compression": [
+          [
+            [
+              22.654444776924755,
+              1.6370404527291505e-33
+            ],
+            [
+              0.0748970976415553,
+              -7.309387110596957e-17
+            ]
+          ],
+          [
+            [
+              0.0748970976415553,
+              7.309387110596948e-17
+            ],
+            [
+              22.571765423023578,
+              -3.586977347368701e-33
+            ]
+          ]
+        ],
+        "master_eigenvalues": [
+          22.527556610066352,
+          22.69865358988198
+        ]
+      },
+      "cat_phase_scan": [
+        {
+          "phi_over_pi": 0.0,
+          "master_expectations": [
+            22.61310509997414,
+            22.613105099974135
+          ],
+          "history_trace_distance": 3.565163714315146e-17,
+          "max_commutator_expectation_difference": 1.3877787807814457e-17
+        },
+        {
+          "phi_over_pi": 0.5,
+          "master_expectations": [
+            22.61310509997414,
+            22.613105099974135
+          ],
+          "history_trace_distance": 1.032540443411907e-17,
+          "max_commutator_expectation_difference": 5.551115123125783e-17
+        },
+        {
+          "phi_over_pi": 1.0,
+          "master_expectations": [
+            22.613105099974135,
+            22.61310509997414
+          ],
+          "history_trace_distance": 3.7410783374449055e-17,
+          "max_commutator_expectation_difference": 2.7755575615628914e-17
+        },
+        {
+          "phi_over_pi": 1.5,
+          "master_expectations": [
+            22.613105099974135,
+            22.613105099974135
+          ],
+          "history_trace_distance": 2.537686942302739e-17,
+          "max_commutator_expectation_difference": 4.443059973708341e-17
+        }
+      ],
+      "return_pauli_weight_power": [
+        102.27050445249546,
+        0.1297482313413156,
+        21.04504626089231,
+        4.464642255212218,
+        5.680603318701481e-31,
+        4.6050222224355975e-32
+      ],
+      "max_cat_offdiag_return": 4.470551420914765e-16,
+      "max_cat_diagonal_difference": 2.6645358237889475e-15
+    },
+    "symmetric": {
+      "sha256": "beb0d31837b9b3e0a110e96b875a051e91fcab03c06262921c73d7e0c0ddf52b",
+      "cat_return_test": {
+        "max_nonscalar_return_fro": 9.968995222764636e-16,
+        "sum_nonscalar_squared": 3.778052572000019e-30,
+        "sum_return_leakage_squared": 7.925586532826806,
+        "max_return_leakage_fro": 0.8059193147840871,
+        "master_compression": [
+          [
+            [
+              13.007427738299235,
+              -4.8963198338436575e-18
+            ],
+            [
+              -9.427543182132239e-17,
+              7.064724178814666e-18
+            ]
+          ],
+          [
+            [
+              8.178222969784713e-17,
+              -6.525814685777224e-18
+            ],
+            [
+              13.007427738299238,
+              2.4058464303323073e-18
+            ]
+          ]
+        ],
+        "master_eigenvalues": [
+          13.007427738299235,
+          13.007427738299246
+        ]
+      },
+      "projected_double_return_test": {
+        "count": 625,
+        "max_nonscalar_fro": 0.11641177138989063,
+        "max_nonscalar_pair": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "max_nonscalar_matrix": [
+          [
+            [
+              0.142674584885175,
+              0.02057375921033256
+            ],
+            [
+              -0.03985150778521838,
+              0.06902483624222523
+            ]
+          ],
+          [
+            [
+              -0.03985150778521838,
+              -0.06902483624222529
+            ],
+            [
+              0.1426745848851749,
+              -0.020573759210332603
+            ]
+          ]
+        ],
+        "max_real_cat_phase_difference": 0.07970301557043716,
+        "max_phase_pair": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "number_nonscalar_gt_1e_10": 462,
+        "label_gram_eigenvalues": [
+          2.246997652290456,
+          2.246997652290459,
+          2.24699765229046,
+          2.246997652290461,
+          4.0194371291373985
+        ],
+        "label_gram_rank": 5
+      },
+      "five_qubit_return_test": {
+        "max_nonscalar_return_fro": 0.16046530923530378,
+        "sum_nonscalar_squared": 0.3008862556428947,
+        "sum_return_leakage_squared": 13.698311838526962,
+        "max_return_leakage_fro": 0.8413480499704016,
+        "master_compression": [
+          [
+            [
+              13.046807215140788,
+              7.896312771987667e-33
+            ],
+            [
+              0.06820725466503093,
+              6.244098280013825e-17
+            ]
+          ],
+          [
+            [
+              0.06820725466503093,
+              -6.244098280013826e-17
+            ],
+            [
+              12.968048261457717,
+              -5.3148840819644394e-33
+            ]
+          ]
+        ],
+        "master_eigenvalues": [
+          12.928668784616173,
+          13.086186691982332
+        ]
+      },
+      "cat_phase_scan": [
+        {
+          "phi_over_pi": 0.0,
+          "master_expectations": [
+            13.007427738299237,
+            13.007427738299237
+          ],
+          "history_trace_distance": 1.7294193978387736e-17,
+          "max_commutator_expectation_difference": 2.0816681711721685e-17
+        },
+        {
+          "phi_over_pi": 0.5,
+          "master_expectations": [
+            13.007427738299235,
+            13.007427738299235
+          ],
+          "history_trace_distance": 1.6094835474093986e-17,
+          "max_commutator_expectation_difference": 2.7755575615628914e-17
+        },
+        {
+          "phi_over_pi": 1.0,
+          "master_expectations": [
+            13.007427738299237,
+            13.007427738299237
+          ],
+          "history_trace_distance": 2.0629806536503403e-17,
+          "max_commutator_expectation_difference": 1.3877787807814457e-17
+        },
+        {
+          "phi_over_pi": 1.5,
+          "master_expectations": [
+            13.007427738299235,
+            13.007427738299235
+          ],
+          "history_trace_distance": 2.5185589754378507e-17,
+          "max_commutator_expectation_difference": 2.5257955065251657e-17
+        }
+      ],
+      "return_pauli_weight_power": [
+        33.838635273415335,
+        1.327868155319391e-29,
+        4.702258869265769,
+        2.211330261517767,
+        2.8057688271858857e-31,
+        1.6220816103137352e-32
+      ],
+      "max_cat_offdiag_return": 2.220513810852149e-16,
+      "max_cat_diagonal_difference": 1.332267700136265e-15
+    }
+  }
+}
