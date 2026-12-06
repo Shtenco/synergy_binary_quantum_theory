@@ -1,0 +1,15 @@
+# V22 — symmetric returns, flux deformation and metric obstruction
+
+2026-12-06. Fixed K5 research carrier; original production definitions preserved.
+
+Recomputed open E columns using the V19 ordered primitives and symmetric volume V*=sqrt(abs((T123-T124+T134-T234)/4)). All five nodes, 32 columns each, 291840 primitive routes, 25 return blocks. Node 0 Gram matches the independently archived V16 symmetric E to 9.33e-15. Signed S5 covariance passes 120/120 with maximum Frobenius defect 5.50e-14. Original V21 passed 6/120. Symmetric master spectrum endpoints 12.011320471584543, 13.64322283665378; trace 416.2376876255759; all 10 projected commutator operator norms 0.61652614979942. Numerical commutant nullity 1, gap 0.328967956166931 (original 11.276884337812724). This is not a full Lorentzian calculation.
+
+Independent curvature-flux probe: one oriented loop minus its reverse, symmetrically ordered with source flux, auxiliary trace. The local transcription uses a conjugate auxiliary index convention (sigma[i,j], not sigma[j,i]); the first attempted contraction failed the source Gauss leakage check, then corrected. K5 triangle (0,1,2), Q4 square (0,1,3,2), flux along leg 2. All one-hit 0 and 1 output spins included. Nonzero Gram traces 42.96296296296305 and 84.64197530864217, active dimensions 8 and 16, source Gauss leakage 2.21e-15 and 4.59e-15. The Q4 square probe is a research candidate, not a claim that its full Hamiltonian has been derived. No metric normalization is fitted.
+
+Exact local operator-valued flux Gram Q_ab=J_a dot J_b (three legs, spin halves, two invariant intertwiners) has spectrum 2 (1), 5/4 (2), 0 (3); rank 3/6. The two orientation eigenstates have mean Gram diag 3/4 and offdiag -1/4, determinant 1/4; classical reconstruction g=2 sqrt(det Qmean) Qmean^-1 has diag 2 and offdiag 1. Operator inverse cannot be identified with inverse mean. This is a precise obstruction for this metric quantization, not a no-go for all physical metrics.
+
+Grading: E is odd, normalized Lorentzian contribution B is even, H=-2E/3+B. A one-loop curvature flux deformation is odd under K5 total doubled-spin parity (or proposed Q4 square grading); multiplying by spin-preserving metric factors retains parity. Therefore its compression on the fixed all-half carrier vanishes. For an exact HDA equality with ONLY such odd RHS (or Gauss terms annihilating this carrier), the even part must cancel: P[Bv,Bw]P/i=-(4/9) P[Ev,Ew]P/i. By Cauchy-Schwarz and self-adjointness, ||Bv P|| ||Bw P|| >= (2/9)||Cvw|| = 0.137005811066538 (symmetric numerical data); max of the two norms >=0.370142960309308. This is necessary, not sufficient; no actual B norm is inferred, and even RHS or refinement could change the test.
+
+Finite pointwise function algebras admit no nonzero ordinary Leibniz derivations: apply D to idempotents. Shift differences obey twisted product rule. Thus finite automorphisms alone are not continuum diffeomorphisms.
+
+Open: full untruncated KKV, independent physical D and metric, anomaly/refinement, nontrivial physical kernel, Einstein limit, independent infoton. Historical binary archives remain incompletely published.
