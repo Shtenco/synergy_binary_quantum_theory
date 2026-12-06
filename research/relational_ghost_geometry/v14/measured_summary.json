@@ -1,0 +1,61 @@
+{
+  "scope": "Executed one-node K5 severe cutoff j<=1/2, local transcription of original V6 primitives. No open-output physical verdict.",
+  "dimensions": {
+    "gauss": 140,
+    "source_free": 752,
+    "charged_per_edge": 1796
+  },
+  "source_node": 0,
+  "cutoff2": 1,
+  "terms_per_ordering": 24,
+  "nonzero_terms_delta": 24,
+  "nonzero_terms_literal": 18,
+  "hh_dagger_identity_error_frobenius": 29.698484809835,
+  "hit_adjoint_error": 0,
+  "literal_CV_direct_max_error": 1.8701203469432722e-14,
+  "delta_CV_direct_max_difference": 11.844666116572457,
+  "delta_raw_norm": 0.06821744658228421,
+  "literal_raw_norm": 0.21437365885543255,
+  "raw_difference": 0.24030586506342388,
+  "delta_S_norm": 0.059632777288336,
+  "literal_S_norm": 0.16968952585393585,
+  "S_difference": 0.1942627477557538,
+  "delta_H_norm": 3.0408018088439484,
+  "literal_H_norm": 3.0928206734365347,
+  "H_difference": 0.690711992020458,
+  "E_norm": 4.550101076813776,
+  "delta_H_hermiticity_error": 4.749510767181568e-16,
+  "literal_S_hermiticity_error": 0,
+  "parity_violations": 0,
+  "kernel_diagnostics": {
+    "threshold": 1e-9,
+    "delta": {
+      "dimension": 20,
+      "positive_singular_min": 0.00009305093721766467,
+      "max_fixed_jhalf_projection": 1.000000000000001,
+      "trace_fixed_jhalf_projection": 3.735744961388849,
+      "residual": 1.3141508977903413e-15
+    },
+    "literal": {
+      "dimension": 10,
+      "positive_singular_min": 7.688450111580249e-8,
+      "max_fixed_jhalf_projection": 0.9936220942994998,
+      "trace_fixed_jhalf_projection": 1.5598309378354558,
+      "residual": 9.502569395737186e-16
+    },
+    "E": {
+      "dimension": 54,
+      "positive_singular_min": 0.17448841108164362,
+      "max_fixed_jhalf_projection": 1.000000000000002,
+      "trace_fixed_jhalf_projection": 11.000000000000005,
+      "residual": 2.664888776790653e-15
+    }
+  },
+  "seconds": 52.622304586999974,
+  "local_artifact_sha256": {
+    "finite_kkv_py": "f3dc3502c376fea8488937bc86260a9921c0f303036a1dbfd26774143a665307",
+    "node0_finite_results_json": "f48ab7e4d7b2efb5f0d2ca491a436ba5d60b0c90234ae594bd8624120158722d",
+    "node0_finite_matrices_npz": "c33f98c03fc1048dfd78dd09202fda9a044b9200d7c2e33d51c66017ecb64166",
+    "comparison_json": "326507f3d8116d6691e5bed2b43d8b1e77eaabc76bb89ae188d8880f5e0c6df0"
+  }
+}
