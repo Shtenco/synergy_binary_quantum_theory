@@ -1,0 +1,25 @@
+{
+  "scope": "Full minimal odd input at node 0, original ordering with symmetric volume, open E output; even equation for vacuum plus odd states only. No full mixed H.",
+  "paths": 188928,
+  "output_rows": 632,
+  "output_blocks": 300,
+  "vacuum_norm": 0.3846563386198603,
+  "triangle": {
+    "dim": 10,
+    "rank": 6,
+    "min_singular": 3.1767745068353144e-16,
+    "optimal_coefficient_norm": 1.158392788487639,
+    "residual_norm": 1.0773695362058921e-15,
+    "fraction_cancelled": 1.0,
+    "normal_equation_residual": 2.283465826803921e-16
+  },
+  "full_odd": {
+    "dim": 62,
+    "rank": 58,
+    "min_singular": 2.8014560583655206e-16,
+    "optimal_coefficient_norm": 1.1583927884876397,
+    "residual_norm": 1.2806161509937513e-15,
+    "fraction_cancelled": 1.0,
+    "normal_equation_residual": 5.406777060154597e-16
+  }
+}
