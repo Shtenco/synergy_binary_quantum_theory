@@ -1,0 +1,36 @@
+name: BQG full K5 sine operator covariance probe
+
+on:
+  push:
+    branches:
+      - research/hypergates-s4-provenance-20261202
+    paths:
+      - 'scripts/bqg_k5_full_s4_sine_operator_covariance_probe.py'
+      - 'scripts/bqg_k5_full_s4_basis_action_gate.py'
+      - 'scripts/k5_peter_weyl_safe_hda_column.py'
+      - 'scripts/peter_weyl_euclidean_sine_ordering_gate.py'
+      - 'scripts/peter_weyl_zeroaware_volume_migration_experiment.py'
+      - 'scripts/bqg_k5_contracted_boundary_stabilizer_gate.py'
+      - '.github/workflows/bqg-k5-full-s4-sine-operator-covariance.yml'
+  workflow_dispatch:
+
+jobs:
+  full-k5-sine-operator-covariance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Probe all 24 graph automorphisms on one finite K5 column
+        run: |
+          mkdir -p verification_results
+          python scripts/bqg_k5_full_s4_sine_operator_covariance_probe.py \
+            --output verification_results/BQG_K5_FULL_S4_SINE_OPERATOR_COVARIANCE.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bqg-k5-full-s4-sine-operator-covariance
+          path: verification_results/BQG_K5_FULL_S4_SINE_OPERATOR_COVARIANCE.json
+          retention-days: 30

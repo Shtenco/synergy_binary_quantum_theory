@@ -1,0 +1,36 @@
+name: BQG contracted boundary stabilizer master covariance
+
+on:
+  push:
+    branches:
+      - research/hypergates-s4-provenance-20261202
+    paths:
+      - 'scripts/bqg_k5_boundary_stabilizer_master_covariance_gate.py'
+      - '.github/workflows/bqg-k5-boundary-master-covariance.yml'
+      - 'scripts/bqg_k5_contracted_boundary_stabilizer_gate.py'
+      - 'scripts/k5_peter_weyl_safe_hda_column.py'
+      - 'scripts/peter_weyl_euclidean_sine_ordering_gate.py'
+      - 'scripts/peter_weyl_j1_s4_block_gate.py'
+      - 'scripts/peter_weyl_zeroaware_volume_migration_experiment.py'
+  workflow_dispatch:
+
+jobs:
+  boundary-master-covariance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Compute contracted-boundary stabilizer and local master covariance
+        run: |
+          mkdir -p verification_results
+          python scripts/bqg_k5_boundary_stabilizer_master_covariance_gate.py \
+            --output verification_results/BQG_K5_BOUNDARY_STABILIZER_MASTER_COVARIANCE.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bqg-k5-boundary-stabilizer-master-covariance
+          path: verification_results/BQG_K5_BOUNDARY_STABILIZER_MASTER_COVARIANCE.json
+          retention-days: 30
