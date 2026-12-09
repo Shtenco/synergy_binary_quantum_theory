@@ -1,0 +1,21 @@
+# V50 — weak shape gluing, protected code and open E recovery
+
+2026-12-10. Base V49 c245ce4c4fb3bd6851cd0a2705b33d3b7f77d0b2. Historical main bac4872ac7c04c5fe31a7a73552ad9a7fa327e12. No full physical kernel, particle pole or continuum GR claim.
+
+## Exact geometry and information
+
+Let A_v=J1.J2, B_v=J2.J3, Q_v=i[A_v,B_v] on the Gauss sector. For three distinct nodes, D1=A_v-A_u and D2=B_v-B_w obey i[D1,D2]=Q_v. Their joint kernel lies in ker Q_v=ker V_v for V_v=sqrt(abs(Q_v)). Strong noncommuting matching of these comparisons is incompatible with nonzero volume at any spin. Weak matching remains possible.
+
+On the equal-spin four-valent invariant space of dimension 2j+1, choose the two opposite extremal orientation eigenvectors of Q_v. Tensor-local isometric embedding of the V46 code preserves exact distance four: all operators supported on at most three nodes pull back to logical local operators, and the weight-four witness lifts. Positive absolute volume is scalar on each local encoding. Rechecked all 16248 nonidentity Pauli compressions by integer arithmetic, eight exact Racah checks (j=1/2,...,4), four exact three-node commutator identities.
+
+For n=2j, N=n+1 the pair-dot recoupling matrices in a real diagonal gauge are A_kk=k(k+1)/2-j(j+1), B_kk=-k(k+1)/4, B_(k,k-1)=k(N^2-k^2)/(4 sqrt(4k^2-1)), C=-j(j+1)I-A-B. Q is phase-equivalent to a Jacobi matrix with links t_k=k B_(k,k-1). Uniformly t_k=N^3 f(k/N)+O(N^2), f(x)=x(1-x^2)/8, maximum x0=1/sqrt(3). A smooth normalized trial packet of width sqrt(N) around Nx0 gives qmax >=2N^3 f(x0)-O(N^2). The exact Jacobi quadratic form, sum of diagonal row sums minus sum t_k times squared adjacent differences, yields matching upper bound, localization variance O(N) and weighted gradient energy O(N^2). In a fixed interior neighborhood of x0, t_k>=cN^3, B links O(N^2) and link differences O(N); outside, packet mass O(1/N). The resulting diagonal and phase-transformed offdiagonal pair-dot fluctuations have squared norm O(N^3). Hence normalized mean squared shape mismatch O(1/j), RMS O(j^-1/2), and volume/classical ratio 1+O(1/j). This is a kinematic large-spin bound, not refinement or physical H closure.
+
+Numerical scan at 16 j values from 1/2 to 128: normalized squared mismatch 0.8888888888888888 -> 0.006901277441297143, RMS 0.942809 -> 0.083074; volume ratio 0.930604859 -> 0.997098895. Log-log slope for j>=10: -0.976039925. Local dimension at j=128: 257. Edge marginals are maximally mixed on the encoded subspace, not necessarily the entire local high-spin space.
+
+## Restored open E
+
+Independent implementation of the V6 T_sequences, V15 symmetric volume and V40 square-spur adaptation. Vacuum and all 24 elementary square inputs at node 0. Full reachable outputs, no target projection. 172 union blocks, 919 coordinates, 69120 nonzero routes. Direct SVD of the 919x25 map has rank 6 at 1e-10: singular values 0.4980905559, 1.0315815368 (x3), 1.3580629229 (x2), remaining 19 below 8e-16. Vacuum and 18 remote squares have norm below 8e-16; six incident columns each norm 1.0900493420. Uniform E sum norm 1.2200677075726674. Using the archived coefficient c=0.47291187558574616 and 2/3 factor gives scaled norm 0.3846563386198612; archived KKV magnitude 0.38465633861985987. Independent S4 sign projector has rank one on the six-dimensional three opposite-axis double-square blocks. Off-target norm 6.6163e-15; sign projection residual 1.4652e-15. Agreement of magnitude and channel is not a new independent B/KKV phase/amplitude calculation and does not establish H cancellation.
+
+## Remaining work
+
+The local execution archive contains three scripts, JSON results, logs, open E NPZ and SHA256 manifest. The present GitHub commit records the verified mathematical and numerical report; the local archive is distributed separately, not claimed uploaded here. Missing original V40/V42 files were not recovered byte-for-byte. E maps for the all-half V46 anchor and mixed-spin corrections are not yet computed. Restore open K, charged CK/CV, full B, all 16 constraints and evaluate V49 Schur criterion with leakage/refinement bounds. Physical graviton/infoton independence, HDA and continuum Einstein proof remain open. No production Hamiltonian coefficients altered.
