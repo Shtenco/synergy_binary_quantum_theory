@@ -1,0 +1,17 @@
+{
+  "scope": "Independent direct three-column action and two reverse CK factor checks on block 703, no old blocks rerun.",
+  "columns": [
+    0,
+    37,
+    127
+  ],
+  "forward_error": 4.336898686258873e-18,
+  "adjoint_error": 4.9262364302008136e-18,
+  "B_error": 1.2748013179956802e-17,
+  "CK_reverse_errors": [
+    6.524825827783626e-15,
+    1.777189354229466e-15
+  ],
+  "CV_hermiticity": 7.336084243016849e-16,
+  "seconds": 2.1874529409997194
+}

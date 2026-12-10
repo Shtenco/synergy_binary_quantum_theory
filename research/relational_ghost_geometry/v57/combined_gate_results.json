@@ -1,0 +1,48 @@
+{
+  "scope": "Conditional numerical exclusion of V46 plus two specified spin orbits for the V41/V42 fixed Q4 candidate. Unique source checks conservative; all-node rank transport requires signed covariance. No full H or physical kernel claim.",
+  "even_assignments": 96,
+  "odd_assignments": 24,
+  "all_half_anchor_dimension": 3,
+  "odd_unique_rows": 16,
+  "odd_unique_blocks": [
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699,
+    700,
+    701,
+    702,
+    703
+  ],
+  "odd_rejected_blocks": [],
+  "odd_active_stack_shape": [
+    47,
+    16
+  ],
+  "odd_active_rank": 16,
+  "odd_min_singular": 0.009041956490682403,
+  "odd_min_H_singular": 0.006027970993788268,
+  "odd_distinct_root_source_pairs": 192,
+  "odd_translated_output_checks": 3072,
+  "odd_roots": 16,
+  "odd_assignments_covered": 24,
+  "selected_joint_shape": [
+    376,
+    256
+  ],
+  "selected_joint_rank": 224,
+  "selected_joint_nullity": 32,
+  "schur_min_positive": 0.03579291378752784,
+  "schur_max_numerical_null": 1.6123966985431928e-15,
+  "archived_V40_code_E_gram": 2.595126867271097,
+  "conditional_normalized_V46_H_lower": 1.0739598310864118,
+  "conclusion": "For this restricted 121-sector carrier, conditional on amplitude support/factorization and signed covariance: even orbit eliminated by full-rank B-only witness, then odd orbit eliminated by archived E-only witness, then V46 excluded by V40 positive Gram and grading. Does not exclude other correction orbits, spin assignments, or the full BQG theory."
+}
