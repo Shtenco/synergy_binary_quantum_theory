@@ -1,0 +1,80 @@
+{
+  "scope": "Local terms on all-half Q4 code, not graph-changing constraint no-go",
+  "parity_occupation": {
+    "4": 288
+  },
+  "local_code_marginal_ranks": {
+    "1": {
+      "rank_counts": {
+        "2": 16
+      },
+      "full_rank_modular_certificates": 16,
+      "exact_rank_checks": 0,
+      "min_diagonal_numerator_over_288": 144,
+      "singular_witness": null
+    },
+    "2": {
+      "rank_counts": {
+        "4": 120
+      },
+      "full_rank_modular_certificates": 120,
+      "exact_rank_checks": 0,
+      "min_diagonal_numerator_over_288": 60,
+      "singular_witness": null
+    },
+    "3": {
+      "rank_counts": {
+        "8": 560
+      },
+      "full_rank_modular_certificates": 560,
+      "exact_rank_checks": 0,
+      "min_diagonal_numerator_over_288": 18,
+      "singular_witness": null
+    },
+    "4": {
+      "rank_counts": {
+        "14": 16,
+        "16": 1804
+      },
+      "full_rank_modular_certificates": 1804,
+      "exact_rank_checks": 16,
+      "min_diagonal_numerator_over_288": 0,
+      "singular_witness": {
+        "sites": [
+          0,
+          3,
+          5,
+          9
+        ],
+        "rank": 14,
+        "first_null_vector": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    }
+  },
+  "singular_four_site_supports": "exactly the 16 open neighborhoods",
+  "star_kernel_basis": [
+    "0000",
+    "1111"
+  ],
+  "derived_parent_kernel_full": 13924,
+  "derived_parent_kernel_balanced": 5028,
+  "derived_parent_kernel_parity_balanced": 3844,
+  "status": "PASS"
+}

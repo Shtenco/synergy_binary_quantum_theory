@@ -1,0 +1,15 @@
+{
+  "scope": "Exact kinematic invariant all-half Q4, not full physical BQG constraints",
+  "invariant_dimension": 72,
+  "balanced_states": 12870,
+  "kernel_dimension": 20,
+  "edge_exchange_form_identity": "F_e=D*T/32",
+  "oriented_coherence_form_identity": "F_01_10=D*T/64",
+  "edges_verified": 32,
+  "kernel_coherence_zero": true,
+  "logical_initial_exchange_mean_zero": true,
+  "conserved_exchange_mean_zero_implies_local_QFI_zero": true,
+  "relative_twist_QFI_formula": "8*c^2/b for b>0; 0 if b=0",
+  "edge_conductance_formula": "g=(<T>/32)^2/p_unequal if p_unequal>0",
+  "status": "PASS"
+}

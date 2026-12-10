@@ -1,0 +1,50 @@
+{
+  "scope": "Kinematic inferred star constraints plus historical collective exchange only",
+  "results": {
+    "star_balanced": {
+      "selected_orbits": 31,
+      "joint_kernel_dimension": 3,
+      "projected_code_rank": 3,
+      "projected_code_gram": [
+        [
+          "2376/6113",
+          "-1082/6113",
+          "-410/6113"
+        ],
+        [
+          "-1082/6113",
+          "997/6113",
+          "197/6113"
+        ],
+        [
+          "-410/6113",
+          "197/6113",
+          "1069/6113"
+        ]
+      ]
+    },
+    "star_parity_balanced": {
+      "selected_orbits": 24,
+      "joint_kernel_dimension": 3,
+      "projected_code_rank": 3,
+      "projected_code_gram": [
+        [
+          "2376/6113",
+          "-1082/6113",
+          "-410/6113"
+        ],
+        [
+          "-1082/6113",
+          "997/6113",
+          "197/6113"
+        ],
+        [
+          "-410/6113",
+          "197/6113",
+          "1069/6113"
+        ]
+      ]
+    }
+  },
+  "status": "PASS"
+}

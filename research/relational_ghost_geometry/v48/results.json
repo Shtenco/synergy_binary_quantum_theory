@@ -1,0 +1,168 @@
+{
+  "scope": "Kinematic all-half Q4. Not a physical projector or continuum claim.",
+  "orbits": [
+    96,
+    96,
+    96
+  ],
+  "pair_sites": 120,
+  "partial_trace_cross_blocks_checked": 1224,
+  "pair_counts_by_hamming_distance": {
+    "1": 32,
+    "2": 48,
+    "3": 32,
+    "4": 8
+  },
+  "pair_examples": {
+    "1": {
+      "diagonal": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "local_twist_QFI": 0,
+      "global_twist_QFI": "2"
+    },
+    "2": {
+      "diagonal": [
+        "5/24",
+        "7/24",
+        "7/24",
+        "5/24"
+      ],
+      "local_twist_QFI": 0,
+      "global_twist_QFI": "7/3"
+    },
+    "3": {
+      "diagonal": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "local_twist_QFI": 0,
+      "global_twist_QFI": "2"
+    },
+    "4": {
+      "diagonal": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "local_twist_QFI": 0,
+      "global_twist_QFI": "2"
+    }
+  },
+  "local_qfi_nonzero_pairs": 0,
+  "global_bures_rank": 14,
+  "global_bures_eigenvalues": {
+    "1/3": 6,
+    "1/4": 8,
+    "0": 2
+  },
+  "global_bures_null_modes": [
+    "uniform",
+    "parity staggered"
+  ],
+  "global_bures_graph_components": 2,
+  "exchange_ordered_pair_counts": {
+    "same": 32,
+    "incident": 192,
+    "disjoint": 800
+  },
+  "exchange_second_moment_blocks": {
+    "same": [
+      [
+        "16",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "16",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "16"
+      ]
+    ],
+    "incident": [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "disjoint": [
+      [
+        "0",
+        "8",
+        "8"
+      ],
+      [
+        "8",
+        "8",
+        "0"
+      ],
+      [
+        "8",
+        "0",
+        "8"
+      ]
+    ]
+  },
+  "exchange_first_moment": [
+    [
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "exchange_second_moment": [
+    [
+      "16",
+      "8",
+      "8"
+    ],
+    [
+      "8",
+      "24",
+      "0"
+    ],
+    [
+      "8",
+      "0",
+      "24"
+    ]
+  ],
+  "exchange_second_eigenvalues": [
+    8,
+    24,
+    32
+  ],
+  "status": "PASS"
+}
