@@ -1,0 +1,11 @@
+{
+  "scope": "Independent reconstruction of E uniform square correction; archived KKV magnitude only; no new B amplitude or phase comparison",
+  "sign_projector_rank": 1,
+  "group_unitarity_defect": 3.1561322253986223e-15,
+  "group_law_defect": 1.749161180480732e-15,
+  "E_uniform_norm": 1.2200677075726676,
+  "off_target_output_norm": 6.616249428526487e-15,
+  "sign_projection_residual": 1.4651633281932499e-15,
+  "scaled_correction_norm": 0.38465633861986126,
+  "historical_KKV_norm": 0.38465633861985987
+}

@@ -1,0 +1,18 @@
+Exact recoupling checks: 8 strong commutator identities: 4
+Code checks: {'orbit_sizes': [96, 96, 96], 'weight_counts': [1, 48, 1080, 15120], 'weight_four_witness_numerator': [[0, 0, 0], [0, 32, 0], [0, 0, 32]], 'edge_marginals_maximally_mixed': 32}
+j= 0.5 relative M= 0.8888888888888888 volume ratio= 0.9306048591020996
+j= 1.0 relative M= 0.6111111111111112 volume ratio= 0.8919053362520407
+j= 1.5 relative M= 0.46222222222222226 volume ratio= 0.8909126743510708
+j= 2.0 relative M= 0.3629446478336715 volume ratio= 0.8986397922217024
+j= 3.0 relative M= 0.2500576302443523 volume ratio= 0.9166627535436884
+j= 4.0 relative M= 0.19207047486408677 volume ratio= 0.9308359270840297
+j= 5.0 relative M= 0.1568027240201987 volume ratio= 0.9412422507895399
+j= 8.0 relative M= 0.10189616406539241 volume ratio= 0.9598068479771994
+j= 10.0 relative M= 0.08276012707685208 volume ratio= 0.9668555599463827
+j= 16.0 relative M= 0.05301904239047328 volume ratio= 0.9783131615739431
+j= 20.0 relative M= 0.042789318880887016 volume ratio= 0.9823814534842046
+j= 32.0 relative M= 0.027112079976259005 volume ratio= 0.9887298875094218
+j= 50.0 relative M= 0.017500258220615482 volume ratio= 0.9926854485455934
+j= 64.0 relative M= 0.013718335090553988 volume ratio= 0.9942542203797387
+j= 100.0 relative M= 0.008818407951058491 volume ratio= 0.9962967449192849
+j= 128.0 relative M= 0.006901277441297143 volume ratio= 0.9970988950649149

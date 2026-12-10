@@ -1,0 +1,502 @@
+{
+  "scope": "Exact local operator identities; numerical equal-spin orientation code lift on Q4. No physical Hamiltonian kernel or continuum claim.",
+  "recoupling_exact_checks": [
+    {
+      "j": 0.5,
+      "Q_charpoly": "lambda**2 - 3/16"
+    },
+    {
+      "j": 1.0,
+      "Q_charpoly": "lambda*(lambda**2 - 3)"
+    },
+    {
+      "j": 1.5,
+      "Q_charpoly": "lambda**4 - 171*lambda**2/8 + 8505/256"
+    },
+    {
+      "j": 2.0,
+      "Q_charpoly": "lambda*(lambda**4 - 99*lambda**2 + 1296)"
+    },
+    {
+      "j": 2.5,
+      "Q_charpoly": null
+    },
+    {
+      "j": 3.0,
+      "Q_charpoly": null
+    },
+    {
+      "j": 3.5,
+      "Q_charpoly": null
+    },
+    {
+      "j": 4.0,
+      "Q_charpoly": null
+    }
+  ],
+  "strong_three_node_checks": [
+    {
+      "j": 0.5,
+      "three_node_dimension": 8,
+      "numerical_joint_kernel_dim": 0,
+      "minimum_master_eigenvalue": 0.13397459621556143,
+      "volume_operator_residual_on_kernel": 0.0
+    },
+    {
+      "j": 1.0,
+      "three_node_dimension": 27,
+      "numerical_joint_kernel_dim": 0,
+      "minimum_master_eigenvalue": 0.44578428451215046,
+      "volume_operator_residual_on_kernel": 0.0
+    },
+    {
+      "j": 1.5,
+      "three_node_dimension": 64,
+      "numerical_joint_kernel_dim": 0,
+      "minimum_master_eigenvalue": 0.7540167747265739,
+      "volume_operator_residual_on_kernel": 0.0
+    },
+    {
+      "j": 2.0,
+      "three_node_dimension": 125,
+      "numerical_joint_kernel_dim": 0,
+      "minimum_master_eigenvalue": 1.0438466745198332,
+      "volume_operator_residual_on_kernel": 0.0
+    }
+  ],
+  "code": {
+    "orbit_sizes": [
+      96,
+      96,
+      96
+    ],
+    "weight_counts": [
+      1,
+      48,
+      1080,
+      15120
+    ],
+    "weight_four_witness_numerator": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        32,
+        0
+      ],
+      [
+        0,
+        0,
+        32
+      ]
+    ],
+    "edge_marginals_maximally_mixed": 32
+  },
+  "scan": [
+    {
+      "j": 0.5,
+      "local_dimension": 2,
+      "volume_eigenvalue": 0.6580370064762462,
+      "normalized_volume_to_classical": 0.9306048591020996,
+      "normalized_shape_mean": 0.8888888888888888,
+      "normalized_shape_rms": 0.9428090415820634,
+      "normalized_pair_means": [
+        -0.3333333333333333,
+        -0.33333333333333326,
+        -0.33333333333333326
+      ],
+      "normalized_pair_variances": [
+        0.44444444444444436,
+        0.4444444444444444,
+        0.4444444444444444
+      ],
+      "normalized_pair_offdiagonals": [
+        0.6666666666666666,
+        0.6666666666666665,
+        0.6666666666666665
+      ],
+      "orthogonality_defect": 3.1560822113208575e-16,
+      "orientation_eigen_residual": 0.0
+    },
+    {
+      "j": 1.0,
+      "local_dimension": 3,
+      "volume_eigenvalue": 1.3160740129524924,
+      "normalized_volume_to_classical": 0.8919053362520407,
+      "normalized_shape_mean": 0.6111111111111112,
+      "normalized_shape_rms": 0.7817359599705717,
+      "normalized_pair_means": [
+        -0.3333333333333334,
+        -0.33333333333333337,
+        -0.33333333333333337
+      ],
+      "normalized_pair_variances": [
+        0.3055555555555555,
+        0.3055555555555556,
+        0.3055555555555556
+      ],
+      "normalized_pair_offdiagonals": [
+        0.16666666666666669,
+        0.1666666666666667,
+        0.1666666666666667
+      ],
+      "orthogonality_defect": 3.154441137102229e-16,
+      "orientation_eigen_residual": 9.06493303673679e-17
+    },
+    {
+      "j": 1.5,
+      "local_dimension": 4,
+      "volume_eigenvalue": 2.10643296530526,
+      "normalized_volume_to_classical": 0.8909126743510708,
+      "normalized_shape_mean": 0.46222222222222226,
+      "normalized_shape_rms": 0.6798692684790381,
+      "normalized_pair_means": [
+        -0.3333333333333333,
+        -0.3333333333333334,
+        -0.3333333333333334
+      ],
+      "normalized_pair_variances": [
+        0.23111111111111118,
+        0.2311111111111111,
+        0.2311111111111111
+      ],
+      "normalized_pair_offdiagonals": [
+        8.398714821499699e-17,
+        4.700537868217452e-17,
+        4.700537868217452e-17
+      ],
+      "orthogonality_defect": 3.6764030852744246e-16,
+      "orientation_eigen_residual": 3.002591081470444e-16
+    },
+    {
+      "j": 2.0,
+      "local_dimension": 5,
+      "volume_eigenvalue": 3.02265191953429,
+      "normalized_volume_to_classical": 0.8986397922217024,
+      "normalized_shape_mean": 0.3629446478336715,
+      "normalized_shape_rms": 0.6024488757012262,
+      "normalized_pair_means": [
+        -0.3333333333333334,
+        -0.3333333333333334,
+        -0.3333333333333334
+      ],
+      "normalized_pair_variances": [
+        0.18147232391683574,
+        0.18147232391683574,
+        0.18147232391683574
+      ],
+      "normalized_pair_offdiagonals": [
+        0.016006593446545037,
+        0.016006593446544974,
+        0.016006593446544974
+      ],
+      "orthogonality_defect": 3.242064079978772e-16,
+      "orientation_eigen_residual": 2.5720118256355843e-16
+    },
+    {
+      "j": 3.0,
+      "local_dimension": 7,
+      "volume_eigenvalue": 5.185427592735,
+      "normalized_volume_to_classical": 0.9166627535436884,
+      "normalized_shape_mean": 0.2500576302443523,
+      "normalized_shape_rms": 0.50005762692349,
+      "normalized_pair_means": [
+        -0.3333333333333333,
+        -0.33333333333333326,
+        -0.33333333333333326
+      ],
+      "normalized_pair_variances": [
+        0.12502881512217617,
+        0.12502881512217615,
+        0.12502881512217615
+      ],
+      "normalized_pair_offdiagonals": [
+        3.251774466455354e-17,
+        6.764714266888614e-17,
+        6.764714266888614e-17
+      ],
+      "orthogonality_defect": 1.7642265286713188e-16,
+      "orientation_eigen_residual": 2.1021252060577714e-16
+    },
+    {
+      "j": 4.0,
+      "local_dimension": 9,
+      "volume_eigenvalue": 7.723865251590469,
+      "normalized_volume_to_classical": 0.9308359270840297,
+      "normalized_shape_mean": 0.19207047486408677,
+      "normalized_shape_rms": 0.43825845669431956,
+      "normalized_pair_means": [
+        -0.33333333333333337,
+        -0.33333333333333337,
+        -0.33333333333333337
+      ],
+      "normalized_pair_variances": [
+        0.09603523743204334,
+        0.09603523743204338,
+        0.09603523743204338
+      ],
+      "normalized_pair_offdiagonals": [
+        0.00010070839637284217,
+        0.00010070839637280967,
+        0.00010070839637280967
+      ],
+      "orthogonality_defect": 3.2976648227102486e-16,
+      "orientation_eigen_residual": 3.2711920120775115e-16
+    },
+    {
+      "j": 5.0,
+      "local_dimension": 11,
+      "volume_eigenvalue": 10.585988292682737,
+      "normalized_volume_to_classical": 0.9412422507895399,
+      "normalized_shape_mean": 0.1568027240201987,
+      "normalized_shape_rms": 0.395983237044447,
+      "normalized_pair_means": [
+        -0.33333333333333326,
+        -0.33333333333333337,
+        -0.33333333333333337
+      ],
+      "normalized_pair_variances": [
+        0.07840136201009945,
+        0.07840136201009931,
+        0.07840136201009931
+      ],
+      "normalized_pair_offdiagonals": [
+        7.2159289893625376e-06,
+        7.215928989419072e-06,
+        7.215928989419072e-06
+      ],
+      "orthogonality_defect": 1.9449302973998642e-16,
+      "orientation_eigen_residual": 3.923625929770589e-16
+    },
+    {
+      "j": 8.0,
+      "local_dimension": 17,
+      "volume_eigenvalue": 20.81480138185553,
+      "normalized_volume_to_classical": 0.9598068479771994,
+      "normalized_shape_mean": 0.10189616406539241,
+      "normalized_shape_rms": 0.3192117855991417,
+      "normalized_pair_means": [
+        -0.3333333333333333,
+        -0.33333333333333337,
+        -0.33333333333333337
+      ],
+      "normalized_pair_variances": [
+        0.0509480820326962,
+        0.0509480820326962,
+        0.0509480820326962
+      ],
+      "normalized_pair_offdiagonals": [
+        2.3142253003335026e-09,
+        2.314225308696835e-09,
+        2.314225308696835e-09
+      ],
+      "orthogonality_defect": 1.2856810704888245e-16,
+      "orientation_eigen_residual": 2.2109849619443435e-16
+    },
+    {
+      "j": 10.0,
+      "local_dimension": 21,
+      "volume_eigenvalue": 28.81344373207854,
+      "normalized_volume_to_classical": 0.9668555599463827,
+      "normalized_shape_mean": 0.08276012707685208,
+      "normalized_shape_rms": 0.2876805990623144,
+      "normalized_pair_means": [
+        -0.3333333333333332,
+        -0.33333333333333326,
+        -0.33333333333333326
+      ],
+      "normalized_pair_variances": [
+        0.04138006353842607,
+        0.04138006353842603,
+        0.04138006353842603
+      ],
+      "normalized_pair_offdiagonals": [
+        1.0238455039689774e-11,
+        1.0238430725932239e-11,
+        1.0238430725932239e-11
+      ],
+      "orthogonality_defect": 1.5820184853614538e-16,
+      "orientation_eigen_residual": 2.200786327724285e-16
+    },
+    {
+      "j": 16.0,
+      "local_dimension": 33,
+      "volume_eigenvalue": 57.49017477283406,
+      "normalized_volume_to_classical": 0.9783131615739431,
+      "normalized_shape_mean": 0.05301904239047328,
+      "normalized_shape_rms": 0.23025864237954952,
+      "normalized_pair_means": [
+        -0.33333333333333337,
+        -0.3333333333333333,
+        -0.3333333333333333
+      ],
+      "normalized_pair_variances": [
+        0.02650952119523664,
+        0.02650952119523664,
+        0.02650952119523664
+      ],
+      "normalized_pair_offdiagonals": [
+        6.60040806679736e-18,
+        2.8593311061064314e-17,
+        2.8593311061064314e-17
+      ],
+      "orthogonality_defect": 3.2066552770987295e-16,
+      "orientation_eigen_residual": 6.431602949152445e-16
+    },
+    {
+      "j": 20.0,
+      "local_dimension": 41,
+      "volume_eigenvalue": 79.96614814765242,
+      "normalized_volume_to_classical": 0.9823814534842046,
+      "normalized_shape_mean": 0.042789318880887016,
+      "normalized_shape_rms": 0.2068557924760315,
+      "normalized_pair_means": [
+        -0.3333333333333332,
+        -0.3333333333333334,
+        -0.3333333333333334
+      ],
+      "normalized_pair_variances": [
+        0.02139465944044362,
+        0.021394659440443452,
+        0.021394659440443452
+      ],
+      "normalized_pair_offdiagonals": [
+        1.1195887390330105e-17,
+        1.6892952634716272e-18,
+        1.6892952634716272e-18
+      ],
+      "orthogonality_defect": 3.1218214694998486e-17,
+      "orientation_eigen_residual": 5.271181806097539e-16
+    },
+    {
+      "j": 32.0,
+      "local_dimension": 65,
+      "volume_eigenvalue": 160.6995481246644,
+      "normalized_volume_to_classical": 0.9887298875094218,
+      "normalized_shape_mean": 0.027112079976259005,
+      "normalized_shape_rms": 0.16465746255866753,
+      "normalized_pair_means": [
+        -0.33333333333333337,
+        -0.3333333333333333,
+        -0.3333333333333333
+      ],
+      "normalized_pair_variances": [
+        0.013556039988129548,
+        0.013556039988129482,
+        0.013556039988129482
+      ],
+      "normalized_pair_offdiagonals": [
+        7.574819758751581e-18,
+        2.770169874180306e-17,
+        2.770169874180306e-17
+      ],
+      "orthogonality_defect": 4.85570975959642e-17,
+      "orientation_eigen_residual": 8.408789773318715e-16
+    },
+    {
+      "j": 50.0,
+      "local_dimension": 101,
+      "volume_eigenvalue": 312.540171188516,
+      "normalized_volume_to_classical": 0.9926854485455934,
+      "normalized_shape_mean": 0.017500258220615482,
+      "normalized_shape_rms": 0.1322885415318178,
+      "normalized_pair_means": [
+        -0.33333333333333337,
+        -0.33333333333333337,
+        -0.33333333333333337
+      ],
+      "normalized_pair_variances": [
+        0.008750129110307741,
+        0.008750129110307741,
+        0.008750129110307741
+      ],
+      "normalized_pair_offdiagonals": [
+        2.089331717737154e-17,
+        2.7912714933967046e-17,
+        2.7912714933967046e-17
+      ],
+      "orthogonality_defect": 1.7345922246110418e-16,
+      "orientation_eigen_residual": 8.353814829414996e-16
+    },
+    {
+      "j": 64.0,
+      "local_dimension": 129,
+      "volume_eigenvalue": 451.8627028280804,
+      "normalized_volume_to_classical": 0.9942542203797387,
+      "normalized_shape_mean": 0.013718335090553988,
+      "normalized_shape_rms": 0.11712529654414536,
+      "normalized_pair_means": [
+        -0.3333333333333333,
+        -0.3333333333333332,
+        -0.3333333333333332
+      ],
+      "normalized_pair_variances": [
+        0.0068591675452769766,
+        0.0068591675452770035,
+        0.0068591675452770035
+      ],
+      "normalized_pair_offdiagonals": [
+        2.0282920642190497e-17,
+        2.3717497596043588e-17,
+        2.3717497596043588e-17
+      ],
+      "orthogonality_defect": 3.1872741048353996e-16,
+      "orientation_eigen_residual": 1.377364956881627e-15
+    },
+    {
+      "j": 100.0,
+      "local_dimension": 201,
+      "volume_eigenvalue": 880.6813436809209,
+      "normalized_volume_to_classical": 0.9962967449192849,
+      "normalized_shape_mean": 0.008818407951058491,
+      "normalized_shape_rms": 0.09390637864947456,
+      "normalized_pair_means": [
+        -0.3333333333333335,
+        -0.3333333333333332,
+        -0.3333333333333335
+      ],
+      "normalized_pair_variances": [
+        0.004409203975529129,
+        0.004409203975529312,
+        0.004409203975529294
+      ],
+      "normalized_pair_offdiagonals": [
+        3.775990766316564e-16,
+        5.785316129172467e-16,
+        5.841338580321557e-16
+      ],
+      "orthogonality_defect": 2.1349424673960406e-15,
+      "orientation_eigen_residual": 1.2325548346447718e-14
+    },
+    {
+      "j": 128.0,
+      "local_dimension": 257,
+      "volume_eigenvalue": 1274.3157463100254,
+      "normalized_volume_to_classical": 0.9970988950649149,
+      "normalized_shape_mean": 0.006901277441297143,
+      "normalized_shape_rms": 0.08307392756633782,
+      "normalized_pair_means": [
+        -0.3333333333333332,
+        -0.33333333333333337,
+        -0.3333333333333336
+      ],
+      "normalized_pair_variances": [
+        0.003450638720648558,
+        0.003450638720648544,
+        0.0034506387206486126
+      ],
+      "normalized_pair_offdiagonals": [
+        2.899195622566575e-16,
+        3.9138492839298533e-16,
+        3.7409112823843566e-16
+      ],
+      "orthogonality_defect": 1.4737811122479973e-15,
+      "orientation_eigen_residual": 1.2351350281365252e-14
+    }
+  ],
+  "numerical_loglog_slope_j_ge_10": -0.9760399250069094,
+  "numerical_prefactor": 0.7924184892931351
+}
