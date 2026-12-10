@@ -1,0 +1,99 @@
+{
+  "scope": "Declared square-spur/V15 symmetric volume candidate. Exact finite preimage support upper bounds, no nonzero B amplitude inference. Raw words do not require spur cancellation.",
+  "factorized": {
+    "E_patterns": 6,
+    "B_patterns": 21,
+    "E": {
+      "assignments": 96,
+      "max_spin2": 3,
+      "max_spin2_histogram": {
+        "1": 1,
+        "2": 48,
+        "3": 47
+      },
+      "gauss_dim": 1695744
+    },
+    "B": {
+      "assignments": 2290,
+      "max_spin2": 4,
+      "max_spin2_histogram": {
+        "1": 6,
+        "2": 578,
+        "3": 1443,
+        "4": 263
+      },
+      "gauss_dim": 18808832
+    },
+    "union": {
+      "assignments": 2386,
+      "max_spin2": 4,
+      "max_spin2_histogram": {
+        "1": 7,
+        "2": 626,
+        "3": 1490,
+        "4": 263
+      },
+      "gauss_dim": 20504576
+    }
+  },
+  "raw_words": {
+    "E_patterns": 12,
+    "B_patterns": 240,
+    "E": {
+      "assignments": 336,
+      "max_spin2": 4,
+      "max_spin2_histogram": {
+        "1": 1,
+        "2": 104,
+        "3": 159,
+        "4": 72
+      },
+      "gauss_dim": 3698688
+    },
+    "B": {
+      "assignments": 8270,
+      "max_spin2": 6,
+      "max_spin2_histogram": {
+        "1": 6,
+        "2": 850,
+        "3": 2458,
+        "4": 2816,
+        "5": 1804,
+        "6": 336
+      },
+      "gauss_dim": 51668992
+    },
+    "union": {
+      "assignments": 8606,
+      "max_spin2": 6,
+      "max_spin2_histogram": {
+        "1": 7,
+        "2": 954,
+        "3": 2617,
+        "4": 2888,
+        "5": 1804,
+        "6": 336
+      },
+      "gauss_dim": 55367680
+    }
+  },
+  "DAG": {
+    "longest_internal_path_to_anchor": 3,
+    "paths_including_length_zero_to_anchor": 294,
+    "longest_depth_histogram": {
+      "0": 192,
+      "1": 20,
+      "2": 6,
+      "3": 2
+    }
+  },
+  "row_bound": {
+    "max_intermediate_spin_upper": "10",
+    "volume_norm_upper": 78,
+    "row_operator_norm_upper_exact": "145316244004803456",
+    "row_operator_norm_upper": 1.4531624400480346e+17,
+    "tail_norm_over_allhalf_lower_exact": "37354653658523934420490978893331/5403049853442718631452428743317881542863074776580096",
+    "tail_norm_over_allhalf_lower": 6.913623725815202e-21,
+    "tail_weight_lower_for_unit_state_with_allhalf_only_and_other": 4.779819302215489e-41
+  }
+}
