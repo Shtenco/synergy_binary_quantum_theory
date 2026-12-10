@@ -1,0 +1,17 @@
+{
+  "scope": "V48 invariant balanced joint diagnostic kernel, not full physical constraints",
+  "dimension": 3,
+  "local_linear_span_rank": 5,
+  "independent_observables": [
+    "I",
+    "0,1:ZZ",
+    "0,3:XX",
+    "0,3:ZZ",
+    "0,15:XX"
+  ],
+  "hyperplane_normal": "Matrix([[-29/168, 7279/2016, 5/336], [7279/2016, -2579/504, 2663/672], [5/336, 2663/672, 1]])",
+  "normal_trace_with_gram": "0",
+  "gram_positive_definite": true,
+  "max_subcode_detecting_all_two_site_errors": 1,
+  "proof": "N is real symmetric nonzero, Tr(NH)=0 with H positive definite, hence indefinite. Its real null cone spans R^3; the corresponding vv^T belong to the local observable span. Scalar compressions of rank-one operators to dimension >=2 must vanish. Their simultaneous annihilator is zero."
+}

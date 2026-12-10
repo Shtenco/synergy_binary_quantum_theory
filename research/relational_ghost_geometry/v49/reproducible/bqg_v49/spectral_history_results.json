@@ -1,0 +1,310 @@
+{
+  "scope": "Historical exchange T, external open clock, not physical time or physical particle spectrum",
+  "cyclic_dimension": 43,
+  "krylov_ranks": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    41,
+    43,
+    43
+  ],
+  "exact_cyclic_characteristic_polynomial": "lambda**3*(lambda**40 - 1084*lambda**38 + 506576*lambda**36 - 137811776*lambda**34 + 24704780544*lambda**32 - 3120598437888*lambda**30 + 289356868984832*lambda**28 - 20225027466919936*lambda**26 + 1084440600201527296*lambda**24 - 45109336402653872128*lambda**22 + 1465130487842537996288*lambda**20 - 37246767490838258778112*lambda**18 + 740145192752271927017472*lambda**16 - 11435789759261909712896000*lambda**14 + 136037595740451448033378304*lambda**12 - 1226496667786382392028037120*lambda**10 + 8181233942361832149871493120*lambda**8 - 38890848721207171526881705984*lambda**6 + 123856992909083472183227842560*lambda**4 - 235422397947777471205399855104*lambda**2 + 200640989075730043049657499648)",
+  "exact_gcd_characteristic_derivative": "lambda**2",
+  "exact_distinct_spectral_values": 41,
+  "zero_residue_gram": [
+    [
+      "528296086787/928151023981",
+      "-263412756203/1856302047962",
+      "-95663573815/1856302047962"
+    ],
+    [
+      "-263412756203/1856302047962",
+      "27393927448029/59401665534784",
+      "2336511268593/59401665534784"
+    ],
+    [
+      "-95663573815/1856302047962",
+      "2336511268593/59401665534784",
+      "33387184055381/59401665534784"
+    ]
+  ],
+  "zero_residue_trace": "47296030528889/29700832767392",
+  "nonzero_residue_trace": "41806467773287/29700832767392",
+  "zero_residue_eigenvalues_numeric": [
+    0.3632907150678046,
+    0.5312342948745621,
+    0.6978892802325016
+  ],
+  "sign_anticommutation_exact": true,
+  "spectral_lines_numeric": [
+    {
+      "eigenvalue": -17.999563158976542,
+      "residue_trace": 0.015421318065754024,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -12.138880917075273,
+      "residue_trace": 0.011605785815407013,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -10.21498299286306,
+      "residue_trace": 0.029859000838269274,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -9.187194285426536,
+      "residue_trace": 0.05177369382481789,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -8.157372977979122,
+      "residue_trace": 0.02206891323862159,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -7.981286801461472,
+      "residue_trace": 0.07593513196617868,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -7.067528278818845,
+      "residue_trace": 0.01815757144244285,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -6.272692498087608,
+      "residue_trace": 0.009515391254070912,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -6.207578348687257,
+      "residue_trace": 0.06631688160454305,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -5.292641102696461,
+      "residue_trace": 0.05023769122850332,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -5.114974757779194,
+      "residue_trace": 0.0724666185807511,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -4.858566706807419,
+      "residue_trace": 0.017643567256809822,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -4.510944120265339,
+      "residue_trace": 0.13227900397320175,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -3.9217794738103464,
+      "residue_trace": 0.018563916645182657,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -3.732191354748938,
+      "residue_trace": 0.004703788808297851,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -3.3751353280423437,
+      "residue_trace": 0.010840697831120011,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -3.1268187010730664,
+      "residue_trace": 0.04990910232745227,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -2.6377601133381035,
+      "residue_trace": 0.02852425049646163,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -2.472170756299544,
+      "residue_trace": 0.009422819993012647,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -2.040024502801785,
+      "residue_trace": 0.008547709721662002,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": -9.889865106376222e-16,
+      "residue_trace": 1.5924142901748686,
+      "residue_rank": 3,
+      "positive": true
+    },
+    {
+      "eigenvalue": 2.040024502801778,
+      "residue_trace": 0.008547709721662262,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 2.4721707562995743,
+      "residue_trace": 0.009422819993012987,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 2.6377601133381106,
+      "residue_trace": 0.028524250496462008,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 3.12681870107307,
+      "residue_trace": 0.049909102327451896,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 3.3751353280423597,
+      "residue_trace": 0.01084069783112045,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 3.732191354748929,
+      "residue_trace": 0.004703788808298093,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 3.921779473810359,
+      "residue_trace": 0.018563916645181394,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 4.510944120265341,
+      "residue_trace": 0.1322790039732026,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 4.858566706807419,
+      "residue_trace": 0.017643567256809933,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 5.114974757779192,
+      "residue_trace": 0.07246661858075243,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 5.29264110269647,
+      "residue_trace": 0.05023769122850366,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 6.207578348687246,
+      "residue_trace": 0.06631688160454118,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 6.272692498087604,
+      "residue_trace": 0.009515391254071984,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 7.067528278818855,
+      "residue_trace": 0.01815757144244322,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 7.98128680146147,
+      "residue_trace": 0.0759351319661784,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 8.157372977979122,
+      "residue_trace": 0.022068913238628064,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 9.187194285426543,
+      "residue_trace": 0.05177369382481615,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 10.214982992863042,
+      "residue_trace": 0.029859000838269065,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 12.138880917075266,
+      "residue_trace": 0.011605785815407046,
+      "residue_rank": 1,
+      "positive": true
+    },
+    {
+      "eigenvalue": 17.99956315897653,
+      "residue_trace": 0.015421318065754148,
+      "residue_rank": 1,
+      "positive": true
+    }
+  ],
+  "active_spectral_line_count_numeric": 41,
+  "positive_weight_lines_numeric": 20,
+  "spectral_sum_defect": 3.4873208210727466e-15,
+  "second_moment_defect": 2.3269935594277156e-13,
+  "open_clock": {
+    "steps": 8,
+    "step_size": 0.1,
+    "history_isometry_defect": 7.16968929307791e-15,
+    "adjacent_constraint_defect": 1.0542611721858651e-14,
+    "physical_clock_derived": false
+  },
+  "status": "PASS"
+}

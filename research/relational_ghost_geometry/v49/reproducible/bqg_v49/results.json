@@ -1,0 +1,509 @@
+{
+  "scope": "Exact finite aligned all-half Q4 shape and exchange candidate; not full graph-changing physical constraint.",
+  "shape": {
+    "identity": "M_shape=48 I-3 T/2",
+    "star_exchange_spectrum": {
+      "0": 12,
+      "-2": 2,
+      "2": 2,
+      "-sqrt(6)": 2,
+      "sqrt(6)": 2,
+      "-sqrt(2)": 6,
+      "sqrt(2)": 6
+    },
+    "analytic_lower_bound": "48-12*sqrt(6)",
+    "analytic_lower_bound_numeric": 18.606123086601862,
+    "code_and_joint_kernel_shape_energy": 48,
+    "numeric_ground_energy_balanced": 21.0006552615352,
+    "numeric_ground_gap_invariant": 8.791023362851899,
+    "numeric_top_T_eigenvalue": 17.99956315897653,
+    "full_balanced_top_T_eigenvalue": 17.999563158976517,
+    "full_balanced_top_T_gap": 5.860682241901243,
+    "ground_overlap_code": 0.015421318065754147
+  },
+  "local_dynamics": {
+    "1": {
+      "initial": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "first_nonscalar_order": 4,
+      "second_derivative": [
+        [
+          "-2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-2"
+        ]
+      ],
+      "fourth_derivative": [
+        [
+          "144",
+          "96",
+          "0"
+        ],
+        [
+          "96",
+          "256",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "128"
+        ]
+      ]
+    },
+    "2": {
+      "initial": [
+        [
+          "-1/6",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1/6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1/6"
+        ]
+      ],
+      "first_nonscalar_order": 2,
+      "second_derivative": [
+        [
+          "8/3",
+          "4/3",
+          "4/3"
+        ],
+        [
+          "4/3",
+          "4",
+          "0"
+        ],
+        [
+          "4/3",
+          "0",
+          "4"
+        ]
+      ],
+      "fourth_derivative": [
+        [
+          "-608/3",
+          "-544/3",
+          "-96"
+        ],
+        [
+          "-544/3",
+          "-1168/3",
+          "-16"
+        ],
+        [
+          "-96",
+          "-16",
+          "-752/3"
+        ]
+      ]
+    },
+    "3": {
+      "initial": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "first_nonscalar_order": 2,
+      "second_derivative": [
+        [
+          "-2",
+          "-2",
+          "-2"
+        ],
+        [
+          "-2",
+          "-4",
+          "0"
+        ],
+        [
+          "-2",
+          "0",
+          "-4"
+        ]
+      ],
+      "fourth_derivative": [
+        [
+          "208",
+          "224",
+          "192"
+        ],
+        [
+          "224",
+          "400",
+          "48"
+        ],
+        [
+          "192",
+          "48",
+          "272"
+        ]
+      ]
+    },
+    "4": {
+      "initial": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "first_nonscalar_order": 4,
+      "second_derivative": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "fourth_derivative": [
+        [
+          "-192",
+          "-192",
+          "-192"
+        ],
+        [
+          "-192",
+          "-288",
+          "-96"
+        ],
+        [
+          "-192",
+          "-96",
+          "-96"
+        ]
+      ]
+    }
+  },
+  "staggered_metric": {
+    "t_squared_coefficient": [
+      [
+        "4",
+        "2",
+        "2"
+      ],
+      [
+        "2",
+        "6",
+        "0"
+      ],
+      [
+        "2",
+        "0",
+        "6"
+      ]
+    ],
+    "eigenvalues": {
+      "8": 1,
+      "6": 1,
+      "2": 1
+    },
+    "positive_definite": true
+  },
+  "walsh_metric_derivatives": {
+    "0": {
+      "initial": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "second_derivative": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "1": {
+      "initial": [
+        [
+          "1/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/4"
+        ]
+      ],
+      "second_derivative": [
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    "2": {
+      "initial": [
+        [
+          "1/3",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/3"
+        ]
+      ],
+      "second_derivative": [
+        [
+          "-4/3",
+          "-2/3",
+          "-2/3"
+        ],
+        [
+          "-2/3",
+          "-2",
+          "0"
+        ],
+        [
+          "-2/3",
+          "0",
+          "-2"
+        ]
+      ]
+    },
+    "3": {
+      "initial": [
+        [
+          "1/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/4"
+        ]
+      ],
+      "second_derivative": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "-1",
+          "-1",
+          "0"
+        ],
+        [
+          "-1",
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    "4": {
+      "initial": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "second_derivative": [
+        [
+          "8",
+          "4",
+          "4"
+        ],
+        [
+          "4",
+          "12",
+          "0"
+        ],
+        [
+          "4",
+          "0",
+          "12"
+        ]
+      ]
+    }
+  },
+  "numerical_time_scan": {
+    "0.0": {
+      "nearest_ZZ_spectral_diameter": 7.777242036361088e-29,
+      "staggered_bures_min": 4.04736954175599e-29,
+      "staggered_bures_max": 3.035568052730173e-28,
+      "exchange_compression_norm": 7.288768486126471e-14
+    },
+    "0.001": {
+      "nearest_ZZ_spectral_diameter": 9.261557176820935e-12,
+      "staggered_bures_min": 1.999992888901424e-06,
+      "staggered_bures_max": 7.999929778286576e-06,
+      "exchange_compression_norm": 7.317557356680705e-14
+    },
+    "0.01": {
+      "nearest_ZZ_spectral_diameter": 9.254419751319575e-08,
+      "staggered_bures_min": 0.000199928901422526,
+      "staggered_bures_max": 0.000799298286235636,
+      "exchange_compression_norm": 7.294308108244299e-14
+    },
+    "0.05": {
+      "nearest_ZZ_spectral_diameter": 5.67709390244882e-05,
+      "staggered_bures_min": 0.004955750280625661,
+      "staggered_bures_max": 0.019568962699713553,
+      "exchange_compression_norm": 7.34650318740867e-14
+    },
+    "0.1": {
+      "nearest_ZZ_spectral_diameter": 0.0008572108950352323,
+      "staggered_bures_min": 0.019301134685301695,
+      "staggered_bures_max": 0.07346213709496575,
+      "exchange_compression_norm": 7.478616617869392e-14
+    },
+    "0.2": {
+      "nearest_ZZ_spectral_diameter": 0.010933938286496147,
+      "staggered_bures_min": 0.06935626360078548,
+      "staggered_bures_max": 0.23430443049327032,
+      "exchange_compression_norm": 7.710149083514469e-14
+    },
+    "0.5": {
+      "nearest_ZZ_spectral_diameter": 0.10043778325884598,
+      "staggered_bures_min": 0.18919627929392524,
+      "staggered_bures_max": 0.4225031249115837,
+      "exchange_compression_norm": 7.335502812033207e-14
+    },
+    "1.0": {
+      "nearest_ZZ_spectral_diameter": 0.11116848243882797,
+      "staggered_bures_min": 0.14341445410732492,
+      "staggered_bures_max": 0.4055099421563665,
+      "exchange_compression_norm": 7.278286295294075e-14
+    }
+  },
+  "joint_kernel": {
+    "dimension": 3,
+    "shape_energy": 48,
+    "nearest_ZZ_spectrum": {
+      "1917/24452 - sqrt(4701873)/24452": 1,
+      "1917/24452 + sqrt(4701873)/24452": 1,
+      "0": 1
+    }
+  },
+  "status": "PASS"
+}

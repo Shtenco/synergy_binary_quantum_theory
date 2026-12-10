@@ -1,0 +1,62 @@
+{
+  "scope": "Historical exchange T, external open clock, not physical time or physical particle spectrum",
+  "cyclic_dimension": 43,
+  "krylov_ranks": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    41,
+    43,
+    43
+  ],
+  "exact_cyclic_characteristic_polynomial": "lambda**3*(lambda**40 - 1084*lambda**38 + 506576*lambda**36 - 137811776*lambda**34 + 24704780544*lambda**32 - 3120598437888*lambda**30 + 289356868984832*lambda**28 - 20225027466919936*lambda**26 + 1084440600201527296*lambda**24 - 45109336402653872128*lambda**22 + 1465130487842537996288*lambda**20 - 37246767490838258778112*lambda**18 + 740145192752271927017472*lambda**16 - 11435789759261909712896000*lambda**14 + 136037595740451448033378304*lambda**12 - 1226496667786382392028037120*lambda**10 + 8181233942361832149871493120*lambda**8 - 38890848721207171526881705984*lambda**6 + 123856992909083472183227842560*lambda**4 - 235422397947777471205399855104*lambda**2 + 200640989075730043049657499648)",
+  "exact_gcd_characteristic_derivative": "lambda**2",
+  "exact_distinct_spectral_values": 41,
+  "zero_residue_gram": [
+    [
+      "528296086787/928151023981",
+      "-263412756203/1856302047962",
+      "-95663573815/1856302047962"
+    ],
+    [
+      "-263412756203/1856302047962",
+      "27393927448029/59401665534784",
+      "2336511268593/59401665534784"
+    ],
+    [
+      "-95663573815/1856302047962",
+      "2336511268593/59401665534784",
+      "33387184055381/59401665534784"
+    ]
+  ],
+  "zero_residue_trace": "47296030528889/29700832767392",
+  "nonzero_residue_trace": "41806467773287/29700832767392",
+  "zero_residue_eigenvalues_numeric": [
+    0.3632907150678046,
+    0.5312342948745621,
+    0.6978892802325016
+  ],
+  "sign_anticommutation_exact": true,
+  "active_spectral_line_count_numeric": 41,
+  "positive_weight_lines_numeric": 20,
+  "spectral_sum_defect": 3.4873208210727466e-15,
+  "second_moment_defect": 2.3269935594277156e-13,
+  "open_clock": {
+    "steps": 8,
+    "step_size": 0.1,
+    "history_isometry_defect": 7.16968929307791e-15,
+    "adjacent_constraint_defect": 1.0542611721858651e-14,
+    "physical_clock_derived": false
+  },
+  "status": "PASS"
+}

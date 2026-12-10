@@ -1,0 +1,47 @@
+{
+  "scope": "Exact V48 diagnostic common kernel; anchor-preserving dressing benchmark, not physical Hamiltonian",
+  "G": [
+    [
+      "2376/6113",
+      "-1082/6113",
+      "-410/6113"
+    ],
+    [
+      "-1082/6113",
+      "997/6113",
+      "197/6113"
+    ],
+    [
+      "-410/6113",
+      "197/6113",
+      "1069/6113"
+    ]
+  ],
+  "correction_gram": [
+    [
+      "17/4",
+      "11/2",
+      "1"
+    ],
+    [
+      "11/2",
+      "89/8",
+      "-1/8"
+    ],
+    [
+      "1",
+      "-1/8",
+      "41/8"
+    ]
+  ],
+  "correction_gram_eigenvalues_numeric": [
+    0.9895824042395264,
+    5.321388250951234,
+    14.189029344809239
+  ],
+  "mean_original_weight_in_normalized_projected_code": 0.2422160423141938,
+  "anchor_rank": 3,
+  "all_three_anchor_directions_admit_dressing": true,
+  "all_two_site_protection_restored": false,
+  "status": "PASS"
+}
