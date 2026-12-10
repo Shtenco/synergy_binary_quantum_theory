@@ -1,0 +1,8 @@
+rank 18 18 intersection 0 anchor spectrum [0.36108439 0.37173096 0.48121435]
+T injective 18
+T fixed-anchor Schur [ 6.59814504 15.92104673 48.95845806]
+ZZ 1 projected code [-0.0520313  -0.03273349  0.03084727] nonscalar True
+ZZ 3 projected code [-0.10918487 -0.10274661 -0.07681214] nonscalar True
+ZZ 7 projected code [-0.11947505 -0.09132432 -0.02373587] nonscalar True
+ZZ 15 projected code [-0.15424955 -0.02130657  0.06182888] nonscalar True
+shape range 21.0385927132187 50.53424116423029 conditional H fixed-anchor residual lower 1.5060358561478409

@@ -1,0 +1,6 @@
+{
+  "degree12_orbit_covariance_checks": 26,
+  "all_checks_pass": true,
+  "five_hit_projector_rank": 10,
+  "five_hit_casimir_projector_exact_match": true
+}

@@ -1,0 +1,29 @@
+edge hits 1 multiplicity 1 denominator 1 projector trace 2
+edge hits 3 multiplicity 2 denominator 3 projector trace 4
+edge hits 5 multiplicity 5 denominator 6 projector trace 10
+orbit 1 size 24 hits {5: 4, 1: 28} method int64 anchors ['480', '480', '480'] seconds 0.22
+orbit 2 size 48 hits {5: 4, 1: 28} method int64 anchors ['192', '512/3', '640/3'] seconds 0.41
+orbit 3 size 24 hits {3: 8, 1: 24} method int64 anchors ['384', '384', '384'] seconds 0.51
+orbit 4 size 12 hits {3: 8, 1: 24} method int64 anchors ['384', '384', '384'] seconds 0.58
+orbit 5 size 192 hits {5: 1, 3: 6, 1: 25} method int64 anchors ['192', '1600/9', '1856/9'] seconds 0.68
+orbit 6 size 96 hits {5: 1, 3: 6, 1: 25} method int64 anchors ['24', '0', '64'] seconds 0.77
+orbit 7 size 192 hits {3: 8, 1: 24} method int64 anchors ['192', '1600/9', '1856/9'] seconds 0.84
+orbit 8 size 48 hits {3: 8, 1: 24} method int64 anchors ['384', '384', '384'] seconds 0.92
+orbit 9 size 96 hits {5: 2, 3: 4, 1: 26} method int64 anchors ['24', '0', '64'] seconds 1.02
+orbit 10 size 192 hits {5: 1, 3: 6, 1: 25} method int64 anchors ['32', '0', '32'] seconds 1.1
+orbit 11 size 48 hits {3: 8, 1: 24} method int64 anchors ['24', '0', '64'] seconds 1.17
+orbit 12 size 48 hits {5: 2, 3: 4, 1: 26} method int64 anchors ['32', '0', '32'] seconds 1.27
+orbit 13 size 48 hits {3: 8, 1: 24} method int64 anchors ['2624/27', '2240/27', '3008/27'] seconds 1.36
+orbit 14 size 48 hits {3: 8, 1: 24} method int64 anchors ['160/9', '0', '160/9'] seconds 1.44
+orbit 15 size 96 hits {3: 8, 1: 24} method int64 anchors ['40/3', '0', '320/9'] seconds 1.5
+orbit 16 size 192 hits {3: 8, 1: 24} method int64 anchors ['152/9', '-32/27', '176/9'] seconds 1.59
+orbit 17 size 48 hits {3: 8, 1: 24} method int64 anchors ['488/27', '128/27', '1088/27'] seconds 1.66
+orbit 18 size 24 hits {3: 8, 1: 24} method int64 anchors ['2624/27', '2240/27', '3008/27'] seconds 1.73
+orbit 19 size 96 hits {5: 1, 3: 6, 1: 25} method int64 anchors ['96', '2240/27', '3008/27'] seconds 1.83
+orbit 20 size 96 hits {3: 8, 1: 24} method int64 anchors ['96', '6656/81', '8960/81'] seconds 1.89
+orbit 21 size 192 hits {3: 8, 1: 24} method int64 anchors ['368/27', '-32/27', '880/27'] seconds 1.97
+orbit 22 size 96 hits {3: 8, 1: 24} method int64 anchors ['2624/27', '6592/81', '8896/81'] seconds 2.05
+orbit 23 size 96 hits {3: 8, 1: 24} method int64 anchors ['464/27', '-40/27', '440/27'] seconds 2.11
+orbit 24 size 4 hits {3: 8, 1: 24} method int64 anchors ['0', '0', '24'] seconds 2.18
+orbit 25 size 32 hits {3: 8, 1: 24} method int64 anchors ['20/3', '-8/3', '20/3'] seconds 2.27
+orbit 26 size 8 hits {3: 8, 1: 24} method int64 anchors ['16/3', '-8/3', '16/3'] seconds 2.34

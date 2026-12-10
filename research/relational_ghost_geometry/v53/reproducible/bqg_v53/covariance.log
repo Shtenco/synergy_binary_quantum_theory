@@ -1,0 +1,4 @@
+edge hits 1 multiplicity 1 denominator 1 projector trace 2
+edge hits 3 multiplicity 2 denominator 3 projector trace 4
+edge hits 5 multiplicity 5 denominator 6 projector trace 10
+{'degree12_orbit_covariance_checks': 26, 'all_checks_pass': True, 'five_hit_projector_rank': 10, 'five_hit_casimir_projector_exact_match': True}
