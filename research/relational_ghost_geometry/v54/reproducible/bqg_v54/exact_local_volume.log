@@ -1,0 +1,90 @@
+[
+  {
+    "spins2": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(16*x**2 - 3)/16"
+  },
+  {
+    "spins2": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "gauss_dimension": 2,
+    "Q_rank": 2,
+    "characteristic_polynomial": "(2*x**2 - 1)/2"
+  },
+  {
+    "spins2": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "gauss_dimension": 3,
+    "Q_rank": 2,
+    "characteristic_polynomial": "x*(x**2 - 3)"
+  }
+]

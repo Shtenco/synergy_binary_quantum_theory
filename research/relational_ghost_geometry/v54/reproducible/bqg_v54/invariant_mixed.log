@@ -1,0 +1,119 @@
+{
+  "scope": "Exact invariant dimensions on minimal nonzero spin parity orbits (fixed Q4); not physical kernel. Positive-volume rank uses spin-1 local zero line trivial under S4.",
+  "all_half_control": {
+    "stabilizer_order": 384,
+    "orbit_size": 1,
+    "invariant_dimension": 243,
+    "positive_volume_invariant_dimension": 243,
+    "character_sum": 93312,
+    "positive_volume_character_sum": 93312,
+    "trace_histogram": {
+      "65536": 1,
+      "256": 51,
+      "0": 60,
+      "16": 116,
+      "4": 144,
+      "1024": 12
+    },
+    "positive_trace_histogram": {
+      "65536": 1,
+      "256": 51,
+      "0": 60,
+      "16": 116,
+      "4": 144,
+      "1024": 12
+    }
+  },
+  "orbits": [
+    {
+      "representative": 32636927,
+      "odd_edges": 22,
+      "stabilizer_order": 12,
+      "orbit_size": 32,
+      "invariant_dimension": 12416,
+      "positive_volume_invariant_dimension": 5550,
+      "character_sum": 148992,
+      "positive_volume_character_sum": 66600,
+      "trace_histogram": {
+        "147456": 1,
+        "384": 4,
+        "0": 7
+      },
+      "positive_trace_histogram": {
+        "65536": 1,
+        "256": 4,
+        "0": 3,
+        "16": 2,
+        "4": 2
+      }
+    },
+    {
+      "representative": 268435455,
+      "odd_edges": 28,
+      "stabilizer_order": 16,
+      "orbit_size": 24,
+      "invariant_dimension": 4324,
+      "positive_volume_invariant_dimension": 4324,
+      "character_sum": 69184,
+      "positive_volume_character_sum": 69184,
+      "trace_histogram": {
+        "65536": 1,
+        "256": 6,
+        "0": 3,
+        "16": 4,
+        "1024": 2
+      },
+      "positive_trace_histogram": {
+        "65536": 1,
+        "256": 6,
+        "0": 3,
+        "16": 4,
+        "1024": 2
+      }
+    },
+    {
+      "representative": 519028723,
+      "odd_edges": 24,
+      "stabilizer_order": 2,
+      "orbit_size": 192,
+      "invariant_dimension": 33280,
+      "positive_volume_invariant_dimension": 33280,
+      "character_sum": 66560,
+      "positive_volume_character_sum": 66560,
+      "trace_histogram": {
+        "65536": 1,
+        "1024": 1
+      },
+      "positive_trace_histogram": {
+        "65536": 1,
+        "1024": 1
+      }
+    },
+    {
+      "representative": 986710015,
+      "odd_edges": 26,
+      "stabilizer_order": 12,
+      "orbit_size": 32,
+      "invariant_dimension": 5550,
+      "positive_volume_invariant_dimension": 5550,
+      "character_sum": 66600,
+      "positive_volume_character_sum": 66600,
+      "trace_histogram": {
+        "65536": 1,
+        "256": 4,
+        "0": 3,
+        "4": 2,
+        "16": 2
+      },
+      "positive_trace_histogram": {
+        "65536": 1,
+        "256": 4,
+        "0": 3,
+        "4": 2,
+        "16": 2
+      }
+    }
+  ],
+  "total_invariant_dimension": 55570,
+  "total_positive_volume_invariant_dimension": 48704
+}

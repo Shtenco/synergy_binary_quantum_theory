@@ -1,0 +1,123 @@
+{
+  "scope": "Independent tensor-network sign check and numerical local symmetric volume on minimal nonzero mixed spin assignments; no B matrix or physical kernel",
+  "direct_network_checks": 30,
+  "max_error": 1.3303932809545076e-15,
+  "local_quartets": [
+    {
+      "spins2": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.6580370064762462,
+        0.6580370064762466
+      ]
+    },
+    {
+      "spins2": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.8408964152537151,
+        0.8408964152537163
+      ]
+    },
+    {
+      "spins2": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.8408964152537135,
+        0.8408964152537142
+      ]
+    },
+    {
+      "spins2": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.8408964152537145,
+        0.8408964152537155
+      ]
+    },
+    {
+      "spins2": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.8408964152537143,
+        0.8408964152537152
+      ]
+    },
+    {
+      "spins2": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.8408964152537146,
+        0.8408964152537154
+      ]
+    },
+    {
+      "spins2": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "gauss_dimension": 2,
+      "volume_rank": 2,
+      "eigenvalues": [
+        0.840896415253715,
+        0.840896415253716
+      ]
+    },
+    {
+      "spins2": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "gauss_dimension": 3,
+      "volume_rank": 2,
+      "eigenvalues": [
+        -5.551115123125783e-17,
+        1.3160740129524917,
+        1.3160740129524955
+      ]
+    }
+  ],
+  "total_unreduced_minimal_nonzero_gauss_dimension": 20971520,
+  "positive_volume_product_rank_per_sector": 65536,
+  "total_positive_volume_rank": 18350080
+}
