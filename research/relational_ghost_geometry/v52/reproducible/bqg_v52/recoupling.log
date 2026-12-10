@@ -1,0 +1,1 @@
+{'scope': 'Exact local SU2 checks; no physical Hamiltonian', 'spin_half_isotypic_rank': 4, 'casimir_projector_identity': True, 'fundamental_recoupling_tests': 4, 'plaquette_trace_identity': True, 'trace_example': '8/9'}

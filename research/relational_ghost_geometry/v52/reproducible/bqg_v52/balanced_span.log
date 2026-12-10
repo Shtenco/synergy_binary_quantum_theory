@@ -1,0 +1,10 @@
+degree 8 orbit 3 anchor coefficients ['96', '96', '96'] elapsed 0.09955424400004631
+degree 10 orbit 24 anchor coefficients ['192', '192', '192'] elapsed 0.38186175300006653
+degree 10 orbit 48 anchor coefficients ['96', '800/9', '928/9'] elapsed 0.8713854520001405
+degree 10 orbit 24 anchor coefficients ['12', '0', '32'] elapsed 1.486559567000313
+degree 10 orbit 24 anchor coefficients ['16', '0', '16'] elapsed 2.094564375000118
+{'scope': 'Projection of complete <=10 square trace span onto 72 balanced invariant directions. Not full all-half state or physical H kernel.', 'balanced_orbits': 72, 'anchor_indices': [28, 56, 19], 'projected_span_rank': 4, 'exact_intersection_dim_with_qutrit': 0, 'anchor_projection_rank': 3, 'anchor_overlap_eigenvalues': [0.03349148360001315, 0.05057763855024049, 0.16575809735903607], 'mean_anchor_weight': 0.08327573983642987, 'min_fixed_anchor_norm_sq_eigenvalues': [6.0328877800399505, 19.771583424296605, 29.858336881785917]}
+ZZ pair 1 spectrum [-0.2896215792673477, -0.19939967505576187, -0.022508718199475093, 0.052449896408255516] squarefree True
+ZZ pair 3 spectrum [-0.0967387836685912, -0.08224452327383384, 0.0249610168409047, 0.0415545160629995] squarefree True
+ZZ pair 7 spectrum [-0.16063523896293067, -0.08980505893069538, -0.055435517725375485, -0.002704094070358813] squarefree True
+ZZ pair 15 spectrum [-0.13594977365209165, -0.07750619232715701, -0.042100315205039616, 0.0010028686304123134] squarefree True
