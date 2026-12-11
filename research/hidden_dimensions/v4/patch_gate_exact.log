@@ -1,0 +1,171 @@
+{
+  "scope": "Exact obstruction for a two-complementary-square carrier of anchor grade.\nOther 24 edge spins frozen to 1. No B contribution to opposite grade output.\nZero competing E blocks follow from exchanging two spin-zero passive legs.\n",
+  "bits": 112,
+  "anchor_block_shape": [
+    1,
+    16
+  ],
+  "allowed_column": 8,
+  "entry_lower_exact": "2381176587607408191042190334805/10141204801825835211973625643008",
+  "entry_upper_exact": "9524706350429632764168761339235/40564819207303340847894502572032",
+  "entry_abs_interval": [
+    0.23480213979888248,
+    0.23480213979888248
+  ],
+  "logical_residual_lower_exact": "2381176587607408191042190334805/40564819207303340847894502572032",
+  "logical_residual_lower": 0.05870053494972062,
+  "logical_residual_upper": 0.05870053494972062,
+  "logical_gram_lower_exact": "5670001941369660895892318219415860411954958799860957994388025/1645504557321206042154969182557350504982735865633579863348609024",
+  "unique_complements": 288,
+  "valid_nonuniform_competing_preimages": 8,
+  "nonuniform_preimages": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "uniform_zero_interval_regressions": [
+    {
+      "input_uniform": 0,
+      "shape": [
+        8,
+        1
+      ],
+      "zero_intervals": 8,
+      "entry_radius": 4.930380657631324e-32
+    },
+    {
+      "input_uniform": 2,
+      "shape": [
+        8,
+        8
+      ],
+      "zero_intervals": 64,
+      "entry_radius": 9.860761315262648e-32
+    }
+  ],
+  "root": 0,
+  "target": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "anchor": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "allowed_squares": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "volume_spectral_types": 9
+}
