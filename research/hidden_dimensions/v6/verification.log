@@ -1,0 +1,276 @@
+{
+  "scope": "Exact integer combinatorics for the frozen BQG V46 code.\nNo high-spin amplitudes or physical constraints are evaluated here.\nThe stable-mask classification is exhaustive, not a probability model.\n",
+  "orbit_sizes": [
+    96,
+    96,
+    96
+  ],
+  "q1": {
+    "groups": 288,
+    "multiplicities": {
+      "1": 288
+    },
+    "pairs": 0,
+    "logical_pairs": {},
+    "flip_masks": {}
+  },
+  "q2": {
+    "groups": 288,
+    "multiplicities": {
+      "1": 288
+    },
+    "pairs": 0,
+    "logical_pairs": {},
+    "flip_masks": {}
+  },
+  "union": {
+    "groups": 272,
+    "multiplicities": {
+      "1": 256,
+      "2": 16
+    },
+    "pairs": 16,
+    "logical_pairs": {
+      "(1, 1)": 8,
+      "(2, 2)": 8
+    },
+    "flip_masks": {
+      "4382": 16
+    }
+  },
+  "stable_mask_count": 12870,
+  "min_union_rank": 25,
+  "union_rank_histogram": {
+    "25": 4410,
+    "29": 1764,
+    "32": 2450,
+    "34": 3136,
+    "37": 252,
+    "40": 784,
+    "49": 9,
+    "50": 64,
+    "64": 1
+  },
+  "min_gram_lower_bound": "125/768",
+  "max_anchor_squared_cost": "768/125",
+  "balanced_mask_count": 12850,
+  "unbalanced_exception_count": 20,
+  "balanced_histogram": {
+    "(0, 0)": 20,
+    "(2, 4)": 632,
+    "(4, 8)": 2768,
+    "(4, 16)": 1680,
+    "(6, 20)": 6456,
+    "(6, 36)": 409,
+    "(8, 32)": 648,
+    "(8, 40)": 256,
+    "(8, 64)": 1
+  },
+  "unbalanced_exceptions": [
+    [
+      0,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    [
+      0,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      15
+    ],
+    [
+      0,
+      3,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15
+    ],
+    [
+      0,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+    ],
+    [
+      0,
+      3,
+      5,
+      6,
+      8,
+      11,
+      13,
+      14
+    ],
+    [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      0,
+      3,
+      5,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      0,
+      3,
+      6,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      0,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      13,
+      14
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      4,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      1,
+      4,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15
+    ],
+    [
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      15
+    ]
+  ],
+  "conditions": [
+    "same root coupling labels after complementary-square transport",
+    "arbitrary product of real local coupling bases",
+    "no certification of actual stable-channel set or its asymptotic decay"
+  ]
+}
