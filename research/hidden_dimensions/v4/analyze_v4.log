@@ -1,0 +1,32 @@
+{
+  "ray_fit_scope": "empirical finite-spin extrapolation, not analytic proof",
+  "n_equals_m_over_2": true,
+  "m": [
+    40,
+    48,
+    64,
+    96,
+    128
+  ],
+  "logical_residual_squared_eigenvalues": [
+    0.0034457528033834243,
+    0.0034457528033834243,
+    0.003445752803383425
+  ],
+  "all_16_B_maps_cost": [
+    0.17376677141365854,
+    0.17444848488109213,
+    0.17444848488109221
+  ],
+  "single_full_rank_B_map_cost": [
+    0.3660482522891853,
+    0.36604825228918547,
+    0.3665369682468476
+  ],
+  "repair_residual": 4.931445832932998e-17,
+  "single_repair_residual": 5.494467737526293e-17,
+  "single_map_sigma_min": 0.07375836791853099,
+  "target_spectator_dimension": 512,
+  "target_full_dimension": 4096,
+  "max_anchor_local_basis_diagonal_weight_defect": 6.106226635438361e-16
+}

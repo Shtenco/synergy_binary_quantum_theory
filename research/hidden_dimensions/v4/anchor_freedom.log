@@ -1,0 +1,33 @@
+{
+  "scope": "Exact minimum-cost repair of one lowering row within the all-half space.\nW^*F=I, not F restricted to original code. Test local Pauli compressions numerically.\n",
+  "exact_total_cost": "16/15",
+  "exact_correction_cost": "1/15",
+  "exact_anchor_weight": "15/16",
+  "anchor_error": 1.6872497165381063e-14,
+  "row_projection_error": 0.0,
+  "max_single_node_nonscalar": [
+    0,
+    "Z",
+    1.3881529911807199e-16,
+    [
+      0.06666666666666732,
+      0.06666666666666748,
+      0.0666666666666676
+    ]
+  ],
+  "two_node_checks": 1080,
+  "two_node_nonscalar_count": 56,
+  "max_two_node_nonscalar": [
+    [
+      13,
+      14
+    ],
+    "ZZ",
+    0.04074074074074123,
+    [
+      -0.05555555555555636,
+      -0.022222222222222556,
+      0.02222222222222239
+    ]
+  ]
+}
