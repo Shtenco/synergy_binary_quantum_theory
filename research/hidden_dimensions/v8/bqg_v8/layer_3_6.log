@@ -1,0 +1,4 @@
+3 targets (0, 2, 0, 0) (2, 2, 0, 0) shape (12, 21) gram lower 0.05580999999999997 cost bound 1.8657659182942485e-60 defect 9.010061976801828e-15
+4 targets (0, 2, 0, 2) (2, 2, 0, 2) shape (20, 34) gram lower 0.0030499999999999685 cost bound 0.003971195005677269 defect 8.848437175853282e-15
+5 targets (0, 2, 2, 0) (2, 2, 2, 0) shape (12, 21) gram lower 0.05580999999999997 cost bound 0.21952276515213914 defect 9.010061976801828e-15
+certified groups 6 cost bound sum 0.22746515516349367

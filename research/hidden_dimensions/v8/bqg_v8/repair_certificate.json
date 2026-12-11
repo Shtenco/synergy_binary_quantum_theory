@@ -1,0 +1,622 @@
+{
+  "scope": "Exact dyadic certificates for an omitted E output and isolated repair.\nUses the original V58 interval library and H_E=-2E/3; fixed Q4 only.\n",
+  "omitted_output_pattern": [
+    0,
+    2,
+    2,
+    0
+  ],
+  "omitted_output_spins": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "omitted_matrix_shape": [
+    2,
+    16
+  ],
+  "nonzero_all_triplet_entry_row": 1,
+  "abs_entry_interval": [
+    "17959958531198309283203077709307/162259276829213363391578010288128",
+    "17959958531198309283203077709347/162259276829213363391578010288128"
+  ],
+  "abs_entry_interval_decimal": [
+    0.11068679019260103,
+    0.11068679019260103
+  ],
+  "repair_square_axes": [
+    0,
+    2
+  ],
+  "repair_blocks": [
+    {
+      "square_spins": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "input_spins": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        1
+      ],
+      "entry_radius_units": 336
+    },
+    {
+      "square_spins": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "input_spins": [
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        1
+      ],
+      "entry_radius_units": 512
+    },
+    {
+      "square_spins": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "input_spins": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        1
+      ],
+      "entry_radius_units": 240
+    },
+    {
+      "square_spins": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "input_spins": [
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        2
+      ],
+      "entry_radius_units": 512
+    },
+    {
+      "square_spins": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "input_spins": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        2
+      ],
+      "entry_radius_units": 352
+    },
+    {
+      "square_spins": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "input_spins": [
+        1,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        2
+      ],
+      "entry_radius_units": 512
+    },
+    {
+      "square_spins": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "input_spins": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        4
+      ],
+      "entry_radius_units": 368
+    },
+    {
+      "square_spins": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "input_spins": [
+        1,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "matrix_shape": [
+        4,
+        8
+      ],
+      "entry_radius_units": 784
+    }
+  ],
+  "support_comparisons": 256,
+  "full_stack_shape": [
+    4,
+    21
+  ],
+  "numerical_gram_eigenvalues": [
+    0.1182400518994596,
+    0.11824005189945966,
+    0.11824005189945966,
+    0.11824005189945966
+  ],
+  "certified_gram_min_lower": "14278816360970775366087379506955789/129807421463370690713262408230502400",
+  "certified_gram_min_lower_decimal": 0.11,
+  "right_inverse_defect_upper": "2355450991475025897/5192296858534827628530496329220096",
+  "right_inverse_defect_upper_decimal": 4.536433597018356e-16,
+  "correction_norm_squared_over_anchor_norm_squared_upper": "32256011044236293096631854759468970065742301249243562461116682925/289608802088532250998905279683157510804020100892120062147505946624",
+  "correction_norm_squared_over_anchor_norm_squared_upper_decimal": 0.11137786839218981,
+  "spectral_polynomials": [
+    {
+      "spins": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "dimension": 16,
+      "annihilating_polynomial": "x**2 - 3*x/16",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/16",
+          "3/16"
+        ]
+      ],
+      "entry_radius_units": 1
+    },
+    {
+      "spins": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "dimension": 8,
+      "annihilating_polynomial": "x**2 - 3*x/256",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/256",
+          "3/256"
+        ]
+      ],
+      "entry_radius_units": 1
+    },
+    {
+      "spins": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "dimension": 24,
+      "annihilating_polynomial": "x**3 - 39*x**2/128 + 225*x/65536",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/256",
+          "3/256"
+        ],
+        [
+          "75/256",
+          "75/256"
+        ]
+      ],
+      "entry_radius_units": 25
+    },
+    {
+      "spins": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "dimension": 4,
+      "annihilating_polynomial": "x",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "entry_radius_units": 0
+    },
+    {
+      "spins": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "dimension": 2,
+      "annihilating_polynomial": "x",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "entry_radius_units": 0
+    },
+    {
+      "spins": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "dimension": 6,
+      "annihilating_polynomial": "x",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "entry_radius_units": 0
+    },
+    {
+      "spins": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "dimension": 12,
+      "annihilating_polynomial": "x**2 - x/32",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/32",
+          "1/32"
+        ]
+      ],
+      "entry_radius_units": 2
+    },
+    {
+      "spins": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "dimension": 18,
+      "annihilating_polynomial": "x**3 - 7*x**2/64 + 5*x/2048",
+      "root_intervals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/32",
+          "1/32"
+        ],
+        [
+          "5/64",
+          "5/64"
+        ]
+      ],
+      "entry_radius_units": 9
+    }
+  ],
+  "all_selected_uniform_rows_unchanged_by_support": true
+}
