@@ -1,0 +1,251 @@
+{
+  "scope": "V7 verification of exact scalar tail exponents and all-n stable upper blocks.\nRequires Python 3.10+, sympy, numpy, scipy. No fitted Hamiltonian parameters.\nScope: frozen V4 E_0 uniform-square ray and two complementary selected ray rows.\n",
+  "asymptotics": {
+    "A": "X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6",
+    "B": "X/8 + Y/8 - 21*sqrt(129)*(X - Y)/344 - 1/16",
+    "X": "(69/512 - 3*sqrt(129)/512)**(1/4)",
+    "Y": "(3*sqrt(129)/512 + 69/512)**(1/4)",
+    "alpha_g": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+    "alpha_s": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+    "channels": [
+      {
+        "channel": 0,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 1,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 2,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 3,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 4,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 5,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 6,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 7,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-21*sqrt(129)*X/344 + X/8 + Y/8 + 21*sqrt(129)*Y/344 - 1/16",
+        "exponent": "(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6)",
+        "exponent_numeric": 1.7561529555770152
+      },
+      {
+        "channel": 8,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 9,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 10,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 11,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 12,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 13,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 14,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      },
+      {
+        "channel": 15,
+        "lower_lead": "sqrt(129)*X/387 + X/3 - sqrt(129)*Y/387 + Y/3 - 1/6",
+        "lower_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "upper_lead": "-X/3 - sqrt(129)*X/387 - Y/3 + sqrt(129)*Y/387 + 1/6",
+        "upper_first": "-5*X/24 + 187*sqrt(129)*X/3096 - 187*sqrt(129)*Y/3096 - 5*Y/24 + 5/48",
+        "exponent": "-(X/4 + Y/4 - 21*sqrt(129)*(X - Y)/172 - 1/8)/(X/3 + Y/3 + sqrt(129)*(X - Y)/387 - 1/6) - 1/2",
+        "exponent_numeric": -2.256152955577015
+      }
+    ]
+  },
+  "sign_certificate": {
+    "A_interval": [
+      0.2223056631348108,
+      0.2223056631348108
+    ],
+    "growing_exponent_interval": [
+      1.7561529555770152,
+      1.7561529555770152
+    ],
+    "stable_exponent_interval": [
+      -2.256152955577015,
+      -2.256152955577015
+    ],
+    "exponent_rational_brackets": [
+      "1756/1000 < alpha_g < 1757/1000",
+      "-2257/1000 < alpha_s < -2256/1000"
+    ],
+    "interval_count": 512,
+    "interval_variable": "z^2 in [0,1/9]",
+    "minimum_input_sign_bound": "431488471722455683415468024570210413787934605779424965504396041166931/899631512943248969609196684958459415709842176428645513523813603606528",
+    "minimum_output_sign_bound": "409424533313830129815786469386853455986607949/2378674543598537141717837726370524210646745088",
+    "minimum_input_sign_bound_decimal": 0.4796280093732945,
+    "minimum_output_sign_bound_decimal": 0.1721229726091234,
+    "minimum_lambda_minus_decimal": 0.052040139578849724,
+    "minimum_spectral_gap_decimal": 0.07803745318205335,
+    "stable_upper_nonzero_all_integer_n_ge_1": true
+  },
+  "factorization": {
+    "root_upper_input": "-4*sqrt(4*n + 6)*(aa + bb*(81 - 249*z**2)/256 - v0)/sqrt(n + 1)",
+    "root_upper_output": "sqrt(2)*(5*bb*sqrt(n)*sqrt(1 - 4*z**2)*sqrt(1 - z**2)*sqrt(2*n - 1)/(8*(n + 1)) - sqrt(2*n + 3)*(4*aa + 25*bb*(1 - z**2)/64 - 4*v0)/sqrt(n + 1))",
+    "remote_scalar_factors_positive_for_n_ge_1": true
+  },
+  "anchor": {
+    "words": 288,
+    "exterior_pairs": 16,
+    "cross_logical_pairs": 0,
+    "pair_difference_mask": 4382,
+    "chosen_channels_each_square": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "joint_rank": 36,
+    "anchor_gram": "9/32 I3",
+    "anchor_amplitude_scaling": "32/9",
+    "anchor_norm_squared": "32/9 I3",
+    "all_spin_sector_gram_scalar": true,
+    "scope": "exact product real bases with common root coupling bit; two selected complementary ray row families only"
+  },
+  "reference_regressions": [
+    {
+      "n": 1,
+      "delta": "1/2",
+      "fro_error": 2.048075998774214e-15
+    },
+    {
+      "n": 1,
+      "delta": "-1/2",
+      "fro_error": 3.16217071632217e-15
+    },
+    {
+      "n": 2,
+      "delta": "1/2",
+      "fro_error": 3.037871555827739e-15
+    },
+    {
+      "n": 2,
+      "delta": "-1/2",
+      "fro_error": 3.1626913668392437e-15
+    },
+    {
+      "n": 3,
+      "delta": "1/2",
+      "fro_error": 4.290424944158489e-15
+    },
+    {
+      "n": 3,
+      "delta": "-1/2",
+      "fro_error": 3.397129209328865e-15
+    },
+    {
+      "n": 5,
+      "delta": "1/2",
+      "fro_error": 4.9877179416440304e-15
+    },
+    {
+      "n": 5,
+      "delta": "-1/2",
+      "fro_error": 4.438365626938339e-15
+    }
+  ]
+}
