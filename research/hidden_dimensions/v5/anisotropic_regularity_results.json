@@ -1,0 +1,302 @@
+{
+  "scope": "Exact pair-commutator volume identity and numerical checks of V4 ray scaling.\nThe analytical growth/closure proof is in README.md; fits are NOT proofs.\n",
+  "exact_pair_identity": [
+    {
+      "doubled_spins": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "dimension": 16,
+      "exact_entries_checked": 256
+    },
+    {
+      "doubled_spins": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "dimension": 36,
+      "exact_entries_checked": 1296
+    },
+    {
+      "doubled_spins": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "dimension": 32,
+      "exact_entries_checked": 1024
+    },
+    {
+      "doubled_spins": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "dimension": 96,
+      "exact_entries_checked": 9216
+    },
+    {
+      "doubled_spins": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "dimension": 120,
+      "exact_entries_checked": 14400
+    },
+    {
+      "doubled_spins": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "dimension": 144,
+      "exact_entries_checked": 20736
+    }
+  ],
+  "number_exact_entries": 46928,
+  "ray_rows": [
+    {
+      "m": 2,
+      "A_norm": 0.5843997240806337,
+      "B_norm": 0.6206545543206133,
+      "A_over_sqrt_m_plus_1": 0.3374033380122969,
+      "B_over_sqrt_m_plus_1": 0.35833507401077336,
+      "max_abs_transfer": 4.0410386148955695,
+      "min_abs_transfer": 0.008511415997966554
+    },
+    {
+      "m": 4,
+      "A_norm": 0.6593734486472513,
+      "B_norm": 0.6952007804834488,
+      "A_over_sqrt_m_plus_1": 0.2948807707467441,
+      "B_over_sqrt_m_plus_1": 0.31090324063438013,
+      "max_abs_transfer": 2.089487126869174,
+      "min_abs_transfer": 0.32670571377359786
+    },
+    {
+      "m": 6,
+      "A_norm": 0.729142144135405,
+      "B_norm": 0.7616071505727169,
+      "A_over_sqrt_m_plus_1": 0.2755898262569563,
+      "B_over_sqrt_m_plus_1": 0.2878604453062761,
+      "max_abs_transfer": 1.6713024434421018,
+      "min_abs_transfer": 0.48945551744762883
+    },
+    {
+      "m": 8,
+      "A_norm": 0.7928133884015236,
+      "B_norm": 0.8229062558602649,
+      "A_over_sqrt_m_plus_1": 0.2642711294671745,
+      "B_over_sqrt_m_plus_1": 0.274302085286755,
+      "max_abs_transfer": 1.4854330943921408,
+      "min_abs_transfer": 0.586943465582857
+    },
+    {
+      "m": 10,
+      "A_norm": 0.8519969643761264,
+      "B_norm": 0.8801766729840825,
+      "A_over_sqrt_m_plus_1": 0.25688675030521885,
+      "B_over_sqrt_m_plus_1": 0.26538325213741326,
+      "max_abs_transfer": 1.3802339858848158,
+      "min_abs_transfer": 0.6524103616485767
+    },
+    {
+      "m": 12,
+      "A_norm": 0.9075227682540981,
+      "B_norm": 0.9341022049153062,
+      "A_over_sqrt_m_plus_1": 0.2517015288147057,
+      "B_over_sqrt_m_plus_1": 0.2590733381804698,
+      "max_abs_transfer": 1.3125279193427268,
+      "min_abs_transfer": 0.6996312022139483
+    },
+    {
+      "m": 14,
+      "A_norm": 0.9599735849889944,
+      "B_norm": 0.9851886105389649,
+      "A_over_sqrt_m_plus_1": 0.24786411383076037,
+      "B_over_sqrt_m_plus_1": 0.25437460543270907,
+      "max_abs_transfer": 1.2652964169553067,
+      "min_abs_transfer": 0.7353944580244781
+    },
+    {
+      "m": 16,
+      "A_norm": 1.0097931778006686,
+      "B_norm": 1.033828239583449,
+      "A_over_sqrt_m_plus_1": 0.24491081953531008,
+      "B_over_sqrt_m_plus_1": 0.2507401782675836,
+      "max_abs_transfer": 1.2304697899802923,
+      "min_abs_transfer": 0.763461597821056
+    },
+    {
+      "m": 18,
+      "A_norm": 1.0573305039259178,
+      "B_norm": 1.0803330099075261,
+      "A_over_sqrt_m_plus_1": 0.2425682535018953,
+      "B_over_sqrt_m_plus_1": 0.24784539029252795,
+      "max_abs_transfer": 1.2037274120641455,
+      "min_abs_transfer": 0.786096602001691
+    },
+    {
+      "m": 20,
+      "A_norm": 1.102865607727756,
+      "B_norm": 1.124955362359705,
+      "A_over_sqrt_m_plus_1": 0.24066500613218653,
+      "B_over_sqrt_m_plus_1": 0.24548538578380116,
+      "max_abs_transfer": 1.182546734608487,
+      "min_abs_transfer": 0.8047485071802477
+    },
+    {
+      "m": 22,
+      "A_norm": 1.1466268952193661,
+      "B_norm": 1.1679026750074528,
+      "A_over_sqrt_m_plus_1": 0.239088235198749,
+      "B_over_sqrt_m_plus_1": 0.24352454195486925,
+      "max_abs_transfer": 1.165355950756802,
+      "min_abs_transfer": 0.8203899382333876
+    },
+    {
+      "m": 24,
+      "A_norm": 1.1888032665289452,
+      "B_norm": 1.2093475445406052,
+      "A_over_sqrt_m_plus_1": 0.23776065330578905,
+      "B_over_sqrt_m_plus_1": 0.24186950890812103,
+      "max_abs_transfer": 1.1511246043619576,
+      "min_abs_transfer": 0.8336990331781245
+    },
+    {
+      "m": 26,
+      "A_norm": 1.2295528783301248,
+      "B_norm": 1.2494352916778233,
+      "A_over_sqrt_m_plus_1": 0.2366275617622589,
+      "B_over_sqrt_m_plus_1": 0.24045393399506995,
+      "max_abs_transfer": 1.1391489858933135,
+      "min_abs_transfer": 0.8451635582574176
+    },
+    {
+      "m": 28,
+      "A_norm": 1.2690096020175887,
+      "B_norm": 1.2882895419463116,
+      "A_over_sqrt_m_plus_1": 0.23564916719658216,
+      "B_over_sqrt_m_plus_1": 0.2392293621616796,
+      "max_abs_transfer": 1.1289321255162232,
+      "min_abs_transfer": 0.8551435964938604
+    },
+    {
+      "m": 30,
+      "A_norm": 1.3072878656932843,
+      "B_norm": 1.3260164427247316,
+      "A_over_sqrt_m_plus_1": 0.2347958319537803,
+      "B_over_sqrt_m_plus_1": 0.2381595836880451,
+      "max_abs_transfer": 1.1201130614453165,
+      "min_abs_transfer": 0.863910908560434
+    },
+    {
+      "m": 32,
+      "A_norm": 1.3444863403029539,
+      "B_norm": 1.3627078965282946,
+      "A_over_sqrt_m_plus_1": 0.23404503058439288,
+      "B_over_sqrt_m_plus_1": 0.23721699637996516,
+      "max_abs_transfer": 1.1124232893885098,
+      "min_abs_transfer": 0.8716745330030031
+    },
+    {
+      "m": 34,
+      "A_norm": 1.380690785152327,
+      "B_norm": 1.3984440732525933,
+      "A_over_sqrt_m_plus_1": 0.23337933830718904,
+      "B_over_sqrt_m_plus_1": 0.2363801917018613,
+      "max_abs_transfer": 1.1056589398166772,
+      "min_abs_transfer": 0.8785979449693103
+    },
+    {
+      "m": 36,
+      "A_norm": 1.4159762726950238,
+      "B_norm": 1.4332953861731719,
+      "A_over_sqrt_m_plus_1": 0.23278506527947637,
+      "B_over_sqrt_m_plus_1": 0.23563230999631046,
+      "max_abs_transfer": 1.0996624323757855,
+      "min_abs_transfer": 0.8848108599404062
+    },
+    {
+      "m": 38,
+      "A_norm": 1.450408948499221,
+      "B_norm": 1.4673240637257732,
+      "A_over_sqrt_m_plus_1": 0.23225130718555798,
+      "B_over_sqrt_m_plus_1": 0.23495989335818607,
+      "max_abs_transfer": 1.0943100434276818,
+      "min_abs_transfer": 0.8904175403136319
+    },
+    {
+      "m": 40,
+      "A_norm": 1.4840474385966371,
+      "B_norm": 1.5005854127568534,
+      "A_over_sqrt_m_plus_1": 0.23176927130678696,
+      "B_over_sqrt_m_plus_1": 0.23435206894540447,
+      "max_abs_transfer": 1.0895032764345043,
+      "min_abs_transfer": 0.8955027592991636
+    },
+    {
+      "m": 48,
+      "A_norm": 1.6116269946453095,
+      "B_norm": 1.6268739044092808,
+      "A_over_sqrt_m_plus_1": 0.23023242780647277,
+      "B_over_sqrt_m_plus_1": 0.2324105577727544,
+      "max_abs_transfer": 1.074346356137849,
+      "min_abs_transfer": 0.9118575373135976
+    },
+    {
+      "m": 64,
+      "A_norm": 1.8405243167999497,
+      "B_norm": 1.8538945094301817,
+      "A_over_sqrt_m_plus_1": 0.22828894513926598,
+      "B_over_sqrt_m_plus_1": 0.22994731343356342,
+      "max_abs_transfer": 1.0555368369833422,
+      "min_abs_transfer": 0.932861353549149
+    },
+    {
+      "m": 96,
+      "A_norm": 2.2289957069256476,
+      "B_norm": 2.2400514193798364,
+      "A_over_sqrt_m_plus_1": 0.22632022431262566,
+      "B_over_sqrt_m_plus_1": 0.22744276183694373,
+      "max_abs_transfer": 1.0368772523065637,
+      "min_abs_transfer": 0.9545242271499448
+    },
+    {
+      "m": 128,
+      "A_norm": 2.559214707785291,
+      "B_norm": 2.5688505747605244,
+      "A_over_sqrt_m_plus_1": 0.2253262908951426,
+      "B_over_sqrt_m_plus_1": 0.22617468167630034,
+      "max_abs_transfer": 1.0276030654488784,
+      "min_abs_transfer": 0.9656158810577111
+    }
+  ],
+  "max_scaled_ray_norm": 0.35833507401077336,
+  "analytic_growth_orders": {
+    "V_E_CV": 0.5,
+    "K_CK": 1,
+    "B": 2.5,
+    "commutator_cutoff": 1.5
+  },
+  "sufficient_moment": 3,
+  "conditional_ray_exponent_threshold": -2,
+  "empirical_growth_exponents": [
+    1.7561297710497448,
+    1.7561567008962422
+  ],
+  "empirical_decay_exponents": [
+    -2.2560785226179716,
+    -2.2560515927715388
+  ],
+  "conditional_decay_margin": 0.25605159277153877
+}

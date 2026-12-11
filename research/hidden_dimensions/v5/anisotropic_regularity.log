@@ -1,0 +1,85 @@
+{
+  "scope": "Exact pair-commutator volume identity and numerical checks of V4 ray scaling.\nThe analytical growth/closure proof is in README.md; fits are NOT proofs.\n",
+  "exact_pair_identity": [
+    {
+      "doubled_spins": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "dimension": 16,
+      "exact_entries_checked": 256
+    },
+    {
+      "doubled_spins": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "dimension": 36,
+      "exact_entries_checked": 1296
+    },
+    {
+      "doubled_spins": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "dimension": 32,
+      "exact_entries_checked": 1024
+    },
+    {
+      "doubled_spins": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "dimension": 96,
+      "exact_entries_checked": 9216
+    },
+    {
+      "doubled_spins": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "dimension": 120,
+      "exact_entries_checked": 14400
+    },
+    {
+      "doubled_spins": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "dimension": 144,
+      "exact_entries_checked": 20736
+    }
+  ],
+  "number_exact_entries": 46928,
+  "max_scaled_ray_norm": 0.35833507401077336,
+  "analytic_growth_orders": {
+    "V_E_CV": 0.5,
+    "K_CK": 1,
+    "B": 2.5,
+    "commutator_cutoff": 1.5
+  },
+  "sufficient_moment": 3,
+  "conditional_ray_exponent_threshold": -2,
+  "empirical_growth_exponents": [
+    1.7561297710497448,
+    1.7561567008962422
+  ],
+  "empirical_decay_exponents": [
+    -2.2560785226179716,
+    -2.2560515927715388
+  ],
+  "conditional_decay_margin": 0.25605159277153877
+}
+Last ray row: {'m': 128, 'A_norm': 2.559214707785291, 'B_norm': 2.5688505747605244, 'A_over_sqrt_m_plus_1': 0.2253262908951426, 'B_over_sqrt_m_plus_1': 0.22617468167630034, 'max_abs_transfer': 1.0276030654488784, 'min_abs_transfer': 0.9656158810577111}

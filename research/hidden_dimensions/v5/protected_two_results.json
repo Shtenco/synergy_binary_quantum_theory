@@ -1,0 +1,57 @@
+{
+  "scope": "Simultaneous two-gate spin-sectorwise isometric completion.\nOnly two selected output sectors of H0. Exact rank of anchor is inherited\nfrom protected_patch.py; B amplitudes numerical.\n",
+  "active": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    12
+  ],
+  "spectators": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15
+  ],
+  "conditional_anchor_rank": 112,
+  "rows": 8192,
+  "sectors": [
+    {
+      "sector": 0,
+      "B_rank": 15,
+      "kernel": 113,
+      "cost": 2.400509255158767,
+      "gram_defect": 4.950158756405035e-14,
+      "unitarity_defect": 1.0661289503822281e-13,
+      "added_row_residual": 8.837993606220426e-17,
+      "spectator_channel_fro_error": 4.456819561317451e-15
+    },
+    {
+      "sector": 1,
+      "B_rank": 15,
+      "kernel": 113,
+      "cost": 2.400509255158798,
+      "gram_defect": 4.641748312576659e-14,
+      "unitarity_defect": 9.582403895348948e-14,
+      "added_row_residual": 8.11627385967216e-17,
+      "spectator_channel_fro_error": 3.3932138485694057e-15
+    }
+  ],
+  "ordinary_total_cost": 4.801018510317565,
+  "anchor_weight": 0.17238352165596812,
+  "weighted_cost_with_anchor": 39330.94363652149,
+  "row_residual": 3.995072070245597e-16,
+  "spin_sector_probabilities": [
+    0.17238352165596812,
+    0.41380823917201326,
+    0.4138082391720186
+  ],
+  "volume_lower_bound_anchor_only": 0.11343473655632642
+}

@@ -1,0 +1,341 @@
+{
+  "scope": "Test all 16 supports containing q2's three nonroot nodes and a subset of q1. Exact integer conditional ranks, numerical B amplitude spectrum. Minimality test for the declared local-unitary ansatz, not all possible codes.",
+  "rows": [
+    {
+      "active": [
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dim": 8,
+      "exact_rank": 8,
+      "kernel_dim": 0,
+      "max_eigenvalue": 10.134014098088738,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 7,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.378004699362914
+    },
+    {
+      "active": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        1,
+        2,
+        3
+      ],
+      "dim": 16,
+      "exact_rank": 16,
+      "kernel_dim": 8,
+      "max_eigenvalue": 10.134014098088736,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 15,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.378004699362908
+    },
+    {
+      "active": [
+        1,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        2,
+        3
+      ],
+      "dim": 16,
+      "exact_rank": 16,
+      "kernel_dim": 8,
+      "max_eigenvalue": 10.134014098088741,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 15,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629123
+    },
+    {
+      "active": [
+        2,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        1,
+        3
+      ],
+      "dim": 16,
+      "exact_rank": 16,
+      "kernel_dim": 8,
+      "max_eigenvalue": 10.134014098088745,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 15,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629123
+    },
+    {
+      "active": [
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        1,
+        2
+      ],
+      "dim": 16,
+      "exact_rank": 16,
+      "kernel_dim": 8,
+      "max_eigenvalue": 10.134014098088748,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 15,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629167
+    },
+    {
+      "active": [
+        0,
+        1,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        2,
+        3
+      ],
+      "dim": 32,
+      "exact_rank": 32,
+      "kernel_dim": 24,
+      "max_eigenvalue": 10.134014098088738,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 31,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629087
+    },
+    {
+      "active": [
+        0,
+        2,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        1,
+        3
+      ],
+      "dim": 32,
+      "exact_rank": 32,
+      "kernel_dim": 24,
+      "max_eigenvalue": 10.134014098088741,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 31,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629123
+    },
+    {
+      "active": [
+        0,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        1,
+        2
+      ],
+      "dim": 32,
+      "exact_rank": 32,
+      "kernel_dim": 24,
+      "max_eigenvalue": 10.134014098088745,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 31,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.378004699362916
+    },
+    {
+      "active": [
+        1,
+        2,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        3
+      ],
+      "dim": 32,
+      "exact_rank": 28,
+      "kernel_dim": 24,
+      "max_eigenvalue": 9.00801253163444,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 27,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 2.252003132908614
+    },
+    {
+      "active": [
+        1,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        2
+      ],
+      "dim": 32,
+      "exact_rank": 32,
+      "kernel_dim": 24,
+      "max_eigenvalue": 10.134014098088738,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 31,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.378004699362914
+    },
+    {
+      "active": [
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0,
+        1
+      ],
+      "dim": 32,
+      "exact_rank": 32,
+      "kernel_dim": 24,
+      "max_eigenvalue": 10.13401409808874,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 31,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.378004699362907
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        3
+      ],
+      "dim": 64,
+      "exact_rank": 56,
+      "kernel_dim": 56,
+      "max_eigenvalue": 9.008012531634447,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 55,
+      "feasible_numerical": true,
+      "top_eigenvalue_gap": 2.252003132908615
+    },
+    {
+      "active": [
+        0,
+        1,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        2
+      ],
+      "dim": 64,
+      "exact_rank": 64,
+      "kernel_dim": 56,
+      "max_eigenvalue": 10.134014098088734,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 63,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629043
+    },
+    {
+      "active": [
+        0,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        1
+      ],
+      "dim": 64,
+      "exact_rank": 64,
+      "kernel_dim": 56,
+      "max_eigenvalue": 10.134014098088741,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 63,
+      "feasible_numerical": false,
+      "top_eigenvalue_gap": 3.3780046993629034
+    },
+    {
+      "active": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [
+        0
+      ],
+      "dim": 64,
+      "exact_rank": 56,
+      "kernel_dim": 56,
+      "max_eigenvalue": 9.008012531634442,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 55,
+      "feasible_numerical": true,
+      "top_eigenvalue_gap": 2.252003132908614
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed": [],
+      "dim": 128,
+      "exact_rank": 112,
+      "kernel_dim": 120,
+      "max_eigenvalue": 9.008012531634442,
+      "multiplicity_numerical": 1,
+      "min_completion_rank": 111,
+      "feasible_numerical": true,
+      "top_eigenvalue_gap": 2.2520031329086114
+    }
+  ],
+  "minimum_sites": 6
+}

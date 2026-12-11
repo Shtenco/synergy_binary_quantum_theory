@@ -1,0 +1,124 @@
+{
+  "scope": "V5: isometric repair of V4 KKV gate. Exact integer support rank;\nKKV amplitudes numerical. One selected output, not the full Hamiltonian.\n",
+  "single_sector": [
+    {
+      "active": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12
+      ],
+      "fixed_for_row": [
+        3
+      ],
+      "exact_schmidt_rank": 56,
+      "nonzero_columns_integer_matrix": 272,
+      "dimension": 64,
+      "kernel_dimension": 56,
+      "cost": 9.008012532535249,
+      "infimum_cost": 9.008012531634447,
+      "anchor_weight": 0.09991993882392533,
+      "unitarity_defect": 1.5911380524986228e-14,
+      "row_residual": 2.32012354075173e-16,
+      "cost_gram_defect": 2.013329051989246e-13,
+      "untouched_nodes": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "fixed_for_row": [],
+      "exact_schmidt_rank": 112,
+      "nonzero_columns_integer_matrix": 272,
+      "dimension": 128,
+      "kernel_dimension": 120,
+      "cost": 9.008012532535243,
+      "infimum_cost": 9.008012531634442,
+      "anchor_weight": 0.09991993882392537,
+      "unitarity_defect": 3.0398787083212304e-14,
+      "row_residual": 2.6911511353213384e-16,
+      "cost_gram_defect": 1.84673111662415e-13,
+      "untouched_nodes": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "all_sector_isometry": {
+    "cost": 2.909194693822451,
+    "rank": 112,
+    "kernel": 368,
+    "anchor_weight": 0.25580716191502595,
+    "residual": 1.3849868417775793e-16,
+    "cost_gram_defect": 5.821643688578147e-14,
+    "max_spin_sector_projector_leak": 0.008799051061441323
+  },
+  "spin_preserving_pauli_tests_six_node": {
+    "1": {
+      "operators": 48,
+      "nonscalar": 18,
+      "max_correction_sector_leak": 0.028070716020338154,
+      "fully_scalar_subsets": 10,
+      "subsets": 16,
+      "max_mixture_leak": 0.025265891792842186
+    },
+    "2": {
+      "operators": 1080,
+      "nonscalar": 675,
+      "max_correction_sector_leak": 0.0548056725990677,
+      "fully_scalar_subsets": 45,
+      "subsets": 120,
+      "max_mixture_leak": 0.04932949314576478
+    },
+    "3": {
+      "operators": 15120,
+      "nonscalar": 11808,
+      "max_correction_sector_leak": 0.12985129103524903,
+      "fully_scalar_subsets": 120,
+      "subsets": 560,
+      "max_mixture_leak": 0.11687655797879921
+    }
+  },
+  "untouched_pauli_tests": 3675,
+  "max_untouched_leak": 4.1020617737443604e-16,
+  "max_witness": [
+    3,
+    [
+      1,
+      13,
+      14
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    0.12985129103524903
+  ]
+}
