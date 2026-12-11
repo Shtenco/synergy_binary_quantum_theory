@@ -1,0 +1,130 @@
+{
+  "scope": "Restricted actual E0 ray: all four edges of square 0123 have doubled spin m,\nother edges 1. Only output m even, same square. Not full constraint or asymptotic proof.\n",
+  "rows": [
+    {
+      "output_doubled_spin": 2,
+      "new_input_doubled_spin": 3,
+      "min_upper_singular": 0.11001328494379542,
+      "transfer_min_singular": 0.008511415997966556,
+      "transfer_max_singular": 4.0410386148955695,
+      "transfer_residual": 1.2266347333466993e-18,
+      "gauss_leak": 0.0,
+      "shell_cost_eigenvalues": [
+        5.9523340542860455,
+        5.952334054286048,
+        5.952334054286052
+      ],
+      "total_cost_eigenvalues": [
+        6.952334054286044,
+        6.952334054286048,
+        6.952334054286052
+      ],
+      "weighted_cost_eigenvalues": [
+        9489944.086431485,
+        9489944.086431496,
+        9489944.086431501
+      ],
+      "seconds": 0.018169164657592773
+    },
+    {
+      "output_doubled_spin": 4,
+      "new_input_doubled_spin": 5,
+      "min_upper_singular": 0.2845423541302387,
+      "transfer_min_singular": 0.3267057137735979,
+      "transfer_max_singular": 2.089487126869174,
+      "transfer_residual": 1.1775693440128312e-16,
+      "gauss_leak": 5.931437213996619e-15,
+      "shell_cost_eigenvalues": [
+        24.76945528565392,
+        24.76945528565404,
+        24.769455285654132
+      ],
+      "total_cost_eigenvalues": [
+        31.721789339939967,
+        31.721789339940074,
+        31.721789339940184
+      ],
+      "weighted_cost_eigenvalues": [
+        30245641415.831936,
+        30245641415.832092,
+        30245641415.832195
+      ],
+      "seconds": 0.5199892520904541
+    },
+    {
+      "output_doubled_spin": 6,
+      "new_input_doubled_spin": 7,
+      "min_upper_singular": 0.41311004205697505,
+      "transfer_min_singular": 0.4894555174476286,
+      "transfer_max_singular": 1.6713024434421015,
+      "transfer_residual": 5.551115123125783e-17,
+      "gauss_leak": 1.073201249851418e-14,
+      "shell_cost_eigenvalues": [
+        68.07737654758846,
+        68.07737654758888,
+        68.07737654758898
+      ],
+      "total_cost_eigenvalues": [
+        99.79916588752842,
+        99.79916588752899,
+        99.79916588752917
+      ],
+      "weighted_cost_eigenvalues": [
+        6626195286216.387,
+        6626195286216.429,
+        6626195286216.438
+      ],
+      "seconds": 2.3918395042419434
+    },
+    {
+      "output_doubled_spin": 8,
+      "new_input_doubled_spin": 9,
+      "min_upper_singular": 0.5160337708867295,
+      "transfer_min_singular": 0.5869434655828567,
+      "transfer_max_singular": 1.4854330943921408,
+      "transfer_residual": 1.1102230246251565e-16,
+      "gauss_leak": 1.373475755741689e-14,
+      "shell_cost_eigenvalues": [
+        149.10900341737357,
+        149.10900341737397,
+        149.1090034173746
+      ],
+      "total_cost_eigenvalues": [
+        248.90816930490237,
+        248.90816930490274,
+        248.90816930490362
+      ],
+      "weighted_cost_eigenvalues": [
+        385641275769030.4,
+        385641275769031.3,
+        385641275769033.06
+      ],
+      "seconds": 9.044280767440796
+    },
+    {
+      "output_doubled_spin": 10,
+      "new_input_doubled_spin": 11,
+      "min_upper_singular": 0.6033085249643134,
+      "transfer_min_singular": 0.6524103616485767,
+      "transfer_max_singular": 1.3802339858848158,
+      "transfer_residual": 2.7194799110210365e-16,
+      "gauss_leak": 1.997217399940371e-14,
+      "shell_cost_eigenvalues": [
+        282.930776410817,
+        282.93077641081703,
+        282.9307764108218
+      ],
+      "total_cost_eigenvalues": [
+        531.8389457157194,
+        531.8389457157206,
+        531.8389457157245
+      ],
+      "weighted_cost_eigenvalues": [
+        1.015317902645857e+16,
+        1.0153179026458572e+16,
+        1.0153179026458734e+16
+      ],
+      "seconds": 21.02431344985962
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{'max_doubled_spin': 0, 'dimension': '1', 'modular_certificates': [[1000003, 1]], 'peak_tensor_entries': 1, 'seconds': 0.0032019615173339844}
+{'max_doubled_spin': 1, 'dimension': '1566087', 'modular_certificates': [[1000003, 566084], [1000033, 566054], [1000037, 566050]], 'peak_tensor_entries': 256, 'seconds': 0.005711793899536133}
+{'max_doubled_spin': 2, 'dimension': '1832894315074', 'modular_certificates': [[1000003, 816410], [1000033, 831585], [1000037, 500512], [1000039, 835016]], 'peak_tensor_entries': 6561, 'seconds': 0.011568307876586914}
+{'max_doubled_spin': 3, 'dimension': '143577469291505966', 'modular_certificates': [[1000003, 390286], [1000033, 370063], [1000037, 692489], [1000039, 576434], [1000081, 428868]], 'peak_tensor_entries': 65536, 'seconds': 0.26586270332336426}
+{'max_doubled_spin': 4, 'dimension': '1497460239830303768635', 'modular_certificates': [[1000003, 379452], [1000033, 757358], [1000037, 267686], [1000039, 587213], [1000081, 400277], [1000099, 538850]], 'peak_tensor_entries': 390625, 'seconds': 2.811722993850708}
+{'max_doubled_spin': 5, 'dimension': '3680287931080609155144981', 'modular_certificates': [[1000003, 329766], [1000033, 846680], [1000037, 528238], [1000039, 75553], [1000081, 136417], [1000099, 152442], [1000117, 5896]], 'peak_tensor_entries': 1679616, 'seconds': 30.755298852920532}

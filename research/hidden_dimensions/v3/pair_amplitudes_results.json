@@ -1,0 +1,37 @@
+{
+  "scope": "selected 96 raised-square rows H_v, not all open rows; exact support and grade, numerical amplitudes, signed covariance assumed for other roots",
+  "selected_rows": 96,
+  "pairs": 48,
+  "row_coordinates": 6291456,
+  "source_sectors": 1488,
+  "support_checks": 142848,
+  "cross_pair_support_mismatch": 0,
+  "grade_checks": 1584,
+  "representative_R_shape": [
+    256,
+    768
+  ],
+  "representative_rank": 246,
+  "min_nonzero_singular_value": 0.11188666063949826,
+  "gram_min": -2.0628301610220067e-16,
+  "gram_max": 0.29128895065105564,
+  "representative_residual_fro": 1.4368399819594572e-15,
+  "representative_relative_residual": 1.865842543976896e-15,
+  "representative_cost_eigenvalues": [
+    1.3736237253123977,
+    1.3736237253123984,
+    1.3903840593849242
+  ],
+  "new_direct_blocks": 17,
+  "max_gauss_leak": 4.341806687499575e-15,
+  "source_gauss_dimension": 18874368,
+  "pair_source_dimensions": 393216,
+  "global_cost_eigenvalues_if_covariant": [
+    65.93393881499509,
+    65.93393881499512,
+    66.73843485047635
+  ],
+  "global_weighted_min_anchor_trial_if_covariant": 1.82908228964081e-06,
+  "global_min_anchor_trial_if_covariant": 0.014762667637765294,
+  "global_residual_if_covariant": 9.954719404400516e-15
+}

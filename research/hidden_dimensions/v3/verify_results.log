@@ -1,0 +1,36 @@
+{
+  "pair_full_128_column_anchor_image_residual": 8.148970714708125e-15,
+  "pair_numerical_rank": 246,
+  "largest_numerical_zero_sv": 3.1728053440196416e-16,
+  "smallest_nonzero_sv": 0.11188666063949826,
+  "anchor_weights_conditional": [
+    0.01494010389503586,
+    0.014940103895035852,
+    0.014762667637765294
+  ],
+  "spin_label_compression_spread_numerical": 0.00017743625727056553,
+  "ray_transfer_offdiagonal_max": 1.1033967418826693e-14,
+  "ray_transfer_residual_max": 2.7194799110210365e-16,
+  "dimension_independent_modular_checks": [
+    {
+      "M": 0,
+      "prime": 999983,
+      "residue": 1
+    },
+    {
+      "M": 1,
+      "prime": 999983,
+      "residue": 566104
+    },
+    {
+      "M": 2,
+      "prime": 999983,
+      "residue": 474799
+    },
+    {
+      "M": 3,
+      "prime": 999983,
+      "residue": 978499
+    }
+  ]
+}
