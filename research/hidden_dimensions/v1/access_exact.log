@@ -1,0 +1,234 @@
+{
+  "scope": "exact V46 kinematic code; not physical Hamiltonian kernel or extra spatial dimension",
+  "region_masks": 65536,
+  "region_orbits": 402,
+  "independent_orbit_end_checks": 402,
+  "histogram": {
+    "0": {
+      "0": 1
+    },
+    "1": {
+      "0": 16
+    },
+    "2": {
+      "0": 120
+    },
+    "3": {
+      "0": 560
+    },
+    "4": {
+      "0": 1104,
+      "1": 656,
+      "2": 60
+    },
+    "5": {
+      "0": 192,
+      "1": 3072,
+      "2": 720,
+      "3": 384
+    },
+    "6": {
+      "1": 1984,
+      "2": 2600,
+      "3": 2976,
+      "4": 448
+    },
+    "7": {
+      "1": 192,
+      "2": 816,
+      "3": 3744,
+      "4": 4768,
+      "6": 1920
+    },
+    "8": {
+      "2": 354,
+      "3": 24,
+      "4": 3516,
+      "5": 240,
+      "6": 4512,
+      "7": 576,
+      "8": 3648
+    },
+    "9": {
+      "2": 80,
+      "4": 224,
+      "5": 384,
+      "6": 1920,
+      "8": 8832
+    },
+    "10": {
+      "2": 8,
+      "5": 48,
+      "6": 720,
+      "8": 7232
+    },
+    "11": {
+      "6": 144,
+      "8": 4224
+    },
+    "12": {
+      "6": 12,
+      "8": 1808
+    },
+    "13": {
+      "8": 560
+    },
+    "14": {
+      "8": 120
+    },
+    "15": {
+      "8": 16
+    },
+    "16": {
+      "8": 1
+    }
+  },
+  "recovery": {
+    "0": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "1": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "2": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "3": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "4": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "5": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "6": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "7": {
+      "recoverable": 0,
+      "tomography": 0
+    },
+    "8": {
+      "recoverable": 0,
+      "tomography": 3648
+    },
+    "9": {
+      "recoverable": 0,
+      "tomography": 8832
+    },
+    "10": {
+      "recoverable": 0,
+      "tomography": 7232
+    },
+    "11": {
+      "recoverable": 192,
+      "tomography": 4224
+    },
+    "12": {
+      "recoverable": 1104,
+      "tomography": 1808
+    },
+    "13": {
+      "recoverable": 560,
+      "tomography": 560
+    },
+    "14": {
+      "recoverable": 120,
+      "tomography": 120
+    },
+    "15": {
+      "recoverable": 16,
+      "tomography": 16
+    },
+    "16": {
+      "recoverable": 1,
+      "tomography": 1
+    }
+  },
+  "global_readout_span_rank": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 4,
+    "5": 4,
+    "6": 5,
+    "7": 8,
+    "8": 8,
+    "9": 8,
+    "10": 8,
+    "11": 8,
+    "12": 8,
+    "13": 8,
+    "14": 8,
+    "15": 8,
+    "16": 8
+  },
+  "minimal_tomographic_regions_by_size": {
+    "8": 3648,
+    "9": 96
+  },
+  "minimal_recovery_regions_by_size": {
+    "11": 192,
+    "12": 480
+  },
+  "maximal_hidden_regions_by_size": {
+    "4": 480,
+    "5": 192
+  },
+  "minimum_tomography_example": {
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9
+    ],
+    "rank": 8,
+    "real_symmetric_rank": 5,
+    "imaginary_antisymmetric_rank": 3
+  },
+  "minimum_recovery_example": {
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "rank": 8,
+    "real_symmetric_rank": 5,
+    "imaginary_antisymmetric_rank": 3
+  },
+  "maximum_hidden_example": {
+    "sites": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "rank": 0,
+    "real_symmetric_rank": 0,
+    "imaginary_antisymmetric_rank": 0
+  },
+  "complement_rank_of_minimum_tomography_example": 8,
+  "complement_rank_of_minimum_recovery_example": 0
+}

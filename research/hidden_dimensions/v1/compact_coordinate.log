@@ -1,0 +1,104 @@
+{
+  "scope": "kinematic logical C3 toy coordinate and exact local recovery, no physical extra dimension",
+  "accessible_nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "hidden_nodes": [
+    7,
+    11,
+    13,
+    14,
+    15
+  ],
+  "hidden_environment_rank": 28,
+  "hidden_probabilities_count_histogram": {
+    "3": 16,
+    "4": 12
+  },
+  "logical_recovery_bitstrings": 288,
+  "three_cycles": 96,
+  "logical_translation_U": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "logical_phase_exponents": [
+    0,
+    1,
+    2
+  ],
+  "weyl_relation_on_code": "Z U = exp(2*pi*i/3) U Z",
+  "laplacian_C3": [
+    [
+      2,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      2,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      2
+    ]
+  ],
+  "laplacian_C3_spectrum": [
+    0,
+    3,
+    3
+  ],
+  "graph_symmetries_logical_action": "identity",
+  "historical_T_squared": [
+    [
+      16,
+      8,
+      8
+    ],
+    [
+      8,
+      24,
+      0
+    ],
+    [
+      8,
+      0,
+      24
+    ]
+  ],
+  "historical_T_squared_spectrum": [
+    8,
+    24,
+    32
+  ],
+  "T_squared_translation_commutator_Frobenius_squared": 384,
+  "historical_QFI_phase_graph_scaled_spectrum": {
+    "0": 2,
+    "6": 8,
+    "8": 6
+  }
+}
