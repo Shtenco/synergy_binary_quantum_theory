@@ -1,0 +1,46 @@
+name: Restore verified V9 archive member
+
+on:
+  push:
+    branches: [research/bqg-hidden-dimensions-v9]
+    paths: ['.github/workflows/bqg-v9-restore-verified-member.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/research/bqg-hidden-dimensions-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and restore exact original bytes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          root = Path('research/hidden_dimensions/v9')
+          archive = root / 'bqg_v9_mixed_tail_exact_obstruction.zip'
+          raw = archive.read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == '7b63e3e2a40a49877c1d4f693a4a9d9da5b74cbb'
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              data = z.read('bqg_v9/support_leakage_results.json')
+          assert len(data) == 2557997
+          assert hashlib.sha256(data).hexdigest() == 'd463538f76ef486d7110751e6fbf02e576a2232c9354be5d883fc6d84b0e1dad'
+          target = root / 'bqg_v9/support_leakage_results.json'
+          if target.exists():
+              assert target.read_bytes() == data
+          else:
+              target.write_bytes(data)
+          print('Verified 2557997 original bytes')
+          PY
+          test "$(git hash-object research/hidden_dimensions/v9/bqg_v9/support_leakage_results.json)" = c0cb3878665031e32168864843d1bf788c898221
+          git add -- research/hidden_dimensions/v9/bqg_v9/support_leakage_results.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore exact V9 support-leakage results from verified original ZIP'
+            git push origin HEAD:refs/heads/research/bqg-hidden-dimensions-v9
+          fi
