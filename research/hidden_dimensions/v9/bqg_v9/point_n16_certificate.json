@@ -1,0 +1,87 @@
+{
+  "scope": "Exact finite-point repair Gram certificate using the V9 low-J algebraic evaluator.\nFor integer n>=3; n=2 is separately checked by param_repair.py.\n",
+  "n": 16,
+  "groups": [
+    {
+      "group": 0,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "146763515892023037613246001993189901/20282409603651670423947251286016000000",
+      "certified_normalized_gram_lower_decimal": 0.007235999999999978,
+      "numeric_gap": 0.009045777590258906
+    },
+    {
+      "group": 1,
+      "shape": [
+        20,
+        34
+      ],
+      "certified_normalized_gram_lower": "139806649397970549110005124954180163/20282409603651670423947251286016000000",
+      "certified_normalized_gram_lower_decimal": 0.00689299999999998,
+      "numeric_gap": 0.008617452715606851
+    },
+    {
+      "group": 2,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "146763515892023037613246001993189901/20282409603651670423947251286016000000",
+      "certified_normalized_gram_lower_decimal": 0.007235999999999978,
+      "numeric_gap": 0.009045777590258906
+    },
+    {
+      "group": 3,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "559226597591882195178899179281955027/81129638414606681695789005144064000000",
+      "certified_normalized_gram_lower_decimal": 0.00689299999999998,
+      "numeric_gap": 0.008617452715606867
+    },
+    {
+      "group": 4,
+      "shape": [
+        20,
+        34
+      ],
+      "certified_normalized_gram_lower": "146763515892022915212485769466314901/20282409603651670423947251286016000000",
+      "certified_normalized_gram_lower_decimal": 0.007235999999999972,
+      "numeric_gap": 0.009045777590258937
+    },
+    {
+      "group": 5,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "559226597591882195178899179281955027/81129638414606681695789005144064000000",
+      "certified_normalized_gram_lower_decimal": 0.00689299999999998,
+      "numeric_gap": 0.008617452715606867
+    },
+    {
+      "group": 6,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "587054063568091934729581774794587729/81129638414606681695789005144064000000",
+      "certified_normalized_gram_lower_decimal": 0.007235999999999975,
+      "numeric_gap": 0.009045777590258942
+    },
+    {
+      "group": 7,
+      "shape": [
+        16,
+        34
+      ],
+      "certified_normalized_gram_lower": "69903324698985198974612980817613519/10141204801825835211973625643008000000",
+      "certified_normalized_gram_lower_decimal": 0.006892999999999972,
+      "numeric_gap": 0.008617452715606908
+    }
+  ],
+  "min_gap": 0.006892999999999972
+}

@@ -1,0 +1,2 @@
+{'n': 4, 'sources': 64, 'selected_mixed_support_checks': 64, 'E_potential_rows': 2590, 'E_outside_selected_16': 2574, 'B_potential_rows': 33742, 'grade_separation': True, 'repair_sources_with_unique_unselected_E_row': 64, 'unique_witness_rows': 1648}
+{'n': 5, 'sources': 64, 'selected_mixed_support_checks': 64, 'E_potential_rows': 2590, 'E_outside_selected_16': 2574, 'B_potential_rows': 33742, 'grade_separation': True, 'repair_sources_with_unique_unselected_E_row': 64, 'unique_witness_rows': 1648}

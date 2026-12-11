@@ -1,0 +1,101 @@
+{
+  "scope": "Exact algebraic n->infinity limit of R_n/sqrt(2n), for V8 adjacent-square repair.\nLow total-J SU(2) spaces, finite Racah formula, dyadic 112-bit enclosures.\n",
+  "groups": [
+    {
+      "group": 0,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079381,
+      "certified_gap_lower": "577724155150412436518082913614614119/81129638414606681695789005144064000000",
+      "certified_gap_lower_decimal": 0.007120999999999979,
+      "entry_radius": "71/162259276829213363391578010288128",
+      "cholesky_residual_upper": "111605608357889041/5192296858534827628530496329220096"
+    },
+    {
+      "group": 1,
+      "shape": [
+        20,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079369,
+      "certified_gap_lower": "144431038787603203215653590377798061/20282409603651670423947251286016000000",
+      "certified_gap_lower_decimal": 0.007120999999999983,
+      "entry_radius": "11/20282409603651670423947251286016",
+      "cholesky_residual_upper": "21879889586305915/1298074214633706907132624082305024"
+    },
+    {
+      "group": 2,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079381,
+      "certified_gap_lower": "577724155150412436518082913614614119/81129638414606681695789005144064000000",
+      "certified_gap_lower_decimal": 0.007120999999999979,
+      "entry_radius": "71/162259276829213363391578010288128",
+      "cholesky_residual_upper": "111605608357889041/5192296858534827628530496329220096"
+    },
+    {
+      "group": 3,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079336,
+      "certified_gap_lower": "577724155150412948507919311691489119/81129638414606681695789005144064000000",
+      "certified_gap_lower_decimal": 0.007120999999999985,
+      "entry_radius": "71/162259276829213363391578010288128",
+      "cholesky_residual_upper": "78838258828412121/5192296858534827628530496329220096"
+    },
+    {
+      "group": 4,
+      "shape": [
+        20,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079336,
+      "certified_gap_lower": "36107759696900753854352609372414359/5070602400912917605986812821504000000",
+      "certified_gap_lower_decimal": 0.007120999999999974,
+      "entry_radius": "11/20282409603651670423947251286016",
+      "cholesky_residual_upper": "8474744287022689/324518553658426726783156020576256"
+    },
+    {
+      "group": 5,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079336,
+      "certified_gap_lower": "577724155150412948507919311691489119/81129638414606681695789005144064000000",
+      "certified_gap_lower_decimal": 0.007120999999999985,
+      "entry_radius": "71/162259276829213363391578010288128",
+      "cholesky_residual_upper": "78838258828412121/5192296858534827628530496329220096"
+    },
+    {
+      "group": 6,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079318,
+      "certified_gap_lower": "144431038787603071219852479065923061/20282409603651670423947251286016000000",
+      "certified_gap_lower_decimal": 0.007120999999999976,
+      "entry_radius": "67/162259276829213363391578010288128",
+      "cholesky_residual_upper": "30327620857429875/1298074214633706907132624082305024"
+    },
+    {
+      "group": 7,
+      "shape": [
+        16,
+        34
+      ],
+      "numeric_gap_limit_R_over_sqrt_2n": 0.008901571245079207,
+      "certified_gap_lower": "577724155150412284879409916263426619/81129638414606681695789005144064000000",
+      "certified_gap_lower_decimal": 0.007120999999999976,
+      "entry_radius": "67/162259276829213363391578010288128",
+      "cholesky_residual_upper": "121310483429719517/5192296858534827628530496329220096"
+    }
+  ]
+}

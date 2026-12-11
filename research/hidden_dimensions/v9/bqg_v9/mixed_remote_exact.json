@@ -1,0 +1,30 @@
+[
+  {
+    "d1": "-1/2",
+    "d2": "-1/2",
+    "factor": "sqrt(4*n**2 - 2*n - 2)/(4*n)",
+    "lead": "1/2",
+    "n_scaled_limit": "oo"
+  },
+  {
+    "d1": "-1/2",
+    "d2": "1/2",
+    "factor": "-sqrt(2)/(4*n)",
+    "lead": "0",
+    "n_scaled_limit": "-sqrt(2)/4"
+  },
+  {
+    "d1": "1/2",
+    "d2": "-1/2",
+    "factor": "sqrt(2)/(4*n)",
+    "lead": "0",
+    "n_scaled_limit": "sqrt(2)/4"
+  },
+  {
+    "d1": "1/2",
+    "d2": "1/2",
+    "factor": "sqrt(4*n**2 + 2*n - 2)/(4*n)",
+    "lead": "1/2",
+    "n_scaled_limit": "oo"
+  }
+]
