@@ -53,8 +53,14 @@ theorem transport_reflects_equality {R : Type*} [Ring R]
     transport W V A = transport W V B ↔ A=B := by
   constructor
   · intro h
-    have h' := congrArg (transport V W) h
-    simpa [transport, ← mul_assoc, hVW, hWV] using h'
+    have h' : V * (W*A*V) * W = V * (W*B*V) * W :=
+      congrArg (transport V W) h
+    calc
+      A = (V*W)*A*(V*W) := by rw [hVW, one_mul, mul_one]
+      _ = V*(W*A*V)*W := by noncomm_ring
+      _ = V*(W*B*V)*W := h'
+      _ = (V*W)*B*(V*W) := by noncomm_ring
+      _ = B := by rw [hVW, one_mul, mul_one]
   · intro h
     rw [h]
 

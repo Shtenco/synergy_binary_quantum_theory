@@ -1,0 +1,17 @@
+{
+  "original_git_blob": "0eeac87987caf82dd5f0317769d404eebfa25719",
+  "original_commit": "c4d439defc30b701904e5940de0f8cb6c168ad04",
+  "matrices": [
+    "active",
+    "basis",
+    "basisInv"
+  ],
+  "dimensions": [
+    32,
+    32
+  ],
+  "literal_entries_preserved": 3072,
+  "independent_exact_rational_product_checks": 3072,
+  "changed": "Only the storage representation of the three dense matrices; all theorem statements and remaining definitions/proofs unchanged.",
+  "status": "Awaiting Lean compilation; runtime improvement not yet measured."
+}
