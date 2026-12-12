@@ -1,0 +1,1199 @@
+{
+  "provenance": {
+    "versions": [
+      {
+        "name": "V01",
+        "archive_sha256": "c4b76ab8169388d881882c539a1146d9c5ac5ac8c33f120e39a46bc4d3084709",
+        "crc": "pass",
+        "own_manifest_records": 114,
+        "direct_files": {
+          ".md": 2,
+          ".py": 24,
+          ".json": 18,
+          ".txt": 1
+        },
+        "direct_member_count": 64
+      },
+      {
+        "name": "V02",
+        "archive_sha256": "51e0d95b99fd427a78c7fce5063c0d4e5509469d1d070c0736ae18fbaacb62e3",
+        "crc": "pass",
+        "own_manifest_records": 14,
+        "direct_files": {
+          ".md": 1,
+          ".py": 7,
+          ".json": 5
+        },
+        "direct_member_count": 15
+      },
+      {
+        "name": "V03",
+        "archive_sha256": "6edd790001f75d74aa8e9553391e9c26b2b72bfb6e157528b42821d15352d088",
+        "crc": "pass",
+        "own_manifest_records": 7,
+        "direct_files": {
+          ".md": 1,
+          ".py": 3,
+          ".json": 3
+        },
+        "direct_member_count": 8
+      },
+      {
+        "name": "V04",
+        "archive_sha256": "11ad77bd83407316bdfc747330faf0c9f4a5eb52259935ef61747034983f740c",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".py": 3,
+          ".json": 3
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V05",
+        "archive_sha256": "7e8e45f522a981a1dcd3b1e42c769214d096a7d3b8351eef84124ae4c944f082",
+        "crc": "pass",
+        "own_manifest_records": 24,
+        "direct_files": {
+          ".md": 1,
+          ".py": 5,
+          ".json": 10
+        },
+        "direct_member_count": 25
+      },
+      {
+        "name": "V06",
+        "archive_sha256": "2098ec0d36ca491c71ea20b0135e7d7aace7f47647913047e160faa932539a3c",
+        "crc": "pass",
+        "own_manifest_records": 33,
+        "direct_files": {
+          ".md": 2,
+          ".py": 7,
+          ".json": 14
+        },
+        "direct_member_count": 34
+      },
+      {
+        "name": "V07",
+        "archive_sha256": "f8d61ee890291cc093f1cd712ff36597319bd1394a99cc228350fe558c843913",
+        "crc": "pass",
+        "own_manifest_records": 14,
+        "direct_files": {
+          ".md": 1,
+          ".py": 4,
+          ".json": 4
+        },
+        "direct_member_count": 15
+      },
+      {
+        "name": "V08",
+        "archive_sha256": "16d06644dfa2522cf35d4fccb4ee300bec34b0cc1dff1ef8c8c0970674b9c37a",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".py": 2,
+          ".json": 2
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V09",
+        "archive_sha256": "316248c13d27e7a8de4fff00a3b3739207e70e87bebf4a32affddf9a4e7e89f3",
+        "crc": "pass",
+        "own_manifest_records": 5,
+        "direct_files": {
+          ".md": 1,
+          ".py": 1,
+          ".json": 1
+        },
+        "direct_member_count": 6
+      },
+      {
+        "name": "V10",
+        "archive_sha256": "e2f51b67928233d410f6da2f7f6c187fa02c36e64f4f6600a70be7bddab0e11d",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".py": 2,
+          ".json": 2
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V11",
+        "archive_sha256": "96be623ea707adf796a2fbcba32e7b212d663ed96bf279ac6fdd660c35259e5a",
+        "crc": "pass",
+        "own_manifest_records": 11,
+        "direct_files": {
+          ".md": 1,
+          ".py": 3,
+          ".json": 3
+        },
+        "direct_member_count": 12
+      },
+      {
+        "name": "V12",
+        "archive_sha256": "7a1b424395a015249d1bb3c8b003ef3c48617f105acd3b7646688ce32678c708",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".py": 2,
+          ".json": 2
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V13",
+        "archive_sha256": "f73ffe6d7390e745c82753ea7418db9836034388be255afd51f1b972b0650b54",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".json": 2,
+          ".py": 2
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V14",
+        "archive_sha256": "fd7519912b689b243c3796405db97cab1365d71a15f61d81074e6699509bf742",
+        "crc": "pass",
+        "own_manifest_records": 11,
+        "direct_files": {
+          ".md": 1,
+          ".json": 3,
+          ".py": 3
+        },
+        "direct_member_count": 12
+      },
+      {
+        "name": "V15",
+        "archive_sha256": "aeb406bcf8fe2dc232c78018faaa35b956ce55a22dd5331d37e1db0d7466723b",
+        "crc": "pass",
+        "own_manifest_records": 14,
+        "direct_files": {
+          ".md": 1,
+          ".json": 4,
+          ".py": 4
+        },
+        "direct_member_count": 15
+      },
+      {
+        "name": "V16",
+        "archive_sha256": "bd901c328577d0f8bfe243e900b1a154eb8e52e426acfa229502ae30e18dc521",
+        "crc": "pass",
+        "own_manifest_records": 11,
+        "direct_files": {
+          ".md": 1,
+          ".json": 3,
+          ".py": 3
+        },
+        "direct_member_count": 12
+      },
+      {
+        "name": "V17",
+        "status": "published theorem report only; original ZIP not recovered",
+        "source": "https://github.com/Shtenco/synergy_binary_quantum_theory/blob/86802d00cf24cc7b7bb8e43b4b7fb409e70ec1a9/README.md",
+        "new_independent_verifier": "optical_matter() in main engine"
+      },
+      {
+        "name": "V18",
+        "archive_sha256": "0268f795dc9dfae7ca9e5d35374033e2daff9d98640056e137e5fef6a8f32ae6",
+        "crc": "pass",
+        "own_manifest_records": 19,
+        "direct_files": {
+          ".md": 1,
+          ".py": 6,
+          ".json": 4
+        },
+        "direct_member_count": 20
+      },
+      {
+        "name": "V19",
+        "archive_sha256": "90869e70a88341293af687a77da95342047e6dc375241515d760aa1735fe2cfc",
+        "crc": "pass",
+        "own_manifest_records": 10,
+        "direct_files": {
+          ".py": 3,
+          ".json": 3,
+          ".md": 1
+        },
+        "direct_member_count": 11
+      },
+      {
+        "name": "V20",
+        "archive_sha256": "10ba0a2f443884a57c09de1ab43bec5289800c3dc20d25733a91c90b4b67f3ec",
+        "crc": "pass",
+        "own_manifest_records": 4,
+        "direct_files": {
+          ".json": 1,
+          ".txt": 1,
+          ".py": 1,
+          ".md": 1
+        },
+        "direct_member_count": 5
+      },
+      {
+        "name": "V21",
+        "archive_sha256": "ada1325061bb4b579b92a21318dc438db22e13988afe86ba83c3405b31bad3af",
+        "crc": "pass",
+        "own_manifest_records": 4,
+        "direct_files": {
+          ".json": 1,
+          ".py": 1,
+          ".md": 1
+        },
+        "direct_member_count": 5
+      },
+      {
+        "name": "V22",
+        "archive_sha256": "74ddcce29a56caf949db81c26a5e73bee354d0c907467053af82ad211927641e",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".md": 1,
+          ".json": 2,
+          ".py": 2
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V23",
+        "archive_sha256": "c45f0ee9b91ea328605b4f00d5ec44c0a6874ec67c411f71e3c4b91b0078ab74",
+        "crc": "pass",
+        "own_manifest_records": 7,
+        "direct_files": {
+          ".md": 1,
+          ".json": 3,
+          ".py": 3
+        },
+        "direct_member_count": 8
+      },
+      {
+        "name": "V24",
+        "archive_sha256": "26010c7d9aab8b9cab2c19c4a8fc6032e7580dd64e92ff1d9b4620f9f17ad375",
+        "crc": "pass",
+        "own_manifest_records": 7,
+        "direct_files": {
+          ".md": 1,
+          ".json": 2,
+          ".py": 2
+        },
+        "direct_member_count": 8
+      },
+      {
+        "name": "V25",
+        "archive_sha256": "3262133da319312c1312d62ca5ef60f54f6eb303d12170e3232bee05b15af23d",
+        "crc": "pass",
+        "own_manifest_records": 8,
+        "direct_files": {
+          ".json": 2,
+          ".py": 2,
+          ".md": 1
+        },
+        "direct_member_count": 9
+      },
+      {
+        "name": "V26",
+        "archive_sha256": "2584d677f09a890c70ac79a2f2d5d42831f3a89e1bd32f2b7d4d59d928d17388",
+        "crc": "pass",
+        "own_manifest_records": 10,
+        "direct_files": {
+          ".md": 1,
+          ".txt": 1,
+          ".py": 3,
+          ".json": 2
+        },
+        "direct_member_count": 11
+      },
+      {
+        "name": "V27",
+        "archive_sha256": "31f6cfef550d64d81ed5c685be30544857484abb2fce535678dc1cfb53711842",
+        "crc": "pass",
+        "own_manifest_records": 6,
+        "direct_files": {
+          ".md": 1,
+          ".py": 1,
+          ".json": 1,
+          ".txt": 1
+        },
+        "direct_member_count": 7
+      },
+      {
+        "name": "V28",
+        "archive_sha256": "8c3feee30838466f84f5bcf7341a69f1a7c94b2e27af435713f70a11daa6fdae",
+        "crc": "pass",
+        "own_manifest_records": 6,
+        "direct_files": {
+          ".json": 1,
+          ".py": 1,
+          ".md": 1,
+          ".txt": 1
+        },
+        "direct_member_count": 7
+      },
+      {
+        "name": "V29",
+        "archive_sha256": "b5dbf4337076a9141ad70e2b0cf39e72117c8c16e6ec92abee11c3ac3c1fea5b",
+        "crc": "pass",
+        "own_manifest_records": 9,
+        "direct_files": {
+          ".json": 2,
+          ".py": 2,
+          ".md": 2,
+          ".txt": 1
+        },
+        "direct_member_count": 10
+      }
+    ],
+    "original_zip_versions": 28,
+    "unique_nested_zip_contents": 29,
+    "recursive_manifest_checks_including_repeated_dependencies": 1197,
+    "embedded_source_and_text_data_occurrences": 773,
+    "unique_embedded_blobs": 224,
+    "python_unique_sources": 92,
+    "python_syntax_pass": 92,
+    "python_syntax_failures": [],
+    "scope": "Static read/parse and archive checks, not execution of every historical script; binary matrices not all embedded; use original ZIPs for original script reproduction."
+  },
+  "kernel": {
+    "cell_dim": 140,
+    "kernel_dim": 3,
+    "gram": [
+      "57344/9",
+      "1",
+      "928"
+    ],
+    "matrix_unit_products": 81,
+    "two_sided_constraint_products": 90,
+    "scope": "V6 corrected constraints, not unchanged V19--V29 PW constraints"
+  },
+  "registers": {
+    "codeword_supports": [
+      96,
+      96,
+      96
+    ],
+    "logical_dimension": 3,
+    "visibility": {
+      "1": {
+        "total": 16,
+        "hidden": 16,
+        "visible": 0
+      },
+      "2": {
+        "total": 120,
+        "hidden": 120,
+        "visible": 0
+      },
+      "3": {
+        "total": 560,
+        "hidden": 560,
+        "visible": 0
+      },
+      "4": {
+        "total": 1820,
+        "hidden": 1104,
+        "visible": 716
+      }
+    },
+    "rails": {
+      "metric": 6,
+      "scalar_matter_candidate": 1
+    },
+    "physical_cells_per_reference_macrocell": 512,
+    "used_cells": 112,
+    "active_cell_fraction": "57/64"
+  },
+  "refinement": {
+    "original_tensor": "V1",
+    "exact_isometry": true,
+    "exact_local_channels": 4,
+    "local_singular_values": [
+      "2/7",
+      "2/7",
+      "1/7"
+    ],
+    "squared_leaf_contraction": "16/49",
+    "disjoint_refinement_identity": true,
+    "scope": "V1 isometric tree refinement; no implication of physical normal evolution"
+  },
+  "lorentz_V24": {
+    "positive": 196608,
+    "negative": 65536,
+    "zero": 0,
+    "spatial_lower_bound": "1026625681/2138964572833056000",
+    "approx": 4.799638544925667e-10,
+    "scope": "arithmetic of V24 certificate; inherited amplitude/angle bounds; distinct carrier from V6/V15"
+  },
+  "dispersion": {
+    "matter_mass_parameter": 0.7,
+    "TT_rank": 2,
+    "scalar_rank": 1,
+    "gapped_tensor_spectators": 4,
+    "common_limiting_speed": 1,
+    "grids": [
+      {
+        "L": 9,
+        "nonzero_modes": 124,
+        "max_relative_matter_dispersion_error": 0.15210735672459527,
+        "max_lattice_mass_shell_defect": 6.600275881396556e-14
+      },
+      {
+        "L": 27,
+        "nonzero_modes": 124,
+        "max_relative_matter_dispersion_error": 0.017903046881043723,
+        "max_lattice_mass_shell_defect": 4.7684078907650473e-14
+      },
+      {
+        "L": 81,
+        "nonzero_modes": 124,
+        "max_relative_matter_dispersion_error": 0.0020020322033440594,
+        "max_lattice_mass_shell_defect": 4.7684078907650473e-14
+      }
+    ],
+    "scope": "chosen V15 quantum reference dispersion; mass not predicted"
+  },
+  "quantum_matter": {
+    "dimension": 64,
+    "exact_heisenberg_identities": 6,
+    "conserved_scalar_number": true,
+    "conserved_tensor_number": true,
+    "mass_onsite_shift": "1/2",
+    "coupling": "3/5",
+    "one_particle_sector_unaffected_by_interaction": true,
+    "selected_two_particle_matrix": [
+      [
+        "51/10",
+        "-1",
+        "-1",
+        "0"
+      ],
+      [
+        "-1",
+        "9/2",
+        "0",
+        "-1"
+      ],
+      [
+        "-1",
+        "0",
+        "9/2",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-1",
+        "51/10"
+      ]
+    ],
+    "selected_two_particle_eigenvalues": [
+      2.7776251583843314,
+      4.5,
+      5.099999999999999,
+      6.8223748416156695
+    ],
+    "free_selected_eigenvalues": [
+      2.5,
+      4.5,
+      4.500000000000001,
+      6.500000000000001
+    ],
+    "evolution": [
+      {
+        "time": 0.0,
+        "matter_right_probability": 0.0,
+        "tensor_right_probability": 0.0,
+        "gravity_matter_entanglement_bits": -0.0,
+        "norm_error": 0.0,
+        "energy_error": 0.0,
+        "free_vs_interacting_probability_TV": 0.0
+      },
+      {
+        "time": 0.25,
+        "matter_right_probability": 0.06109452111558197,
+        "tensor_right_probability": 0.06109452111558197,
+        "gravity_matter_entanglement_bits": 0.0005720146891593333,
+        "norm_error": 0.0,
+        "energy_error": 0.0,
+        "free_vs_interacting_probability_TV": 0.00022369587983577877
+      },
+      {
+        "time": 0.5,
+        "matter_right_probability": 0.22815990411354412,
+        "tensor_right_probability": 0.22815990411354398,
+        "gravity_matter_entanglement_bits": 0.017672861524081016,
+        "norm_error": 6.661338147750939e-16,
+        "energy_error": 3.552713678800501e-15,
+        "free_vs_interacting_probability_TV": 0.003109942910304659
+      },
+      {
+        "time": 1.0,
+        "matter_right_probability": 0.6887262603594503,
+        "tensor_right_probability": 0.6887262603594498,
+        "gravity_matter_entanglement_bits": 0.20025785125096499,
+        "norm_error": 1.1102230246251565e-15,
+        "energy_error": 5.329070518200751e-15,
+        "free_vs_interacting_probability_TV": 0.02811448235995223
+      },
+      {
+        "time": 2.0,
+        "matter_right_probability": 0.7883841117202144,
+        "tensor_right_probability": 0.7883841117202149,
+        "gravity_matter_entanglement_bits": 0.3527487513059945,
+        "norm_error": 1.1102230246251565e-15,
+        "energy_error": 6.217248937900877e-15,
+        "free_vs_interacting_probability_TV": 0.04602604491989538
+      },
+      {
+        "time": 3.0,
+        "matter_right_probability": 0.2088769692455632,
+        "tensor_right_probability": 0.20887696924556318,
+        "gravity_matter_entanglement_bits": 0.7249053390119002,
+        "norm_error": 2.220446049250313e-16,
+        "energy_error": 1.7763568394002505e-15,
+        "free_vs_interacting_probability_TV": 0.19724311666936545
+      }
+    ],
+    "scope": "finite encoded reference, not Standard Model or physical graviton detection"
+  },
+  "hda": {
+    "mass_and_quartic_cancel_in_HH": "0",
+    "exact_metric_samples": 64,
+    "common_cone_checks": 192,
+    "wrong_coupling_nonzero_controls": 63,
+    "nonlinear_prequantization_exact_pairs": 49,
+    "scope": "classical ADM+scalar and finite-dimensional prequantization; not polarised quantum continuum HDA"
+  },
+  "optical": {
+    "rays": 9,
+    "Riemann_components": 20,
+    "screen_map_rank": 19,
+    "trace_rank": 9,
+    "traceless_rank": 10,
+    "symmetric_null_map_rank": 9,
+    "scalar_null_stress_checks": 9,
+    "conclusion": "If common smooth metric and R_kk=8*pi*G*T_kk on all nine rays, conserved T gives Einstein+Lambda with matter. Null focusing condition not derived from the microscopic H."
+  },
+  "historical_gate_rechecks": {
+    "V21": {
+      "scope": "Exact rational and free associative algebra checks of a constructive embedding/history lift. No physical graph embedding derived; no PW commutator amplitudes evaluated.",
+      "checks": {
+        "rational_geometries": 64,
+        "null_pairs": 192,
+        "metric_reconstruction": 64,
+        "normal_response": 64,
+        "normal_metric_variation": 64,
+        "HH": 64,
+        "DH": 64,
+        "DD": 64,
+        "operator_word_curvature": 8334,
+        "origin_connection": 81,
+        "history_nonuniqueness": 6
+      },
+      "total": 9061,
+      "word_length_max": 7,
+      "independent_clock_generators": 3,
+      "clock_degree_max_curvature": 5,
+      "passed": true
+    },
+    "V24": {
+      "scope": "fixed-Q4 all-half input, all 12 certified overlapping-square KKV output channels at each root; no physical kernel, graph refinement or HDA claimed",
+      "exact_checks": 297,
+      "three_kernel_planes": [
+        "Matrix([[sqrt(3)/6, sqrt(15)/9], [sqrt(3)/6, -sqrt(15)/9], [sqrt(3)/18, 0], [-7*sqrt(3)/18, 0]])",
+        "Matrix([[7*sqrt(2)/36, 5*sqrt(10)/36], [7*sqrt(2)/36, -7*sqrt(10)/36], [-sqrt(2)/36, sqrt(10)/36], [-13*sqrt(2)/36, sqrt(10)/36]])",
+        "Matrix([[7*sqrt(2)/36, 7*sqrt(10)/36], [7*sqrt(2)/36, -5*sqrt(10)/36], [-sqrt(2)/36, -sqrt(10)/36], [-13*sqrt(2)/36, -sqrt(10)/36]])"
+      ],
+      "normal_vectors": [
+        "Matrix([[sqrt(34)/17], [sqrt(34)/17], [-5*sqrt(34)/34], [sqrt(34)/34]])",
+        "Matrix([[sqrt(34)/17], [sqrt(34)/34], [-5*sqrt(34)/34], [sqrt(34)/17]])",
+        "Matrix([[sqrt(34)/34], [sqrt(34)/17], [-5*sqrt(34)/34], [sqrt(34)/17]])"
+      ],
+      "normal_overlap_squares_3x3": [
+        "0",
+        "5/153",
+        "5/153",
+        "5/153",
+        "0",
+        "5/153",
+        "5/153",
+        "5/153",
+        "0"
+      ],
+      "spatial_characteristic_polynomials": [
+        "x**3*(4*x**2 - 26*x + 27)*(4*x**3 - 42*x**2 + 103*x - 24)/16",
+        "x**3*(4*x**2 - 26*x + 27)*(4*x**3 - 42*x**2 + 103*x - 24)/16",
+        "x**3*(4*x**2 - 26*x + 27)*(4*x**3 - 42*x**2 + 103*x - 24)/16"
+      ],
+      "nonzero_local_spectrum_interval": [
+        "1/4",
+        "7"
+      ],
+      "epsilon_squared_exact": "32041/2022565140",
+      "pair_lower_bound_exact": "1026625681/1618052112000000000",
+      "pair_lower_bound": 6.344824578801946e-10,
+      "stack_gram_lower_exact": "96123/25000000",
+      "stack_gram_upper_exact": "1982907/250000",
+      "coherent_normalized_spatial_gap_exact": "1026625681/2138964572833056000",
+      "coherent_normalized_spatial_gap": 4.799638544925667e-10,
+      "normalized_spatial_upper_bound": 7,
+      "root_target_pairs": 192,
+      "distinct_targets": 96,
+      "anchor_dimension": 65536,
+      "spatial_form_dimension": 196608,
+      "coherent_Lorentz_form_dimension": 262144,
+      "inertia_positive_negative_zero": [
+        196608,
+        65536,
+        0
+      ]
+    },
+    "V27": {
+      "scope": "Exact all-spin analytic clock completion with explicit modified coefficients; original BQG HDA not established. 128D selected-block numerical regression only.",
+      "archive_blob": "bbc4ecc182fab5419316612438b850054f444b76",
+      "source_singular_min_numeric": 0.021909513109208214,
+      "source_singular_min_certified": "179/10000",
+      "word_count_E": 768,
+      "word_coeff_bound": "805306624",
+      "max_shell_jump": 18,
+      "damping_threshold": 19,
+      "damping_exponent": 4,
+      "weight_exponent": 8,
+      "uniform_weighted_bound_conservative_integer": "1390829017929200453154157237000000000",
+      "scalar_inequality_checks": 56430,
+      "matched_formal_word_orders": 256,
+      "selected_spin_sectors": 96,
+      "selected_root_channels": 192,
+      "clock_flux_anchor": "1",
+      "clock_flux_target": "23/16",
+      "full_first_order_probability_lower_coefficient": "96123/100000000",
+      "chain_counterexamples": [
+        {
+          "ratio": "1/2",
+          "cost_80": 13.333333333333334,
+          "last_abs": 3.3881317890172014e-21,
+          "finite_unweighted_cost": "40/3"
+        },
+        {
+          "ratio": "1",
+          "cost_80": 81.0,
+          "last_abs": 1.0,
+          "finite_unweighted_cost": null
+        },
+        {
+          "ratio": "2",
+          "cost_80": 1.1614971457568032e+41,
+          "last_abs": 2.9514790517935283e+20,
+          "finite_unweighted_cost": null
+        }
+      ],
+      "restricted_clock_regression": [
+        {
+          "clock": 0.001,
+          "probability_selected_target": 2.5032924258213268e-08,
+          "probability_anchor": 0.9999999749670757,
+          "probability_divided_by_t2": 0.02503292425821327,
+          "mean_flux_two_sector": 1.0000000109519043
+        },
+        {
+          "clock": 0.01,
+          "probability_selected_target": 2.503290119500404e-06,
+          "probability_anchor": 0.9999974967098805,
+          "probability_divided_by_t2": 0.025032901195004037,
+          "mean_flux_two_sector": 1.0000010951894274
+        },
+        {
+          "clock": 0.1,
+          "probability_selected_target": 0.0002503059496944657,
+          "probability_anchor": 0.9997496940503056,
+          "probability_divided_by_t2": 0.025030594969446564,
+          "mean_flux_two_sector": 1.0001095088529914
+        },
+        {
+          "clock": 0.5,
+          "probability_selected_target": 0.0062436860537937846,
+          "probability_anchor": 0.9937563139462062,
+          "probability_divided_by_t2": 0.024974744215175138,
+          "mean_flux_two_sector": 1.0027316126485348
+        },
+        {
+          "clock": 1.0,
+          "probability_selected_target": 0.024800923733186195,
+          "probability_anchor": 0.9751990762668138,
+          "probability_divided_by_t2": 0.024800923733186195,
+          "mean_flux_two_sector": 1.0108504041332689
+        },
+        {
+          "clock": 2.0,
+          "probability_selected_target": 0.09646536794386087,
+          "probability_anchor": 0.9035346320561392,
+          "probability_divided_by_t2": 0.02411634198596522,
+          "mean_flux_two_sector": 1.0422035984754392
+        },
+        {
+          "clock": 5.0,
+          "probability_selected_target": 0.49439257207077564,
+          "probability_anchor": 0.5056074279292244,
+          "probability_divided_by_t2": 0.019775702882831026,
+          "mean_flux_two_sector": 1.2162967502809643
+        }
+      ],
+      "restricted_tangent_probability_coefficient": 0.02503292449117508,
+      "restricted_noncommuting_generator_commutator_fro": 0.1579892362679843,
+      "restricted_unitarity_error": 1.5799326997281573e-15,
+      "restricted_all_clock_residuals": [
+        2.781571760597264e-18,
+        1.037809164385406e-17
+      ],
+      "restricted_curvature_finite_difference_error": 2.4794248629441325e-10
+    },
+    "V26_return": {
+      "source_blob": "bbc4ecc182fab5419316612438b850054f444b76",
+      "dyadic_bits": 40,
+      "source_nonzero_entries": 216,
+      "radical_enclosures": 8240,
+      "local_relative_root_matrix": [
+        [
+          -5.4569682106375694e-12,
+          2.7284841053187847e-12,
+          0.2730232488720503,
+          -0.8423699537679568
+        ],
+        [
+          -2.7284841053187847e-12,
+          9.094947017729282e-13,
+          0.5271098613011418,
+          -0.2730232488747788
+        ],
+        [
+          -0.7389395516038348,
+          2.279880847098866,
+          -1.8189894035458565e-12,
+          9.094947017729282e-13
+        ],
+        [
+          -1.4266269490317427,
+          0.7389395516020159,
+          -9.094947017729282e-13,
+          0.0
+        ]
+      ],
+      "relative_factor_norm": 12.303950444803233,
+      "exact_factor_residual": 7.087464808799066e-12,
+      "relative_factor_error_upper": 4e-06,
+      "local_difference_pd_minors": [
+        1.5504947582802262,
+        0.5403668200820849,
+        1.6060352993196905,
+        0.19187001748595928
+      ],
+      "certified_root_sum_lower": "103/50",
+      "return_adjoint_singular_lower_squared": "32041/300000000",
+      "return_adjoint_singular_lower": 0.010334569818494302,
+      "right_inverse_norm_upper": 96.76261494798196,
+      "exact_row_rank": 1048576,
+      "exact_kernel_dimension": 5242880,
+      "invariant_anchor_dimension": 243,
+      "invariant_twisted_row_dimension": 2864,
+      "target_stabilizer_characters": [
+        65536,
+        0,
+        256,
+        256
+      ],
+      "invariant_target_dimension": 16512,
+      "invariant_kernel_dimension": 13648,
+      "clock_anchor_total_doubled_spin": 32,
+      "clock_target_total_doubled_spin": 40,
+      "conditional_flux_anchor": "1",
+      "conditional_flux_target": "23/16",
+      "scope": "All 16 complete anchor-output rows restricted to 96 selected KKV input sectors; anchored solutions exist for these rows and exact finite graph invariance, not all output rows or physical continuum HDA."
+    },
+    "V29": {
+      "scope": "Exact representation inclusion and internal clock calibration on original selected KKV anchor. No full-kernel or HDA certificate.",
+      "group_elements": 384,
+      "anchor_dim": 65536,
+      "target_dim": 6291456,
+      "odd_clock_dim": 1048576,
+      "even_clock_dim": 983040,
+      "clock_carrier_dim": 2097152,
+      "off_identity_abs_anchor": 27776,
+      "off_identity_abs_signed_root_anchor": 51200,
+      "off_identity_abs_even_root_anchor": 53376,
+      "off_identity_abs_target_upper": 49152,
+      "virtual_character_identity": 3211264,
+      "virtual_character_positivity_margin": 3006336,
+      "conservative_margin": 2980736,
+      "return_gram_lower": "32041/300000000",
+      "clock_padding_c": "300000000/32041",
+      "clock_padding_c_decimal": 9363.003651571424,
+      "clock_operator_norm_over_hbar": 193.52522989596395,
+      "history_tangent_upper": 3.982870321765447,
+      "history_chart_radius_over_hbar": 0.12553760469368483,
+      "control": {
+        "description": "two independent copies of archived center; algebra only",
+        "isometry_error": 2.748530129690258e-14,
+        "clock_commutator_error": 0.0,
+        "calibration_error": 1.5461894348493377e-15,
+        "chart_error": 5.721958498152797e-17,
+        "relational_geometry_error": 2.220446049250313e-16
+      },
+      "archives": [
+        {
+          "file": "bqg_pw_hda_v19.zip",
+          "manifest_entries": 10,
+          "sha256": "90869e70a88341293af687a77da95342047e6dc375241515d760aa1735fe2cfc"
+        },
+        {
+          "file": "bqg_reverse_v18_microscopic_hda.zip",
+          "manifest_entries": 19,
+          "sha256": "0268f795dc9dfae7ca9e5d35374033e2daff9d98640056e137e5fef6a8f32ae6"
+        },
+        {
+          "file": "bqg_reverse_v20.zip",
+          "manifest_entries": 4,
+          "sha256": "10ba0a2f443884a57c09de1ab43bec5289800c3dc20d25733a91c90b4b67f3ec"
+        },
+        {
+          "file": "bqg_reverse_v21.zip",
+          "manifest_entries": 4,
+          "sha256": "ada1325061bb4b579b92a21318dc438db22e13988afe86ba83c3405b31bad3af"
+        },
+        {
+          "file": "bqg_reverse_v22.zip",
+          "manifest_entries": 8,
+          "sha256": "74ddcce29a56caf949db81c26a5e73bee354d0c907467053af82ad211927641e"
+        },
+        {
+          "file": "bqg_reverse_v23.zip",
+          "manifest_entries": 7,
+          "sha256": "c45f0ee9b91ea328605b4f00d5ec44c0a6874ec67c411f71e3c4b91b0078ab74"
+        },
+        {
+          "file": "bqg_reverse_v24.zip",
+          "manifest_entries": 7,
+          "sha256": "26010c7d9aab8b9cab2c19c4a8fc6032e7580dd64e92ff1d9b4620f9f17ad375"
+        },
+        {
+          "file": "bqg_reverse_v25.zip",
+          "manifest_entries": 8,
+          "sha256": "3262133da319312c1312d62ca5ef60f54f6eb303d12170e3232bee05b15af23d"
+        },
+        {
+          "file": "bqg_reverse_v26.zip",
+          "manifest_entries": 10,
+          "sha256": "2584d677f09a890c70ac79a2f2d5d42831f3a89e1bd32f2b7d4d59d928d17388"
+        },
+        {
+          "file": "bqg_reverse_v27.zip",
+          "manifest_entries": 6,
+          "sha256": "31f6cfef550d64d81ed5c685be30544857484abb2fce535678dc1cfb53711842"
+        },
+        {
+          "file": "bqg_reverse_v28.zip",
+          "manifest_entries": 6,
+          "sha256": "8c3feee30838466f84f5bcf7341a69f1a7c94b2e27af435713f70a11daa6fdae"
+        }
+      ]
+    }
+  },
+  "standard_model": {
+    "encoded_occupations": 5,
+    "ambient_qutrit_dimension": 243,
+    "binary_dimension": 32,
+    "even_internal_spinor_dimension": 16,
+    "odd_internal_spinor_dimension": 16,
+    "CAR_exact_checks": 50,
+    "Clifford_exact_checks": 100,
+    "gl5_exact_checks": 625,
+    "encoded_operator_checks": 10,
+    "gauge_generator_count": 12,
+    "color_generators": 8,
+    "weak_generators": 3,
+    "hypercharge_generators": 1,
+    "gauge_closure_exact_checks": 144,
+    "adjoint_checks": 144,
+    "centralizer_dimension": 12,
+    "global_group": "S(U(3)xU(2)) = (SU(3)xSU(2)xU(1))/Z6",
+    "multiplets": [
+      {
+        "bits": "00000",
+        "occupied": [],
+        "multiplet": "nu^c",
+        "color": "1",
+        "weak": "1",
+        "Y": "0",
+        "T3": "0",
+        "Q": "0"
+      },
+      {
+        "bits": "00011",
+        "occupied": [
+          0,
+          1
+        ],
+        "multiplet": "u^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3"
+      },
+      {
+        "bits": "00101",
+        "occupied": [
+          0,
+          2
+        ],
+        "multiplet": "u^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3"
+      },
+      {
+        "bits": "00110",
+        "occupied": [
+          1,
+          2
+        ],
+        "multiplet": "u^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3"
+      },
+      {
+        "bits": "01001",
+        "occupied": [
+          0,
+          3
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3"
+      },
+      {
+        "bits": "01010",
+        "occupied": [
+          1,
+          3
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3"
+      },
+      {
+        "bits": "01100",
+        "occupied": [
+          2,
+          3
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3"
+      },
+      {
+        "bits": "01111",
+        "occupied": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "multiplet": "L",
+        "color": "1",
+        "weak": "2",
+        "Y": "-1/2",
+        "T3": "1/2",
+        "Q": "0"
+      },
+      {
+        "bits": "10001",
+        "occupied": [
+          0,
+          4
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3"
+      },
+      {
+        "bits": "10010",
+        "occupied": [
+          1,
+          4
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3"
+      },
+      {
+        "bits": "10100",
+        "occupied": [
+          2,
+          4
+        ],
+        "multiplet": "Q",
+        "color": "3",
+        "weak": "2",
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3"
+      },
+      {
+        "bits": "10111",
+        "occupied": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "multiplet": "L",
+        "color": "1",
+        "weak": "2",
+        "Y": "-1/2",
+        "T3": "-1/2",
+        "Q": "-1"
+      },
+      {
+        "bits": "11000",
+        "occupied": [
+          3,
+          4
+        ],
+        "multiplet": "e^c",
+        "color": "1",
+        "weak": "1",
+        "Y": "1",
+        "T3": "0",
+        "Q": "1"
+      },
+      {
+        "bits": "11011",
+        "occupied": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "multiplet": "d^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3"
+      },
+      {
+        "bits": "11101",
+        "occupied": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "multiplet": "d^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3"
+      },
+      {
+        "bits": "11110",
+        "occupied": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "multiplet": "d^c",
+        "color": "3bar",
+        "weak": "1",
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3"
+      }
+    ],
+    "anomaly_tensor_exact_checks": 1728,
+    "mixed_gravity_U1_traces": 12,
+    "SU2_doublets_per_generation": 4,
+    "sum_Y": "0",
+    "sum_Y_cubed": "0",
+    "trace_ratio_T3sq_Qsq": "3/8",
+    "flavor_encoded_dimension": 48,
+    "flavor_copies_chosen": 3,
+    "yukawa_tensor_checks": 48,
+    "nonzero_yukawa_components": {
+      "up": 6,
+      "down": 6,
+      "charged_lepton": 2,
+      "neutrino": 2
+    },
+    "reference_Higgs_mass_squared": {
+      "W": "g^2 v^2/4",
+      "Z": "(g^2+gprime^2)v^2/4",
+      "photon": "0",
+      "gluons": "0 (8)"
+    },
+    "YM_HH_exact_rational_checks": 192,
+    "Weyl_principal_symbol": "p0^2-px^2-py^2-pz^2",
+    "historical_HDA_scope": [
+      {
+        "source": "V21/bqg_reverse_v21/README.md",
+        "sha256": "df347ccb1f5a1f30a25deaae4fb06f2ba2034c87f17be94e60e28b9108488f24",
+        "opening": "2026-12-12. Continuation of V19/V20, frozen Q4 Peter\u2013Weyl E+KKV word operators H_v, unchanged coefficients. This is an exact *constructive embedding extension* and a necessary multi-clock compatibility identity, not an unconditional proof of microscopic physical HDA. No new PW amplitudes, physical graph metric, physical relational clock, continuum limit or self-adjoint physical Hamiltonian are established. The reference embedding, a common Lorentz frame, and a choice of coherent multi-clock summation are extra inputs. No repository changes."
+      },
+      {
+        "source": "V28/bqg_reverse_v28/README.md",
+        "sha256": "c60928e6a9cefda2191828fc39f714e6ba3d88d3341af01625ae09d28aea54b3",
+        "opening": "2026-12-12. **Unchanged fixed-Q4 Peter\u2013Weyl E+KKV candidate. No physical equivalence of the V27 clock extension, no proof of a nonzero original regular kernel, and no unconditional physical HDA claimed.** This note proves an exact computational reduction, with a convergent finite-matrix scheme, for the infinite original weighted anchor problem. It distinguishes convergence of the method from positivity of its limit. The model conventions and inherited certificates are those of V19, V26, V27 and historical V60\u2013V61. We do not claim that all of the optimized historical blocks have been independently rederived from the complete production words."
+      },
+      {
+        "source": "V29/bqg_reverse_v29/README.md",
+        "sha256": "1eb5482fafefa3821bf6ca208b239e2e49ccd27c4a767670ac5cabfacec330be",
+        "opening": "2026-12-12. Consolidated reverse pass on the unchanged fixed-Q4 Peter-Weyl E+KKV candidate of V19 and the actual selected KKV return-map certificate of V26. No new independent clock Hilbert space, no modification of H_v. Exact existence and calibration of commuting internal clock observables on the original kinematic spin carrier; exact relational chart for selected first-order histories. NOT a full common physical kernel, not a physical proper-time identification, not off-shell continuum HDA. All inherited V19/V26 amplitude, covariance and interval hypotheses apply."
+      }
+    ],
+    "status": {
+      "SM_internal_representation_encoded": true,
+      "perturbative_gauge_anomalies_cancel": true,
+      "SU2_Witten_test_pass": true,
+      "physical_4d_chirality_derived": false,
+      "gauge_group_dynamically_selected": false,
+      "generation_number_dynamically_selected": false,
+      "Yukawa_values_derived": false,
+      "physical_quantum_HDA_proved": false,
+      "scope": "Exact representation on copies of the V6/V15 logical qutrit; selected 3+2 splitting and even chirality; continuum gauge/Higgs/Weyl dynamics are reference inputs."
+    }
+  },
+  "status": {
+    "unconditional_physical_quantum_HDA": false,
+    "new_fundamental_particles_derived": false,
+    "all_historical_scripts_reexecuted": false,
+    "one_executable_reference_engine": true
+  }
+}

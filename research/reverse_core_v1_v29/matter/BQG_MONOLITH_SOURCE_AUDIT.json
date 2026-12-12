@@ -1,0 +1,361 @@
+{
+  "versions": [
+    {
+      "name": "V01",
+      "archive_sha256": "c4b76ab8169388d881882c539a1146d9c5ac5ac8c33f120e39a46bc4d3084709",
+      "crc": "pass",
+      "own_manifest_records": 114,
+      "direct_files": {
+        ".md": 2,
+        ".py": 24,
+        ".json": 18,
+        ".txt": 1
+      },
+      "direct_member_count": 64
+    },
+    {
+      "name": "V02",
+      "archive_sha256": "51e0d95b99fd427a78c7fce5063c0d4e5509469d1d070c0736ae18fbaacb62e3",
+      "crc": "pass",
+      "own_manifest_records": 14,
+      "direct_files": {
+        ".md": 1,
+        ".py": 7,
+        ".json": 5
+      },
+      "direct_member_count": 15
+    },
+    {
+      "name": "V03",
+      "archive_sha256": "6edd790001f75d74aa8e9553391e9c26b2b72bfb6e157528b42821d15352d088",
+      "crc": "pass",
+      "own_manifest_records": 7,
+      "direct_files": {
+        ".md": 1,
+        ".py": 3,
+        ".json": 3
+      },
+      "direct_member_count": 8
+    },
+    {
+      "name": "V04",
+      "archive_sha256": "11ad77bd83407316bdfc747330faf0c9f4a5eb52259935ef61747034983f740c",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".py": 3,
+        ".json": 3
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V05",
+      "archive_sha256": "7e8e45f522a981a1dcd3b1e42c769214d096a7d3b8351eef84124ae4c944f082",
+      "crc": "pass",
+      "own_manifest_records": 24,
+      "direct_files": {
+        ".md": 1,
+        ".py": 5,
+        ".json": 10
+      },
+      "direct_member_count": 25
+    },
+    {
+      "name": "V06",
+      "archive_sha256": "2098ec0d36ca491c71ea20b0135e7d7aace7f47647913047e160faa932539a3c",
+      "crc": "pass",
+      "own_manifest_records": 33,
+      "direct_files": {
+        ".md": 2,
+        ".py": 7,
+        ".json": 14
+      },
+      "direct_member_count": 34
+    },
+    {
+      "name": "V07",
+      "archive_sha256": "f8d61ee890291cc093f1cd712ff36597319bd1394a99cc228350fe558c843913",
+      "crc": "pass",
+      "own_manifest_records": 14,
+      "direct_files": {
+        ".md": 1,
+        ".py": 4,
+        ".json": 4
+      },
+      "direct_member_count": 15
+    },
+    {
+      "name": "V08",
+      "archive_sha256": "16d06644dfa2522cf35d4fccb4ee300bec34b0cc1dff1ef8c8c0970674b9c37a",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".py": 2,
+        ".json": 2
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V09",
+      "archive_sha256": "316248c13d27e7a8de4fff00a3b3739207e70e87bebf4a32affddf9a4e7e89f3",
+      "crc": "pass",
+      "own_manifest_records": 5,
+      "direct_files": {
+        ".md": 1,
+        ".py": 1,
+        ".json": 1
+      },
+      "direct_member_count": 6
+    },
+    {
+      "name": "V10",
+      "archive_sha256": "e2f51b67928233d410f6da2f7f6c187fa02c36e64f4f6600a70be7bddab0e11d",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".py": 2,
+        ".json": 2
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V11",
+      "archive_sha256": "96be623ea707adf796a2fbcba32e7b212d663ed96bf279ac6fdd660c35259e5a",
+      "crc": "pass",
+      "own_manifest_records": 11,
+      "direct_files": {
+        ".md": 1,
+        ".py": 3,
+        ".json": 3
+      },
+      "direct_member_count": 12
+    },
+    {
+      "name": "V12",
+      "archive_sha256": "7a1b424395a015249d1bb3c8b003ef3c48617f105acd3b7646688ce32678c708",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".py": 2,
+        ".json": 2
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V13",
+      "archive_sha256": "f73ffe6d7390e745c82753ea7418db9836034388be255afd51f1b972b0650b54",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".json": 2,
+        ".py": 2
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V14",
+      "archive_sha256": "fd7519912b689b243c3796405db97cab1365d71a15f61d81074e6699509bf742",
+      "crc": "pass",
+      "own_manifest_records": 11,
+      "direct_files": {
+        ".md": 1,
+        ".json": 3,
+        ".py": 3
+      },
+      "direct_member_count": 12
+    },
+    {
+      "name": "V15",
+      "archive_sha256": "aeb406bcf8fe2dc232c78018faaa35b956ce55a22dd5331d37e1db0d7466723b",
+      "crc": "pass",
+      "own_manifest_records": 14,
+      "direct_files": {
+        ".md": 1,
+        ".json": 4,
+        ".py": 4
+      },
+      "direct_member_count": 15
+    },
+    {
+      "name": "V16",
+      "archive_sha256": "bd901c328577d0f8bfe243e900b1a154eb8e52e426acfa229502ae30e18dc521",
+      "crc": "pass",
+      "own_manifest_records": 11,
+      "direct_files": {
+        ".md": 1,
+        ".json": 3,
+        ".py": 3
+      },
+      "direct_member_count": 12
+    },
+    {
+      "name": "V17",
+      "status": "published theorem report only; original ZIP not recovered",
+      "source": "https://github.com/Shtenco/synergy_binary_quantum_theory/blob/86802d00cf24cc7b7bb8e43b4b7fb409e70ec1a9/README.md",
+      "new_independent_verifier": "optical_matter() in main engine"
+    },
+    {
+      "name": "V18",
+      "archive_sha256": "0268f795dc9dfae7ca9e5d35374033e2daff9d98640056e137e5fef6a8f32ae6",
+      "crc": "pass",
+      "own_manifest_records": 19,
+      "direct_files": {
+        ".md": 1,
+        ".py": 6,
+        ".json": 4
+      },
+      "direct_member_count": 20
+    },
+    {
+      "name": "V19",
+      "archive_sha256": "90869e70a88341293af687a77da95342047e6dc375241515d760aa1735fe2cfc",
+      "crc": "pass",
+      "own_manifest_records": 10,
+      "direct_files": {
+        ".py": 3,
+        ".json": 3,
+        ".md": 1
+      },
+      "direct_member_count": 11
+    },
+    {
+      "name": "V20",
+      "archive_sha256": "10ba0a2f443884a57c09de1ab43bec5289800c3dc20d25733a91c90b4b67f3ec",
+      "crc": "pass",
+      "own_manifest_records": 4,
+      "direct_files": {
+        ".json": 1,
+        ".txt": 1,
+        ".py": 1,
+        ".md": 1
+      },
+      "direct_member_count": 5
+    },
+    {
+      "name": "V21",
+      "archive_sha256": "ada1325061bb4b579b92a21318dc438db22e13988afe86ba83c3405b31bad3af",
+      "crc": "pass",
+      "own_manifest_records": 4,
+      "direct_files": {
+        ".json": 1,
+        ".py": 1,
+        ".md": 1
+      },
+      "direct_member_count": 5
+    },
+    {
+      "name": "V22",
+      "archive_sha256": "74ddcce29a56caf949db81c26a5e73bee354d0c907467053af82ad211927641e",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".md": 1,
+        ".json": 2,
+        ".py": 2
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V23",
+      "archive_sha256": "c45f0ee9b91ea328605b4f00d5ec44c0a6874ec67c411f71e3c4b91b0078ab74",
+      "crc": "pass",
+      "own_manifest_records": 7,
+      "direct_files": {
+        ".md": 1,
+        ".json": 3,
+        ".py": 3
+      },
+      "direct_member_count": 8
+    },
+    {
+      "name": "V24",
+      "archive_sha256": "26010c7d9aab8b9cab2c19c4a8fc6032e7580dd64e92ff1d9b4620f9f17ad375",
+      "crc": "pass",
+      "own_manifest_records": 7,
+      "direct_files": {
+        ".md": 1,
+        ".json": 2,
+        ".py": 2
+      },
+      "direct_member_count": 8
+    },
+    {
+      "name": "V25",
+      "archive_sha256": "3262133da319312c1312d62ca5ef60f54f6eb303d12170e3232bee05b15af23d",
+      "crc": "pass",
+      "own_manifest_records": 8,
+      "direct_files": {
+        ".json": 2,
+        ".py": 2,
+        ".md": 1
+      },
+      "direct_member_count": 9
+    },
+    {
+      "name": "V26",
+      "archive_sha256": "2584d677f09a890c70ac79a2f2d5d42831f3a89e1bd32f2b7d4d59d928d17388",
+      "crc": "pass",
+      "own_manifest_records": 10,
+      "direct_files": {
+        ".md": 1,
+        ".txt": 1,
+        ".py": 3,
+        ".json": 2
+      },
+      "direct_member_count": 11
+    },
+    {
+      "name": "V27",
+      "archive_sha256": "31f6cfef550d64d81ed5c685be30544857484abb2fce535678dc1cfb53711842",
+      "crc": "pass",
+      "own_manifest_records": 6,
+      "direct_files": {
+        ".md": 1,
+        ".py": 1,
+        ".json": 1,
+        ".txt": 1
+      },
+      "direct_member_count": 7
+    },
+    {
+      "name": "V28",
+      "archive_sha256": "8c3feee30838466f84f5bcf7341a69f1a7c94b2e27af435713f70a11daa6fdae",
+      "crc": "pass",
+      "own_manifest_records": 6,
+      "direct_files": {
+        ".json": 1,
+        ".py": 1,
+        ".md": 1,
+        ".txt": 1
+      },
+      "direct_member_count": 7
+    },
+    {
+      "name": "V29",
+      "archive_sha256": "b5dbf4337076a9141ad70e2b0cf39e72117c8c16e6ec92abee11c3ac3c1fea5b",
+      "crc": "pass",
+      "own_manifest_records": 9,
+      "direct_files": {
+        ".json": 2,
+        ".py": 2,
+        ".md": 2,
+        ".txt": 1
+      },
+      "direct_member_count": 10
+    }
+  ],
+  "original_zip_versions": 28,
+  "unique_nested_zip_contents": 29,
+  "recursive_manifest_checks_including_repeated_dependencies": 1197,
+  "embedded_source_and_text_data_occurrences": 773,
+  "unique_embedded_blobs": 224,
+  "python_unique_sources": 92,
+  "python_syntax_pass": 92,
+  "python_syntax_failures": [],
+  "scope": "Static read/parse and archive checks, not execution of every historical script; binary matrices not all embedded; use original ZIPs for original script reproduction."
+}
