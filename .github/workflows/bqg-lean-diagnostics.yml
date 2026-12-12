@@ -22,6 +22,8 @@ jobs:
             modules: Core
           - lane: Continuation and weak limits
             modules: Continuation
+          - lane: Historical optical and HDA composition
+            modules: OpticalV17 HistoricalChain
           - lane: Exact V4 certificates and spectrum
             modules: V4Data V4Spectral
     defaults:
@@ -60,9 +62,9 @@ jobs:
           module = os.environ["BQG_MODULE"]
           out = pathlib.Path(os.environ["BQG_AUDIT"])
           source = pathlib.Path(f"BQG/{module}.lean").read_text()
-          ns = "BQG.V4" if module.startswith("V4") else "BQG"
+          ns = "BQG.V4" if module.startswith("V4") else ("BQG.V17" if module == "OpticalV17" else "BQG")
           names = re.findall(r"^theorem\s+([^\s(:{]+)", source, re.M)
-          expected = {"Core": 32, "Continuation": 10, "V4Data": 6, "V4Spectral": 24}
+          expected = {"Core": 32, "Continuation": 10, "V4Data": 6, "V4Spectral": 24, "OpticalV17": 5, "HistoricalChain": 4}
           assert len(names) == expected[module], (module, len(names), expected[module])
           names = [f"{ns}.{n}" for n in names]
           (out / f"{module}.names.json").write_text(json.dumps(names, indent=2))
