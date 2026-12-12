@@ -1,0 +1,107 @@
+name: BQG V4 isolated exact certificates
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - bqg/lean/continuation
+    paths:
+      - '.github/workflows/bqg-v4-isolated.yml'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - name: Active intertwining
+            proofs: active_intertwines
+          - name: Basis right inverse
+            proofs: basis_right_inverse
+          - name: Basis left inverse
+            proofs: basis_left_inverse
+          - name: Small blocks and gap witness
+            proofs: small_blocks_annihilator gap_witness_nonzero gap_witness_equation
+    defaults:
+      run:
+        working-directory: formal/lean4
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and restore Mathlib
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Extract unchanged theorem bodies and required definitions
+        run: |
+          mkdir -p "$RUNNER_TEMP/v4-isolated"
+          python3 - <<'PY'
+          import pathlib, os, re, hashlib, json
+          src = pathlib.Path("BQG/V4Data.lean").read_text()
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "v4-isolated"
+          pattern = r"^theorem\s+(\w+)[\s\S]*?(?=\n\n)"
+          items = list(re.finditer(pattern, src, re.M))
+          names = ["active_intertwines", "basis_right_inverse", "basis_left_inverse",
+                   "small_blocks_annihilator", "gap_witness_nonzero", "gap_witness_equation"]
+          assert [m.group(1) for m in items] == names
+          header = src[:src.index("private def activeRows")]
+          dense = src[src.index("private def activeRows"):src.index("/-- Direct check of the entire archived")]
+          small = re.sub(pattern, "", src[src.index("def smallBlocks"):src.index("end BQG.V4")], flags=re.M)
+          manifest = {"source_sha256": hashlib.sha256(src.encode()).hexdigest(), "proofs": {}}
+          for i, m in enumerate(items):
+              name = m.group(1)
+              proof = m.group(0)
+              assert not any(re.search(r"\b"+other+r"\b", proof) for other in names if other != name)
+              body = header + (dense if i < 3 else small) + "\n#check QMat\n" + proof + "\nend BQG.V4\n#print axioms BQG.V4." + name + "\n"
+              (out / (name + ".lean")).write_text(body)
+              manifest["proofs"][name] = hashlib.sha256(proof.encode()).hexdigest()
+          (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+          PY
+      - name: Compile individual certificates without suppressing failures
+        env:
+          PROOFS: ${{ matrix.proofs }}
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/v4-isolated"
+          failed=0
+          for proof in $PROOFS; do
+            echo "::group::$proof"
+            limit=480
+            case "$proof" in small_*|gap_*) limit=180;; esac
+            timeout --kill-after=15s "$limit" lake env lean "$out/$proof.lean" 2>&1 | tee "$out/$proof.log"
+            rc=$?
+            if [ "$rc" -eq 0 ]; then
+              python3 - "$out/$proof.log" "$proof" <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          name = "BQG.V4." + sys.argv[2]
+          m = re.search(r"'"+re.escape(name)+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
+          assert m is not None, "Missing axiom report"
+          axioms = {x.strip() for x in (m.group(1) or "").split(",") if x.strip()}
+          allowed = {"propext","Classical.choice","Quot.sound","Lean.trustCompiler"}
+          assert not axioms-allowed, axioms-allowed
+          assert "sorryAx" not in log
+          print("PASS:", name, "axioms:", sorted(axioms))
+          PY
+              rc=$?
+            fi
+            printf '%s %s\n' "$proof" "$rc" | tee -a "$out/exit-codes.txt"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Preserve per-theorem logs and source manifests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-isolated-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/v4-isolated
+          if-no-files-found: warn
