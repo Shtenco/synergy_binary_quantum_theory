@@ -85,13 +85,13 @@ jobs:
               name, axioms = match.groups()
               reports[name] = sorted(x.strip() for x in (axioms or "").split(",") if x.strip())
           standard = {"propext", "Classical.choice", "Quot.sound"}
-          # Lean 4.19 native_decide may depend on Lean.trustCompiler.
+          # Lean 4.19 native_decide reports Lean.ofReduceBool in actual V4 logs.
           # Only the archived computational certificate and its dependents may use it.
-          allowed = standard | ({"Lean.trustCompiler"} if module.startswith("V4") else set())
+          allowed = standard | ({"Lean.trustCompiler", "Lean.ofReduceBool"} if module.startswith("V4") else set())
           missing = sorted(set(names) - set(reports))
           unexpected = {n: sorted(set(reports[n]) - allowed) for n in names
                         if n in reports and set(reports[n]) - allowed}
-          compiler_trusted = [n for n in names if "Lean.trustCompiler" in reports.get(n, [])]
+          compiler_trusted = [n for n in names if {"Lean.trustCompiler", "Lean.ofReduceBool"} & set(reports.get(n, []))]
           report = {"module": module, "expected": len(names),
                     "reported": len(set(names) & set(reports)),
                     "compiler_trusted": compiler_trusted,

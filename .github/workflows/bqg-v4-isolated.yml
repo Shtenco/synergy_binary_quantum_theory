@@ -6,6 +6,7 @@ on:
       - bqg/lean/continuation
     paths:
       - '.github/workflows/bqg-v4-isolated.yml'
+      - 'formal/lean4/BQG/V4Data.lean'
 permissions:
   contents: read
 jobs:
@@ -54,7 +55,7 @@ jobs:
           assert [m.group(1) for m in items] == names
           header = src[:src.index("private def activeRows")]
           dense = src[src.index("private def activeRows"):src.index("/-- Direct check of the entire archived")]
-          small = re.sub(pattern, "", src[src.index("def smallBlocks"):src.index("end BQG.V4")], flags=re.M)
+          small = re.sub(pattern, "", src[src.index("private def smallRows"):src.index("end BQG.V4")], flags=re.M)
           manifest = {"source_sha256": hashlib.sha256(src.encode()).hexdigest(), "proofs": {}}
           for i, m in enumerate(items):
               name = m.group(1)
@@ -69,6 +70,7 @@ jobs:
         env:
           PROOFS: ${{ matrix.proofs }}
         run: |
+          set +e
           set -uo pipefail
           out="$RUNNER_TEMP/v4-isolated"
           failed=0
@@ -86,10 +88,11 @@ jobs:
           m = re.search(r"'"+re.escape(name)+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
           assert m is not None, "Missing axiom report"
           axioms = {x.strip() for x in (m.group(1) or "").split(",") if x.strip()}
-          allowed = {"propext","Classical.choice","Quot.sound","Lean.trustCompiler"}
+          allowed = {"propext","Classical.choice","Quot.sound","Lean.trustCompiler","Lean.ofReduceBool"}
           assert not axioms-allowed, axioms-allowed
           assert "sorryAx" not in log
-          print("PASS:", name, "axioms:", sorted(axioms))
+          print("PASS:", name, "axioms:", sorted(axioms),
+                "native certificate:", bool(axioms & {"Lean.trustCompiler", "Lean.ofReduceBool"}))
           PY
               rc=$?
             fi

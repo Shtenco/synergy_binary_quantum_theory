@@ -1,0 +1,18 @@
+{
+  "previous_blob": "c0db78e1fe74b6879d79ce9344fb926151d41cd2",
+  "normal_form_coefficients_preserved": 96,
+  "small_matrix_entries_preserved": 400,
+  "exact_small_annihilator_checks": 400,
+  "gap_witness_checks": 4,
+  "normal_structure_checks": 32,
+  "scope": "Representation-only changes and explicit nonzero witness. Native computation dependencies classified separately and permitted only in V4. Independent certificate runner fixed to continue after a timeout.",
+  "prior_isolated_results": {
+    "basis_left_inverse": "Lean compiled, audit rejected actual Lean.ofReduceBool",
+    "basis_right_inverse": "Lean compiled, audit rejected actual Lean.ofReduceBool",
+    "active_intertwines": "timeout 480 s",
+    "small_blocks_annihilator": "timeout 180 s",
+    "gap_witness_nonzero": "not reached",
+    "gap_witness_equation": "not reached"
+  },
+  "lean_status": "New version not yet compiled."
+}
