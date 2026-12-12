@@ -1,0 +1,49 @@
+# Reverse Core V1–V29: physical equivalence, mass identifiability, and Einstein–Schrödinger backreaction
+
+Date: 2026-12-12. No GitHub writes. The original SM monolith is preserved. The new unified monolith retains its definitions and embedded archive payload, adds an `unification` command, and does not alter any historical amplitude or claim a full physical quantum gravity theory.
+
+## 1. Re-audit
+
+All 28 available independent historical archives (V1–V16, V18–V29) and recursively embedded dependencies were checked. V17 remains available as a published theorem report at https://github.com/Shtenco/synergy_binary_quantum_theory/blob/86802d00cf24cc7b7bb8e43b4b7fb409e70ec1a9/README.md; its original ZIP is missing. 84 recursive ZIP instances, 29 unique ZIP digests, 1230 regular archive members, 1197 manifest entries, 773 byte comparisons to the monolith payload, 92 distinct Python sources parsed, 88 distinct JSON files parsed. CRC and SHA checks passed. This is an integrity/static audit, not execution of every historical program. The current SM monolith self-test was also re-executed, including original V21, V24, V26, V27 and V29 gates, and the independent V17 optical reconstruction. Logs and output are supplied.
+
+The original V6 140D kernel is inverse-designed, not the unmodified Peter–Weyl constraints. V9 exact nonlinear prequantization and V21/V27 exact geometric HDA representations have different scopes. V24 local Lorentzian form is strict, but on a specific channel carrier with clock alignment. V28/V29 explicitly do not prove full original physical quantum HDA. Merely packaging the source texts in one Python program does not identify their Hilbert spaces or dynamics.
+
+## 2. Correcting the equivalence criterion
+
+Equal Gram kernels on two dense labelled families are sufficient for a unique label-preserving unitary: extend the map between finite linear combinations by norm equality. This theorem is true. Its hypotheses are stronger than needed for operational equivalence. In particular, separate ray representatives can differ by phases, e.g. <0|+> = 1/sqrt(2), <0|i+> = i/sqrt(2), with the same ray density matrix. If these histories are coherently combined, relative phases must be handled consistently and are not automatically unobservable.
+
+A more intrinsic sufficient criterion is common *-algebra A of physically identified observables and equality of positive normalized states omega_1(a)=omega_2(a) for all a in A. In their cyclic GNS representations (pi_i,H_i,Omega_i), define U pi_1(a)Omega_1=pi_2(a)Omega_2. For any a,b the Gram form is omega_i(a* b), so equality gives an isometry and cyclicity gives a unitary. It intertwines pi_i(b) on the cyclic domain. Dynamics must be matched as well, e.g. the identified algebra has matching relational-time automorphisms. The statement requires identified observables; equality of a finite set of expectations is not enough. No claim of this condition for the complete BQG physical algebra is made.
+
+Crucially, even all predictions on a physical common kernel cannot determine off-shell constraint brackets. Exact example on C^3: C1=diag(0,1,-1), C2a=C1, C2b=0 direct_sum sigma_x. Both common kernels are span(e0); their compressed observables can be identical. Yet [C1,C2a]=0 and [C1,C2b]=0 direct_sum [[0,2],[-2,0]]. Thus an on-shell empirical equivalence theorem cannot be used to prove the off-shell HDA. This finite example is a logical counterexample to the implication, not a counterexample to full BQG. To transfer a full operator HDA one needs an identified common invariant off-shell core and corresponding deformation generators and metric operators (including ordering), or an independent direct derivation. This avoids unnecessarily requiring equality of arbitrary gauge-dependent history amplitudes.
+
+## 3. Mass freedom proved on the actual encoded V6/V15 logical carrier
+
+Let W be the original three-column rational kernel matrix, D the physical Gram metric and Wi=(W^T D W)^(-1) W^T D. The archived corrected local constraints G_v satisfy G_v W=0 and Wi G_v=0. For every logical Hermitian mass operator A (Hermitian in normalized logical coordinates), its encoded operator J A J^dagger_D acts inside the kernel and obeys both G_v J A J^dagger_D=0 and J A J^dagger_D G_v=0. Here J is W with its columns normalized in D. In particular diagonal arbitrary mass spectra can be encoded by W diag(m_i) Wi. This exact assertion only concerns the V6 local constraints, not every full graph-changing constraint.
+
+For the actual original SM module, preserve its 12 gauge generators and four invariant Yukawa tensors T_f. On three flavor copies the invariant tensor is T_f tensor Y_f, since the generators act trivially on flavor. Every complex 3x3 matrix Y_f is admissible under the same internal gauge invariance, and changing Y_f does not alter the representation anomaly tensor. After a chosen Higgs vacuum v, Dirac masses are v/sqrt(2) times singular values of Y_f. A Majorana singlet matrix is an additional invariant in the extended neutrino sector. A local potential term does not affect the derivative-of-lapse part of the classical HH relation; the nonlinear geometric HDA alone therefore cannot select its coupling constants.
+
+New exact calculations: two different diagonal flavor choices, 96 invariance identities using the actual SM tensors captured during a run, 80 two-sided products of encoded mass operators with the five actual V6 rational constraints (140D), and 1728 original anomaly checks. In units v/sqrt(2)=1, family A has masses (1,2,3) in each of four sectors. Family B has (1,3,9), (2,5,7), (1,4,16), (1,1,1), respectively. Both satisfy the checks. These are deliberately arbitrary counterexamples to mass identifiability, not fits or predictions. Actual numerical masses require further physical selection of Y_f, electroweak scale, gauge couplings, RG flow and, for confined hadrons, QCD bound-state dynamics. Even dimensionless mass ratios are not fixed by these data. At a chosen electroweak vacuum, the usual gauge boson mass relations and the conditional normalization sin^2(theta_W)=3/8 remain valid; they are not absolute mass predictions.
+
+## 4. A self-consistent coupled quantum matter and Einstein metric model
+
+Use units c=hbar=1, kappa=8 pi G, flat homogeneous metric ds^2=-N^2 dt^2+a^2 dx^2 and unit comoving volume, Lambda=0. Take the scalar logical register of V15, represented on the V6 three-dimensional kernel by its exact matrix units. Define Hermitian positive 3x3 matrices K=P_3 p^2 P_3/2 and V=m^2 P_3 x^2 P_3/2 by compressing oscillator quadratic operators onto the first three oscillator states. This is a chosen finite regulator/reference scalar Hamiltonian, not the exact canonical CCR (finite matrices cannot satisfy the canonical commutator globally). H_m(a)=a^(-3)K+a^3 V. The parameters G=0.02, m=0.7 or 1.4 are dimensionless chosen controls.
+
+The shared action is
+
+S=integral dt [ -3 a (da/dt)^2/(kappa N) + (i/2)(<psi|d psi/dt>-<d psi/dt|psi>) - N <psi|H_m(a)|psi> ].
+
+Variation with respect to psi* gives i d psi/dt=N H_m(a)psi. Variation with respect to the lapse gives the Friedmann constraint, H^2=kappa rho/3, with H=(da/dt)/(N a), rho=<H_m>/a^3. Define p= -<partial_a H_m>/(3a^2). Variation of a yields the acceleration equation dH/dtau= -kappa(rho+p)/2 on the constraint, with dtau=N dt. Because H_m is Hermitian, norm is exactly preserved. The state contribution to d<H_m>/dtau vanishes by the commutator of H_m with itself, giving d<H_m>/dtau=<partial_a H_m> da/dtau. Thus rho'+3H(rho+p)=0 exactly. Differentiating C=H^2-kappa rho/3 and using the two evolution equations gives C'=0 identically. This proves compatibility and propagation of the constraint, not just numerical conservation. The lapse is arbitrary positive; reparametrizing coordinate time to proper time leaves the equations unchanged. These identities apply to any finite positive matrices K,V and the declared homogeneous model.
+
+Numerical test: 2 masses x 2 initial quantum states, each integrated with N=1 and N=1+0.4 sin(t), compared at 101 equal proper times. Worst deviations: Friedmann constraint 2.112271468845961e-10; state norm 4.718085921950887e-10; matched evolution 6.788028704348372e-10. For initial oscillator basis state 0 and m=.7, a(4)=1.931003020526553; m=1.4 gives a(4)=2.838832211130892. These illustrate backreaction within the regulator. No real cosmological data or SM masses were fitted. The initial basis vector is not asserted to be the instantaneous ground state for arbitrary m and a. Finite-dimensional quantum matter with classical mean geometry is semiclassical, not a quantum superposition of spacetime geometries; this homogeneous system only tests time reparameterization, not full local HH/DH/DD. A continuum QFT source additionally requires renormalization. A fully quantum metric with compatible local constraints remains to be derived from the original microdynamics.
+
+## 5. Reproduction
+
+Requirements: Python 3.10+, numpy, scipy, sympy. The integrated file retains the historical `self-test`, `matter`, `standard-model`, `inventory`, and source extraction modes. Run:
+
+```
+OPENBLAS_NUM_THREADS=1 python BQG_REVERSE_CORE_V1_V29_SM_GR_UNIFIED.py unification --output unified_results.json
+```
+
+For the full archive byte audit, add `--archives /path/to/BQG_originals_V1-V28_recovered.zip --v29 /path/to/bqg_reverse_v29.zip` using the previously delivered archives. The separate verify.py accepts `--monolith /path/to/BQG_REVERSE_CORE_V1_V29_SM_MONOLITH.py --archives ... --v29 ...`. Both new implementations returned identical parsed JSON. The previous SM monolith self-test was re-executed without modifying it.
+
+Context: standard electroweak mass relations https://cds.cern.ch/record/1226997 ; semiclassical Einstein equations with renormalized sources https://doi.org/10.1103/PhysRevD.77.124033 .

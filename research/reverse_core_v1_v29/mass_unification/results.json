@@ -1,0 +1,474 @@
+{
+  "archive_audit": {
+    "versions": [
+      {
+        "version": 1,
+        "zip_instances": 1,
+        "members": 64,
+        "embedded_byte_comparisons": 45,
+        "sha256_manifest_entries": 114
+      },
+      {
+        "version": 2,
+        "zip_instances": 2,
+        "members": 67,
+        "embedded_byte_comparisons": 49,
+        "sha256_manifest_entries": 65
+      },
+      {
+        "version": 3,
+        "zip_instances": 1,
+        "members": 8,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 7
+      },
+      {
+        "version": 4,
+        "zip_instances": 1,
+        "members": 9,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 8
+      },
+      {
+        "version": 5,
+        "zip_instances": 1,
+        "members": 25,
+        "embedded_byte_comparisons": 16,
+        "sha256_manifest_entries": 24
+      },
+      {
+        "version": 6,
+        "zip_instances": 1,
+        "members": 34,
+        "embedded_byte_comparisons": 23,
+        "sha256_manifest_entries": 33
+      },
+      {
+        "version": 7,
+        "zip_instances": 2,
+        "members": 49,
+        "embedded_byte_comparisons": 32,
+        "sha256_manifest_entries": 47
+      },
+      {
+        "version": 8,
+        "zip_instances": 3,
+        "members": 58,
+        "embedded_byte_comparisons": 37,
+        "sha256_manifest_entries": 55
+      },
+      {
+        "version": 9,
+        "zip_instances": 4,
+        "members": 64,
+        "embedded_byte_comparisons": 40,
+        "sha256_manifest_entries": 60
+      },
+      {
+        "version": 10,
+        "zip_instances": 5,
+        "members": 73,
+        "embedded_byte_comparisons": 45,
+        "sha256_manifest_entries": 68
+      },
+      {
+        "version": 11,
+        "zip_instances": 6,
+        "members": 85,
+        "embedded_byte_comparisons": 52,
+        "sha256_manifest_entries": 79
+      },
+      {
+        "version": 12,
+        "zip_instances": 7,
+        "members": 94,
+        "embedded_byte_comparisons": 57,
+        "sha256_manifest_entries": 87
+      },
+      {
+        "version": 13,
+        "zip_instances": 8,
+        "members": 103,
+        "embedded_byte_comparisons": 62,
+        "sha256_manifest_entries": 95
+      },
+      {
+        "version": 14,
+        "zip_instances": 9,
+        "members": 115,
+        "embedded_byte_comparisons": 69,
+        "sha256_manifest_entries": 106
+      },
+      {
+        "version": 15,
+        "zip_instances": 10,
+        "members": 130,
+        "embedded_byte_comparisons": 78,
+        "sha256_manifest_entries": 120
+      },
+      {
+        "version": 16,
+        "zip_instances": 11,
+        "members": 142,
+        "embedded_byte_comparisons": 85,
+        "sha256_manifest_entries": 131
+      },
+      {
+        "version": 18,
+        "zip_instances": 1,
+        "members": 20,
+        "embedded_byte_comparisons": 11,
+        "sha256_manifest_entries": 19
+      },
+      {
+        "version": 19,
+        "zip_instances": 1,
+        "members": 11,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 10
+      },
+      {
+        "version": 20,
+        "zip_instances": 1,
+        "members": 5,
+        "embedded_byte_comparisons": 4,
+        "sha256_manifest_entries": 4
+      },
+      {
+        "version": 21,
+        "zip_instances": 1,
+        "members": 5,
+        "embedded_byte_comparisons": 3,
+        "sha256_manifest_entries": 4
+      },
+      {
+        "version": 22,
+        "zip_instances": 1,
+        "members": 9,
+        "embedded_byte_comparisons": 5,
+        "sha256_manifest_entries": 8
+      },
+      {
+        "version": 23,
+        "zip_instances": 1,
+        "members": 8,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 7
+      },
+      {
+        "version": 24,
+        "zip_instances": 1,
+        "members": 8,
+        "embedded_byte_comparisons": 5,
+        "sha256_manifest_entries": 7
+      },
+      {
+        "version": 25,
+        "zip_instances": 1,
+        "members": 9,
+        "embedded_byte_comparisons": 5,
+        "sha256_manifest_entries": 8
+      },
+      {
+        "version": 26,
+        "zip_instances": 1,
+        "members": 11,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 10
+      },
+      {
+        "version": 27,
+        "zip_instances": 1,
+        "members": 7,
+        "embedded_byte_comparisons": 4,
+        "sha256_manifest_entries": 6
+      },
+      {
+        "version": 28,
+        "zip_instances": 1,
+        "members": 7,
+        "embedded_byte_comparisons": 4,
+        "sha256_manifest_entries": 6
+      },
+      {
+        "version": 29,
+        "zip_instances": 1,
+        "members": 10,
+        "embedded_byte_comparisons": 7,
+        "sha256_manifest_entries": 9
+      }
+    ],
+    "counts": {
+      "zip_instances": 84,
+      "members": 1230,
+      "embedded_byte_comparisons": 773,
+      "sha256_manifest_entries": 1197
+    },
+    "unique_zip_hashes": 29,
+    "unique_python_parsed": 92,
+    "unique_json_parsed": 88,
+    "nontext_members_by_extension": {
+      "": 85,
+      ".log": 294,
+      ".npz": 22
+    },
+    "missing_original": "V17 original ZIP (theorem published; independent optical gate re-executed)",
+    "scope": "Recursive integrity and source audit; not execution of every historical program."
+  },
+  "equivalence": {
+    "gram_pair": [
+      "sqrt(2)/2",
+      "sqrt(2)*I/2"
+    ],
+    "same_ray_density": true,
+    "fixed_seed_energies_agree_but_spectra_differ": true,
+    "same_kernel_different_offshell_brackets": true,
+    "commutator_witness": "Matrix([[0, 0, 0], [0, 0, 2], [0, -2, 0]])",
+    "scope": "Illustrative phase choice for individual vectors; coherent history insertions may distinguish relative phases unless rephasing is a gauge convention. Not a counterexample to the sufficient Gram theorem."
+  },
+  "masses": {
+    "same_original_gauge_generators": 12,
+    "same_original_yukawa_tensors": 4,
+    "new_exact_flavor_invariance_checks": 96,
+    "original_V6_cell_dim": 140,
+    "V6_two_sided_mass_operator_constraint_checks": 80,
+    "base_original_anomaly_checks": 1728,
+    "different_mass_examples": [
+      {
+        "Y_diagonal_and_mass_ratios_in_units_v_over_sqrt2": {
+          "up": [
+            1,
+            2,
+            3
+          ],
+          "down": [
+            1,
+            2,
+            3
+          ],
+          "charged_lepton": [
+            1,
+            2,
+            3
+          ],
+          "neutrino": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "Y_diagonal_and_mass_ratios_in_units_v_over_sqrt2": {
+          "up": [
+            1,
+            3,
+            9
+          ],
+          "down": [
+            2,
+            5,
+            7
+          ],
+          "charged_lepton": [
+            1,
+            4,
+            16
+          ],
+          "neutrino": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "local_potential_HH_contribution": "0",
+    "scope": "Both parameter choices preserve the tested representation/invariance; not physically selected spectra. A gauge-invariant Majorana mass of the neutral singlet is additionally allowed."
+  },
+  "quantum_frw": {
+    "logical_dim": 3,
+    "G_chosen": 0.02,
+    "hbar_c": 1,
+    "cases": [
+      {
+        "chosen_mass": 0.7,
+        "seed": "vacuum",
+        "max_lapse_reparameterization_defect": 1.8424030044158583e-13,
+        "max_Friedmann_residual": 2.6367796834847468e-15,
+        "max_norm_error": 2.2648549702353193e-14,
+        "samples": [
+          {
+            "proper_time": 0.0,
+            "scale_factor": 1.0,
+            "Hubble": 0.24982588747228981,
+            "rho": 0.3724999999999999,
+            "pressure": 0.1275
+          },
+          {
+            "proper_time": 1.0,
+            "scale_factor": 1.2323755798338478,
+            "Hubble": 0.18301388132634805,
+            "rho": 0.19990306938660948,
+            "pressure": -0.07029592058455533
+          },
+          {
+            "proper_time": 2.0,
+            "scale_factor": 1.4604780710069922,
+            "Hubble": 0.1579465093804823,
+            "rho": 0.14889203448869615,
+            "pressure": -0.05610322160627999
+          },
+          {
+            "proper_time": 3.0,
+            "scale_factor": 1.6912762111579396,
+            "Hubble": 0.13691739966220504,
+            "rho": 0.11188418023919565,
+            "pressure": -0.05383449683430498
+          },
+          {
+            "proper_time": 4.0,
+            "scale_factor": 1.931003020526553,
+            "Hubble": 0.1299627040558612,
+            "rho": 0.10080657910612756,
+            "pressure": -0.08262511643686865
+          }
+        ]
+      },
+      {
+        "chosen_mass": 0.7,
+        "seed": "superposition",
+        "max_lapse_reparameterization_defect": 5.594503061256178e-11,
+        "max_Friedmann_residual": 9.686779156581338e-12,
+        "max_norm_error": 8.628397996091053e-11,
+        "samples": [
+          {
+            "proper_time": 0.0,
+            "scale_factor": 1.0,
+            "Hubble": 0.432711130147991,
+            "rho": 1.1174999999999997,
+            "pressure": 0.38249999999999995
+          },
+          {
+            "proper_time": 1.0,
+            "scale_factor": 1.412789520079203,
+            "Hubble": 0.3100356070782248,
+            "rho": 0.5736863924727507,
+            "pressure": -0.48024948419635644
+          },
+          {
+            "proper_time": 2.0,
+            "scale_factor": 1.9095260137457544,
+            "Hubble": 0.29335655354400986,
+            "rho": 0.5136212563765142,
+            "pressure": -0.4584715889514638
+          },
+          {
+            "proper_time": 3.0,
+            "scale_factor": 2.55179277736444,
+            "Hubble": 0.28849868911521254,
+            "rho": 0.4967513861583684,
+            "pressure": -0.48692317238630317
+          },
+          {
+            "proper_time": 4.0,
+            "scale_factor": 3.4035301392085375,
+            "Hubble": 0.28776320492831114,
+            "rho": 0.4942218281244298,
+            "pressure": -0.49379625040246083
+          }
+        ]
+      },
+      {
+        "chosen_mass": 1.4,
+        "seed": "vacuum",
+        "max_lapse_reparameterization_defect": 3.345797819827525e-11,
+        "max_Friedmann_residual": 5.096201238785625e-12,
+        "max_norm_error": 1.1260103960353263e-11,
+        "samples": [
+          {
+            "proper_time": 0.0,
+            "scale_factor": 1.0,
+            "Hubble": 0.3521195678483051,
+            "rho": 0.7399999999999998,
+            "pressure": -0.23999999999999988
+          },
+          {
+            "proper_time": 1.0,
+            "scale_factor": 1.357798583246494,
+            "Hubble": 0.2668864155528078,
+            "rho": 0.4251129522147469,
+            "pressure": -0.21680881890260317
+          },
+          {
+            "proper_time": 2.0,
+            "scale_factor": 1.7506692129707788,
+            "Hubble": 0.24625204668038025,
+            "rho": 0.36191876131750883,
+            "pressure": -0.33529108924628576
+          },
+          {
+            "proper_time": 3.0,
+            "scale_factor": 2.2323256104351343,
+            "Hubble": 0.24110385328748685,
+            "rho": 0.34694425613881646,
+            "pressure": -0.3402887889999255
+          },
+          {
+            "proper_time": 4.0,
+            "scale_factor": 2.838832211130892,
+            "Hubble": 0.2398910301717561,
+            "rho": 0.3434625723617845,
+            "pressure": -0.34087454707675574
+          }
+        ]
+      },
+      {
+        "chosen_mass": 1.4,
+        "seed": "superposition",
+        "max_lapse_reparameterization_defect": 6.788028704348372e-10,
+        "max_Friedmann_residual": 2.112271468845961e-10,
+        "max_norm_error": 4.718085921950887e-10,
+        "samples": [
+          {
+            "proper_time": 0.0,
+            "scale_factor": 1.0,
+            "Hubble": 0.6098889818524609,
+            "rho": 2.219999999999999,
+            "pressure": -0.7199999999999995
+          },
+          {
+            "proper_time": 1.0,
+            "scale_factor": 1.7402606157259368,
+            "Hubble": 0.5325554212198629,
+            "rho": 1.6927039956795933,
+            "pressure": -1.6446494614782616
+          },
+          {
+            "proper_time": 2.0,
+            "scale_factor": 2.9570196880964943,
+            "Hubble": 0.5290083830407538,
+            "rho": 1.6702308758250124,
+            "pressure": -1.6677612921479643
+          },
+          {
+            "proper_time": 3.0,
+            "scale_factor": 5.01818037723715,
+            "Hubble": 0.5288372013430608,
+            "rho": 1.669150111296254,
+            "pressure": -1.6691186980887471
+          },
+          {
+            "proper_time": 4.0,
+            "scale_factor": 8.515595000863566,
+            "Hubble": 0.5288297730060849,
+            "rho": 1.669103219151922,
+            "pressure": -1.6690997091632107
+          }
+        ]
+      }
+    ],
+    "exact_continuity_identity": true,
+    "scope": "Finite homogeneous semiclassical Einstein--Schrodinger model; chosen geometry ansatz, G and masses. Not an all-mode QFT, renormalized stress tensor, full quantum metric or off-shell quantum HDA."
+  }
+}

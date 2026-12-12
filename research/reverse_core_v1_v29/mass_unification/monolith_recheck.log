@@ -1,0 +1,13 @@
+PASS original V6 exact kernel
+PASS V46/V15 encoded carrier
+PASS reference scalar/tensor dispersion
+PASS coupled quantum matter, exact Heisenberg equations
+PASS nonlinear scalar HH and prequantization
+PASS exact optical reconstruction and matter source
+PASS unmodified historical gate V21 bqg_reverse_v21/verify.py
+PASS unmodified historical gate V24 bqg_reverse_v24/verify_coherent_metric.py
+PASS unmodified historical gate V27 verify.py
+PASS unmodified historical gate V29 bqg_reverse_v29/verify_v26_return.py
+PASS unmodified historical gate V29 bqg_reverse_v29/verify.py
+PASS exact encoded Standard Model reference
+PASS; wrote /mnt/data/bqg_mass_unification/monolith_recheck.json
