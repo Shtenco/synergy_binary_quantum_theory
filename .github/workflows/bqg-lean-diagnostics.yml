@@ -1,0 +1,114 @@
+name: BQG Lean 4 independent diagnostics
+on:
+  push:
+    branches:
+      - bqg/lean/continuation
+    paths:
+      - '.github/workflows/bqg-lean-diagnostics.yml'
+      - 'formal/lean4/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: Algebraic core
+            modules: Core
+          - lane: Continuation and weak limits
+            modules: Continuation
+          - lane: Exact V4 certificates and spectrum
+            modules: V4Data V4Spectral
+    defaults:
+      run:
+        shell: bash
+        working-directory: formal/lean4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies and cache
+        run: |
+          mkdir -p "$RUNNER_TEMP/bqg-audit"
+          set -o pipefail
+          {
+            lean --version
+            lake update
+            lake exe cache get
+          } 2>&1 | tee "$RUNNER_TEMP/bqg-audit/dependencies.log"
+      - name: Build targeted modules and inspect every theorem
+        env:
+          BQG_MODULES: ${{ matrix.modules }}
+        run: |
+          set -euo pipefail
+          export BQG_AUDIT="$RUNNER_TEMP/bqg-audit"
+          for module in $BQG_MODULES; do
+            echo "::group::Compile BQG.$module"
+            timeout --kill-after=30s 20m lake build "+BQG.$module" 2>&1 | tee "$BQG_AUDIT/$module.build.log"
+            echo "::endgroup::"
+            echo "::group::Audit BQG.$module"
+            export BQG_MODULE="$module"
+            python3 - <<'PY'
+          import os, pathlib, re, json
+          module = os.environ["BQG_MODULE"]
+          out = pathlib.Path(os.environ["BQG_AUDIT"])
+          source = pathlib.Path(f"BQG/{module}.lean").read_text()
+          ns = "BQG.V4" if module.startswith("V4") else "BQG"
+          names = re.findall(r"^theorem\s+([^\s(:{]+)", source, re.M)
+          expected = {"Core": 32, "Continuation": 10, "V4Data": 6, "V4Spectral": 24}
+          assert len(names) == expected[module], (module, len(names), expected[module])
+          names = [f"{ns}.{n}" for n in names]
+          (out / f"{module}.names.json").write_text(json.dumps(names, indent=2))
+          (out / f"{module}Audit.lean").write_text(
+              f"import BQG.{module}\n" + "".join(f"#print axioms {n}\n" for n in names)
+          )
+          PY
+            timeout --kill-after=30s 5m lake env lean "$BQG_AUDIT/${module}Audit.lean" 2>&1 | tee "$BQG_AUDIT/$module.axioms.log"
+            python3 - <<'PY'
+          import os, pathlib, re, json
+          module = os.environ["BQG_MODULE"]
+          out = pathlib.Path(os.environ["BQG_AUDIT"])
+          names = json.loads((out / f"{module}.names.json").read_text())
+          log = (out / f"{module}.axioms.log").read_text()
+          reports = {}
+          pattern = r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+          for match in re.finditer(pattern, log):
+              name, axioms = match.groups()
+              reports[name] = sorted(x.strip() for x in (axioms or "").split(",") if x.strip())
+          standard = {"propext", "Classical.choice", "Quot.sound"}
+          # Lean 4.19 native_decide may depend on Lean.trustCompiler.
+          # Only the archived computational certificate and its dependents may use it.
+          allowed = standard | ({"Lean.trustCompiler"} if module.startswith("V4") else set())
+          missing = sorted(set(names) - set(reports))
+          unexpected = {n: sorted(set(reports[n]) - allowed) for n in names
+                        if n in reports and set(reports[n]) - allowed}
+          compiler_trusted = [n for n in names if "Lean.trustCompiler" in reports.get(n, [])]
+          report = {"module": module, "expected": len(names),
+                    "reported": len(set(names) & set(reports)),
+                    "compiler_trusted": compiler_trusted,
+                    "missing": missing, "unexpected_axioms": unexpected,
+                    "axioms": reports}
+          (out / f"{module}.report.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          if missing or unexpected or "sorryAx" in log:
+              raise SystemExit("Axiom audit failed")
+          print(f"PASS: {module}: {len(names)}/{len(names)} declarations; "
+                f"{len(compiler_trusted)} rely on native compiler trust.")
+          PY
+            echo "::endgroup::"
+          done
+      - name: Preserve diagnostics even on compile failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bqg-lean-audit-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/bqg-audit
+          if-no-files-found: warn
+          retention-days: 14
