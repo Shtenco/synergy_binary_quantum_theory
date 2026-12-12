@@ -1,0 +1,396 @@
+{
+  "mass_reference": {
+    "kernel": {
+      "cell_dim": 140,
+      "kernel_dim": 3,
+      "gram": [
+        "57344/9",
+        "1",
+        "928"
+      ],
+      "matrix_unit_products": 81,
+      "two_sided_constraint_products": 90,
+      "scope": "V6 corrected constraints, not unchanged V19--V29 PW constraints"
+    },
+    "chosen_mass_cases": [
+      {
+        "chosen_mass": 0.0,
+        "grids": [
+          {
+            "L": 9,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.15226468446913227,
+            "max_lattice_mass_shell_defect": 0
+          },
+          {
+            "L": 27,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.01792156436794782,
+            "max_lattice_mass_shell_defect": 0
+          },
+          {
+            "L": 81,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.0020041029461262865,
+            "max_lattice_mass_shell_defect": 0
+          }
+        ],
+        "zero_momentum_scalar_energy": 0.0
+      },
+      {
+        "chosen_mass": 0.7,
+        "grids": [
+          {
+            "L": 9,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.15210735672459527,
+            "max_lattice_mass_shell_defect": 6.600275881396556e-14
+          },
+          {
+            "L": 27,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.017903046881043723,
+            "max_lattice_mass_shell_defect": 4.7684078907650473e-14
+          },
+          {
+            "L": 81,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.0020020322033440594,
+            "max_lattice_mass_shell_defect": 4.7684078907650473e-14
+          }
+        ],
+        "zero_momentum_scalar_energy": 0.7
+      },
+      {
+        "chosen_mass": 1.4,
+        "grids": [
+          {
+            "L": 9,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.15163731817286583,
+            "max_lattice_mass_shell_defect": 3.6637359812630166e-14
+          },
+          {
+            "L": 27,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.01784772330952995,
+            "max_lattice_mass_shell_defect": 2.020605904817785e-14
+          },
+          {
+            "L": 81,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.001995845570839093,
+            "max_lattice_mass_shell_defect": 7.704947790898586e-14
+          }
+        ],
+        "zero_momentum_scalar_energy": 1.4
+      },
+      {
+        "chosen_mass": 2.8,
+        "grids": [
+          {
+            "L": 9,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.14978585931127597,
+            "max_lattice_mass_shell_defect": 8.08242361927114e-14
+          },
+          {
+            "L": 27,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.017629806467694586,
+            "max_lattice_mass_shell_defect": 8.08242361927114e-14
+          },
+          {
+            "L": 81,
+            "nonzero_modes": 124,
+            "max_relative_matter_dispersion_error": 0.001971476728043415,
+            "max_lattice_mass_shell_defect": 8.08242361927114e-14
+          }
+        ],
+        "zero_momentum_scalar_energy": 2.8
+      }
+    ],
+    "one_particle_modes_checked": 1488,
+    "original_V15_scalar_rest_mass": 0,
+    "scope": "Original V15 is gapless. Other masses explicitly supplied to existing monolith; comparison, not predictions."
+  },
+  "mass_HH": {
+    "original_V10_HH_coefficient_checks": 570,
+    "nonzero_coefficients_preserved": 532,
+    "symbolic_scalar_kinetic_identity": true,
+    "scope": "Exact mass/potential independence of regulated HH, not a claim of full finite-regulator HDA."
+  },
+  "V11_UV": {
+    "lapse": "cos(x)+3/4 sin(x+y)+1/4 cos(x-2y+z)",
+    "sum_q_abs_Nhat_sq_q4": 2.75,
+    "exact_raw_limit": 0.5759586531581287,
+    "exact_optimal_limit": 0.09599310885968812,
+    "runs": [
+      {
+        "mass": 0.7,
+        "K": 16,
+        "ordered_pairs": 94700,
+        "norm_squared_over_K": 0.5225869648702997,
+        "optimal_norm_squared_over_K": 0.07967080341326505,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.3401400053322723
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6812623100685035
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.051255540799449
+          }
+        ]
+      },
+      {
+        "mass": 0.7,
+        "K": 32,
+        "ordered_pairs": 791116,
+        "norm_squared_over_K": 0.5492469956230044,
+        "optimal_norm_squared_over_K": 0.0877630507337828,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.33665529857447196
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6737145340844121
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.0241889045545083
+          }
+        ]
+      },
+      {
+        "mass": 0.7,
+        "K": 64,
+        "ordered_pairs": 6462400,
+        "norm_squared_over_K": 0.5626869495492699,
+        "optimal_norm_squared_over_K": 0.09187524294833924,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.33497529680973925
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6701392629920044
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.0117918369433836
+          }
+        ]
+      },
+      {
+        "mass": 0.7,
+        "K": 96,
+        "ordered_pairs": 21949048,
+        "norm_squared_over_K": 0.56707415800577,
+        "optimal_norm_squared_over_K": 0.0932383042830434,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.33442410752809876
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6689688812529277
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.007796322556076
+          }
+        ]
+      },
+      {
+        "mass": 1.4,
+        "K": 16,
+        "ordered_pairs": 94700,
+        "norm_squared_over_K": 0.502620002837946,
+        "optimal_norm_squared_over_K": 0.07038966572055194,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.3466269028832959
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6944658470568971
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.0920894252572957
+          }
+        ]
+      },
+      {
+        "mass": 1.4,
+        "K": 32,
+        "ordered_pairs": 791116,
+        "norm_squared_over_K": 0.5388510741820958,
+        "optimal_norm_squared_over_K": 0.08280770582975686,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.3398012428710147
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6800800858893009
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.043558745266234
+          }
+        ]
+      },
+      {
+        "mass": 1.4,
+        "K": 64,
+        "ordered_pairs": 6462400,
+        "norm_squared_over_K": 0.5573856429559519,
+        "optimal_norm_squared_over_K": 0.08932327898653418,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.3365223749383225
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6732606197218649
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.0212158546361123
+          }
+        ]
+      },
+      {
+        "mass": 1.4,
+        "K": 96,
+        "ordered_pairs": 21949048,
+        "norm_squared_over_K": 0.5635169947994796,
+        "optimal_norm_squared_over_K": 0.09152094584792177,
+        "optimal_coefficients": [
+          {
+            "q": [
+              1,
+              0,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.3354497750691866
+          },
+          {
+            "q": [
+              1,
+              1,
+              0
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 0.6710362655100166
+          },
+          {
+            "q": [
+              1,
+              -2,
+              1
+            ],
+            "optimal_B_coefficient_relative_to_Nhat": 2.0140223287738652
+          }
+        ]
+      }
+    ],
+    "scope": "V11 free scalar relativistic vacuum; arbitrary real quadratic multiplication counterterm per Fourier mode; not all possible representations or full BQG."
+  }
+}
