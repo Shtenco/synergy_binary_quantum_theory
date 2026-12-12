@@ -1,0 +1,133 @@
+{
+  "matter_algebra": {
+    "HH_exact": 1458,
+    "DH_with_metric_variation_exact": 1458,
+    "DD_exact": 1458,
+    "nonzero_actions": [
+      1413,
+      1449,
+      1431
+    ],
+    "cutoffs": {
+      "1": {
+        "cases": 1458,
+        "low_band_mismatches": 1179,
+        "full_projected_mismatches": 1179
+      },
+      "2": {
+        "cases": 1458,
+        "low_band_mismatches": 216,
+        "full_projected_mismatches": 588
+      },
+      "3": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 156
+      },
+      "4": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 108
+      },
+      "5": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 0
+      },
+      "6": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 0
+      },
+      "8": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 0
+      },
+      "10": {
+        "cases": 1458,
+        "low_band_mismatches": 0,
+        "full_projected_mismatches": 0
+      }
+    },
+    "max_coefficient_magnitude": 72.0,
+    "scope": "Three smooth unimodular reference metrics, three lapse pairs, three mass squares, all 27 low Fourier basis modes, both canonical components. This is matter CCR derivation convergence with metric variation, not full gravitation."
+  },
+  "mass": {
+    "original_scalar_TT_rest_mass": 0,
+    "interaction_profile_integral": 0.08724651597969368,
+    "lambda": 0.6,
+    "r0": 0.45,
+    "two_scalar_bounds": [
+      {
+        "box_side": 1,
+        "two_scalar_zero_momentum_energy_upper_bound": 0.05234790958781621,
+        "two_scalar_energy_lower_bound": 0.015681940619499513,
+        "integral_check": 0.0872465159796937
+      },
+      {
+        "box_side": 2,
+        "two_scalar_zero_momentum_energy_upper_bound": 0.006543488698477026,
+        "two_scalar_energy_lower_bound": 0.0019102793304932215,
+        "integral_check": 0.0872465159796937
+      },
+      {
+        "box_side": 4,
+        "two_scalar_zero_momentum_energy_upper_bound": 0.0008179360873096283,
+        "two_scalar_energy_lower_bound": 0.0002272028865585749,
+        "integral_check": 0.0872465159796937
+      },
+      {
+        "box_side": 8,
+        "two_scalar_zero_momentum_energy_upper_bound": 0.00010224201091370354,
+        "two_scalar_energy_lower_bound": 2.5888926499558643e-05,
+        "integral_check": 0.0872465159796937
+      },
+      {
+        "box_side": 16,
+        "two_scalar_zero_momentum_energy_upper_bound": 1.2780251364212942e-05,
+        "two_scalar_energy_lower_bound": 2.7497898381482855e-06,
+        "integral_check": 0.0872465159796937
+      },
+      {
+        "box_side": 32,
+        "two_scalar_zero_momentum_energy_upper_bound": 1.5975314205266177e-06,
+        "two_scalar_energy_lower_bound": 2.6428870875549607e-07,
+        "integral_check": 0.0872465159796937
+      }
+    ],
+    "spectator": [
+      {
+        "abs_k": 0,
+        "energy": 3,
+        "invariant_E2_minus_k2": 9
+      },
+      {
+        "abs_k": 1,
+        "energy": 4,
+        "invariant_E2_minus_k2": 15
+      },
+      {
+        "abs_k": 2,
+        "energy": 5,
+        "invariant_E2_minus_k2": 21
+      },
+      {
+        "abs_k": 3,
+        "energy": 6,
+        "invariant_E2_minus_k2": 27
+      },
+      {
+        "abs_k": 4,
+        "energy": 7,
+        "invariant_E2_minus_k2": 33
+      },
+      {
+        "abs_k": 8,
+        "energy": 11,
+        "invariant_E2_minus_k2": 57
+      }
+    ],
+    "scope": "Extension of the V15 reference continuum Hamiltonian to periodic boxes of increasing physical side, fixed pair range and coupling. Not the graph-changing original Hamiltonian."
+  }
+}
