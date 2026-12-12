@@ -105,7 +105,8 @@ theorem normal_action (x : Fin 32 → ℝ) (i : Fin 32) :
       (if j=i then (diagonal i : ℝ) else 0) +
       (if j=partner i then (coupling i : ℝ) else 0) := by
     by_cases h : j=i <;> by_cases hp : j=partner i <;>
-      simp [realMat, normalForm, h, hp]
+      simp only [realMat, normalForm, h, hp, if_pos, if_neg,
+        Rat.cast_add, Rat.cast_intCast, Rat.cast_zero] <;> ring
   simp [Matrix.mulVec, dotProduct, hentry, add_mul, ite_mul, Finset.sum_add_distrib]
 
 end
@@ -149,7 +150,8 @@ theorem normal_positive_gap (l : ℝ) (hl : 0 < l)
     simpa only [Pi.smul_apply, smul_eq_mul] using hh
   by_cases hz : coupling i = 0
   · have r := row i
-    simp [hz] at r
+    rw [hz] at r
+    norm_num only [Int.cast_zero, zero_mul, add_zero] at r
     have hp : ((diagonal i : ℝ)-l)*x i = 0 := by linear_combination r
     have hd := (mul_eq_zero.mp hp).resolve_right hi
     rcases diagonal_lower i hz with h0 | h192
@@ -176,13 +178,17 @@ theorem normal_positive_gap (l : ℝ) (hl : 0 < l)
 
 /-- A nonzero eigenvector in the first quadratic pair attains the lower root. -/
 def activeMinVec : Fin 32 → ℝ := fun i =>
-  if i=22 then -Real.sqrt 7 else if i=23 then 1 else 0
+  match i.val with
+  | 22 => -Real.sqrt 7
+  | 23 => 1
+  | _ => 0
 
 theorem normal_gap_attained : Eigen (realMat normalForm) activeGapScaled := by
   refine ⟨activeMinVec, ?_, ?_⟩
   · intro h
     have hh := congrFun h (23:Fin 32)
-    norm_num [activeMinVec] at hh
+    change (1 : ℝ) = 0 at hh
+    norm_num at hh
   · funext i
     rw [normal_action]
     change (diagonal i:ℝ)*activeMinVec i + (coupling i:ℝ)*activeMinVec (partner i) =
