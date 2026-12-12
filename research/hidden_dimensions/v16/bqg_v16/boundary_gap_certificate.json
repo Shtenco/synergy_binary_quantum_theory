@@ -1,0 +1,33 @@
+{
+  "scope": "One root, frozen-link two-half carrier, fixed V46 anchor, V12 interval/support assumptions; not a global no-go.",
+  "v12_sha256": "b7c36ddac897488399643189a48ac7524be9fc070ed5577990e634ad45c333e4",
+  "active": [
+    0,
+    1,
+    2,
+    8,
+    9,
+    10
+  ],
+  "integer_gram_eigenvalue_multiplicities": {
+    "1": 4,
+    "2": 16,
+    "4": 8,
+    "5": 24,
+    "7": 4,
+    "9": 8
+  },
+  "anchor_rank": 64,
+  "both_only_rank_upper": 36,
+  "tail_squared": "17/24",
+  "inverse_norm_upper": "278/5",
+  "inverse_defect_upper": "1/25000000",
+  "sigma_lower": "179/10000",
+  "B_frobenius_upper": "813/1000",
+  "gap_squared_lower": "544697/2400000000",
+  "gap_lower": 0.0150650948663901,
+  "normalized_gap_squared_lower": "544697/2832000000",
+  "normalized_gap_lower": 0.01386854395022906,
+  "anchor_perturbation_radius_lower": 0.01853,
+  "all_exact_assertions_pass": true
+}
