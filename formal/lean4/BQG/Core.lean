@@ -29,7 +29,15 @@ theorem normal_coefficients (q qi : Mat3) (u dN : Vec3)
   calc
     u i = (if i = 0 then 1 else 0) * u 0 +
         (if i = 1 then 1 else 0) * u 1 + (if i = 2 then 1 else 0) * u 2 := by
-          fin_cases i <;> norm_num
+          have hc : ∀ k : Fin 3, k = 0 ∨ k = 1 ∨ k = 2 := by decide
+          have h01 : (0 : Fin 3) ≠ 1 := by decide
+          have h02 : (0 : Fin 3) ≠ 2 := by decide
+          have h10 : (1 : Fin 3) ≠ 0 := by decide
+          have h12 : (1 : Fin 3) ≠ 2 := by decide
+          have h20 : (2 : Fin 3) ≠ 0 := by decide
+          have h21 : (2 : Fin 3) ≠ 1 := by decide
+          rcases hc i with rfl | rfl | rfl <;>
+            simp [h01, h02, h10, h12, h20, h21]
     _ = dot3 (qi i) (fun k => q k 0) * u 0 +
         dot3 (qi i) (fun k => q k 1) * u 1 +
         dot3 (qi i) (fun k => q k 2) * u 2 := by
