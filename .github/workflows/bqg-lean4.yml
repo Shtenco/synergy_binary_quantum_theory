@@ -27,3 +27,10 @@ jobs:
           lake exe cache get
       - name: Compile all theorem modules and print axiom dependencies
         run: lake build
+      - name: Check continuation and inspect its axiom dependencies
+        run: |
+          set -o pipefail
+          lake env lean BQG/Continuation.lean 2>&1 | tee /tmp/bqg-continuation.log
+          if grep -E "sorryAx|declaration uses 'sorry'" /tmp/bqg-continuation.log; then
+            exit 1
+          fi
