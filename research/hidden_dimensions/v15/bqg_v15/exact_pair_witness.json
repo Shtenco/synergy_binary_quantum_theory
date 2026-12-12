@@ -1,0 +1,17 @@
+{
+  "scope": "Exact dyadic diagonal difference for held-out sector 2, Z1 Z5. Uniform exclusion only on the certified V15 parameter ball.",
+  "sector": 2,
+  "sites": [
+    1,
+    5
+  ],
+  "pauli": "ZZ",
+  "logical_indices": [
+    2,
+    1
+  ],
+  "exact_difference": "9963203067351912422904316304549219781104715575/1010491366435819595789266466370242556558984609792",
+  "difference": 0.009859760704828066,
+  "perturbation_upper": 0.000017576523457627117,
+  "certified_absolute_lower": 0.00984218418137044
+}
