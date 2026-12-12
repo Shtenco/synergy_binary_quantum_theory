@@ -1,0 +1,79 @@
+{
+  "scope": "Exact signed root-zero axis permutation transports boundary KKV blocks.\nThe matrices are numerical (source blocks numeric); independent overlaps test\ncovariance. No arbitrary root translation or all-row kernel asserted.\n",
+  "direct": 7,
+  "available": 10,
+  "missing": [
+    7,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "transfers": [
+    {
+      "source": 0,
+      "target": 0,
+      "independent_regression": 6.024652015182461e-15,
+      "source_map_orthogonality_bound": 6.745092670495737e-13
+    },
+    {
+      "source": 1,
+      "target": 2,
+      "independent_regression": 1.3960670386487331e-15,
+      "source_map_orthogonality_bound": 3.5184407877252795e-13
+    },
+    {
+      "source": 2,
+      "target": 1,
+      "independent_regression": 1.3872453550885517e-15,
+      "source_map_orthogonality_bound": 3.5162203416760297e-13
+    },
+    {
+      "source": 3,
+      "target": 3,
+      "independent_regression": 4.477429251487866e-16,
+      "source_map_orthogonality_bound": 6.822932813510312e-13
+    },
+    {
+      "source": 4,
+      "target": 8,
+      "independent_regression": null,
+      "source_map_orthogonality_bound": 6.301241706582125e-13
+    },
+    {
+      "source": 5,
+      "target": 10,
+      "independent_regression": null,
+      "source_map_orthogonality_bound": 3.5992954915389334e-13
+    },
+    {
+      "source": 6,
+      "target": 9,
+      "independent_regression": null,
+      "source_map_orthogonality_bound": 3.597075045489684e-13
+    }
+  ],
+  "stack": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "shape": [
+      64,
+      96
+    ],
+    "rank": 48,
+    "min_positive": 0.01111309332359991,
+    "anchor_residual": 0.41143424258727135,
+    "relative_residual": 0.5062607520654943
+  },
+  "target_map_orthogonality_bound": 1.688489033512239e-12
+}
