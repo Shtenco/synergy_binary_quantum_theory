@@ -1,0 +1,1714 @@
+{
+  "scope": "Original V1/V19/V29 fixed-Q4 finite-dimensional joint operator; conditional on archived original covariance, interval arithmetic assumptions. Not unconditional physical HDA.",
+  "previous_checkpoint": {
+    "name": "V1_V29_pass5_checkpoint.zip",
+    "bytes": 120126882,
+    "sha256": "b0db26c3bb87822645aa74216b19cf0bf6e4ef5541fccd9079578928bacccc7c"
+  },
+  "lean": {
+    "historical_user_report": 125,
+    "archival_report": 122,
+    "rerun": false,
+    "sources_available": false
+  },
+  "numerical_amplitudes": 356,
+  "canonical_numerical_matrices": 187,
+  "volume_ordered_inputs": 520,
+  "canonical_intervals": 187,
+  "canonical_total": 187,
+  "kk_products_certified": 350,
+  "kk_products_total": 350,
+  "complete_pairs": 31,
+  "pairs_total": 31,
+  "full_operator_error_upper": 0.0006696443514783419,
+  "center_spectral_previous": 15,
+  "center_spectral_reports_available": 20,
+  "center_spectral_total": 20,
+  "exact_positive_sectors": 20,
+  "exact_positive_directional_dimension": 262144,
+  "directional_dimension": 262144,
+  "normal_dimension": 1048576,
+  "joint_dimension": 1310720,
+  "full_exact_joint_gram_positive": true,
+  "full_joint_gram_lower": 2.7854027637896493e-14,
+  "minimum_over_proved_sectors": 2.7854027637896493e-14,
+  "minimum_sector": [
+    4,
+    "two"
+  ],
+  "physical_HDA_proved": false,
+  "interval_assumptions": "Exact original V1/V19/V29 conventions/covariance and ordinary IEEE nearest binary64 and longdouble arithmetic; no unsafe fast-math or flush-to-zero. Lean not rerun.",
+  "new_reports": [
+    {
+      "weight": 2,
+      "name": "pair_01",
+      "multiplicity": 4080,
+      "directional_dimension": 24480,
+      "center_projected_gram_lower": 2.9457928611358025e-05,
+      "strict_row_gram_lower": 2.9996431785057127e-05,
+      "exact_joint_gram_lower": 1.1360781280785603e-11,
+      "exact_operator_positive": true,
+      "report": {
+        "scope": "Directional multiplicity-space certificates with rigorous support-grouped assembly.\nUse exact monomial character line of original 384-element symmetry, never a\nsampled input. Select only output spectator fibers, assemble all three target\nmaps per representative edge and restrict with a checked dyadic L. The\nCholesky residual certifies the exact row matrix; transport, orbit-basis,\ngauge and assembly errors are deducted. Original directional-amplitude error\nremains an explicit unknown unless the complete interval budget is available.\n",
+        "assembly_kernel": "jit",
+        "weight": 2,
+        "name": "pair_01",
+        "directional_multiplicity": 4080,
+        "row_matrix_shape": [
+          10240,
+          4080
+        ],
+        "edges": [
+          {
+            "edge": 1,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "spectators": [
+              9,
+              31,
+              34,
+              62,
+              92,
+              100,
+              127,
+              150,
+              151,
+              187,
+              192,
+              204,
+              208,
+              225,
+              237,
+              252
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.87074622085717e-09,
+            "annihilator_norm_upper": 1.0000000017523165,
+            "directional_assembly_upper": 2.0768309166635829e-07
+          },
+          {
+            "edge": 4,
+            "union": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              12
+            ],
+            "spectators": [
+              1,
+              22,
+              39,
+              44,
+              58,
+              59,
+              75,
+              112,
+              120,
+              121,
+              125,
+              132,
+              159,
+              161,
+              199,
+              237
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.870746221602188e-09,
+            "annihilator_norm_upper": 1.0000000017523172,
+            "directional_assembly_upper": 2.0770585398715003e-07
+          }
+        ],
+        "center_ritz_minimum": null,
+        "cholesky_shift": 3e-05,
+        "strict_row_gram_lower": 2.9996431785057127e-05,
+        "row_residual_upper": 3.5682149428704475e-09,
+        "assembly_error_upper": 2.937243407425289e-07,
+        "center_annihilated_singular_lower": 0.00547660610905562,
+        "normal_map_singular_lower": 0.04342303218844876,
+        "normal_residual_upper": 1.2545129614433257e-08,
+        "annihilator_norm_upper": 1.0000000017523172,
+        "center_C_norm_upper": 169.91280482857542,
+        "center_projected_singular_lower": 0.0054275158784989315,
+        "center_projected_gram_lower": 2.9457928611358025e-05,
+        "maximum_allowed_uniform_representative_true_amplitude_error": 0.0005539435197156649,
+        "original_full_error_available": false,
+        "physical_gram_positive": false,
+        "seconds": 121.06978467699992
+      },
+      "independent": {
+        "scope": "Independent blocked check of saved dyadic row-matrix Cholesky witnesses.\nChecks exact A* A - shift I - L L* using outward binary64 bounds. This\nvalidates only the dyadic row certificate; the separate assembly and\nphysical-amplitude transfer hypotheses are not replaced by it.\n",
+        "weight": 2,
+        "name": "pair_01",
+        "shape": [
+          10240,
+          4080
+        ],
+        "shift": 3e-05,
+        "residual_frobenius_upper": 7.411179657225517e-17,
+        "total_error_upper": 3.5682149428704475e-09,
+        "independent_strict_row_gram_lower": 2.9996431785057127e-05,
+        "archived_strict_row_gram_lower": 2.9996431785057127e-05,
+        "common_lower_bound": 2.9996431785057127e-05,
+        "seconds": 43.6969714730003
+      }
+    },
+    {
+      "weight": 2,
+      "name": "pair_10",
+      "multiplicity": 4080,
+      "directional_dimension": 24480,
+      "center_projected_gram_lower": 2.9457924055386143e-05,
+      "strict_row_gram_lower": 2.99964271613506e-05,
+      "exact_joint_gram_lower": 1.1360779052207153e-11,
+      "exact_operator_positive": true,
+      "report": {
+        "scope": "Directional multiplicity-space certificates with rigorous support-grouped assembly.\nUse exact monomial character line of original 384-element symmetry, never a\nsampled input. Select only output spectator fibers, assemble all three target\nmaps per representative edge and restrict with a checked dyadic L. The\nCholesky residual certifies the exact row matrix; transport, orbit-basis,\ngauge and assembly errors are deducted. Original directional-amplitude error\nremains an explicit unknown unless the complete interval budget is available.\n",
+        "assembly_kernel": "jit",
+        "weight": 2,
+        "name": "pair_10",
+        "directional_multiplicity": 4080,
+        "row_matrix_shape": [
+          10240,
+          4080
+        ],
+        "edges": [
+          {
+            "edge": 1,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "spectators": [
+              9,
+              31,
+              34,
+              62,
+              92,
+              100,
+              127,
+              150,
+              151,
+              187,
+              192,
+              204,
+              208,
+              225,
+              237,
+              252
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.87074622085717e-09,
+            "annihilator_norm_upper": 1.0000000017523165,
+            "directional_assembly_upper": 2.0767806240816654e-07
+          },
+          {
+            "edge": 4,
+            "union": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              12
+            ],
+            "spectators": [
+              1,
+              22,
+              39,
+              44,
+              58,
+              59,
+              75,
+              112,
+              120,
+              121,
+              125,
+              132,
+              159,
+              161,
+              199,
+              237
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.870746221602188e-09,
+            "annihilator_norm_upper": 1.0000000017523172,
+            "directional_assembly_upper": 2.0770748997293822e-07
+          }
+        ],
+        "center_ritz_minimum": null,
+        "cholesky_shift": 3e-05,
+        "strict_row_gram_lower": 2.99964271613506e-05,
+        "row_residual_upper": 3.572838649396966e-09,
+        "assembly_error_upper": 2.937219416326835e-07,
+        "center_annihilated_singular_lower": 0.005476605689344883,
+        "normal_map_singular_lower": 0.04342303218844876,
+        "normal_residual_upper": 1.2545129614433257e-08,
+        "annihilator_norm_upper": 1.0000000017523172,
+        "center_C_norm_upper": 169.91280482857542,
+        "center_projected_singular_lower": 0.005427515458788316,
+        "center_projected_gram_lower": 2.9457924055386143e-05,
+        "maximum_allowed_uniform_representative_true_amplitude_error": 0.0005539434768791297,
+        "original_full_error_available": false,
+        "physical_gram_positive": false,
+        "seconds": 133.86280216700015
+      },
+      "independent": {
+        "scope": "Independent blocked check of saved dyadic row-matrix Cholesky witnesses.\nChecks exact A* A - shift I - L L* using outward binary64 bounds. This\nvalidates only the dyadic row certificate; the separate assembly and\nphysical-amplitude transfer hypotheses are not replaced by it.\n",
+        "weight": 2,
+        "name": "pair_10",
+        "shape": [
+          10240,
+          4080
+        ],
+        "shift": 3e-05,
+        "residual_frobenius_upper": 7.314940294647078e-17,
+        "total_error_upper": 3.572838649396966e-09,
+        "independent_strict_row_gram_lower": 2.99964271613506e-05,
+        "archived_strict_row_gram_lower": 2.99964271613506e-05,
+        "common_lower_bound": 2.99964271613506e-05,
+        "seconds": 53.05331917000058
+      }
+    },
+    {
+      "weight": 2,
+      "name": "pair_11",
+      "multiplicity": 4112,
+      "directional_dimension": 24672,
+      "center_projected_gram_lower": 9.685121371269098e-06,
+      "strict_row_gram_lower": 9.994930872906746e-06,
+      "exact_joint_gram_lower": 2.392316691458304e-12,
+      "exact_operator_positive": true,
+      "report": {
+        "gram_kernel": "herk_conjugate_lower",
+        "scope": "Directional multiplicity-space certificates with rigorous support-grouped assembly.\nUse exact monomial character line of original 384-element symmetry, never a\nsampled input. Select only output spectator fibers, assemble all three target\nmaps per representative edge and restrict with a checked dyadic L. The\nCholesky residual certifies the exact row matrix; transport, orbit-basis,\ngauge and assembly errors are deducted. Original directional-amplitude error\nremains an explicit unknown unless the complete interval budget is available.\n",
+        "assembly_kernel": "jit",
+        "weight": 2,
+        "name": "pair_11",
+        "directional_multiplicity": 4112,
+        "row_matrix_shape": [
+          10240,
+          4112
+        ],
+        "edges": [
+          {
+            "edge": 1,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "spectators": [
+              6,
+              12,
+              30,
+              37,
+              59,
+              60,
+              69,
+              82,
+              88,
+              99,
+              111,
+              117,
+              155,
+              207,
+              214,
+              215
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.87074622085717e-09,
+            "annihilator_norm_upper": 1.0000000017523165,
+            "directional_assembly_upper": 2.0769915896472852e-07
+          },
+          {
+            "edge": 4,
+            "union": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              12
+            ],
+            "spectators": [
+              19,
+              32,
+              56,
+              72,
+              73,
+              75,
+              76,
+              88,
+              101,
+              124,
+              139,
+              161,
+              170,
+              183,
+              192,
+              239
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.870746221602188e-09,
+            "annihilator_norm_upper": 1.0000000017523172,
+            "directional_assembly_upper": 2.0770870216589027e-07
+          }
+        ],
+        "center_ritz_minimum": null,
+        "cholesky_shift": 1e-05,
+        "strict_row_gram_lower": 9.994930872906746e-06,
+        "row_residual_upper": 5.069127093252924e-09,
+        "assembly_error_upper": 2.9373771564118055e-07,
+        "center_annihilated_singular_lower": 0.003161182321486253,
+        "normal_map_singular_lower": 0.04342303218844876,
+        "normal_residual_upper": 1.2545129614433257e-08,
+        "annihilator_norm_upper": 1.0000000017523172,
+        "center_C_norm_upper": 169.91280482857542,
+        "center_projected_singular_lower": 0.0031120927639241573,
+        "center_projected_gram_lower": 9.685121371269098e-06,
+        "maximum_allowed_uniform_representative_true_amplitude_error": 0.0003176266376592488,
+        "original_full_error_available": false,
+        "physical_gram_positive": false,
+        "seconds": 111.03969539100035
+      },
+      "independent": {
+        "scope": "Independent blocked check of saved dyadic row-matrix Cholesky witnesses.\nChecks exact A* A - shift I - L L* using outward binary64 bounds. This\nvalidates only the dyadic row certificate; the separate assembly and\nphysical-amplitude transfer hypotheses are not replaced by it.\n",
+        "weight": 2,
+        "name": "pair_11",
+        "shape": [
+          10240,
+          4112
+        ],
+        "shift": 1e-05,
+        "residual_frobenius_upper": 7.093771330264539e-17,
+        "total_error_upper": 3.584423784104708e-09,
+        "independent_strict_row_gram_lower": 9.996415576215895e-06,
+        "archived_strict_row_gram_lower": 9.994930872906746e-06,
+        "common_lower_bound": 9.994930872906746e-06,
+        "seconds": 52.49667917199986
+      }
+    },
+    {
+      "weight": 1,
+      "name": "two",
+      "multiplicity": 5523,
+      "directional_dimension": 44184,
+      "center_projected_gram_lower": 9.682585883530796e-06,
+      "strict_row_gram_lower": 9.992357686907803e-06,
+      "exact_joint_gram_lower": 2.1940880156524657e-12,
+      "exact_operator_positive": true,
+      "report": {
+        "gram_kernel": "herk_conjugate_lower",
+        "scope": "Directional multiplicity-space certificates with rigorous support-grouped assembly.\nUse exact monomial character line of original 384-element symmetry, never a\nsampled input. Select only output spectator fibers, assemble all three target\nmaps per representative edge and restrict with a checked dyadic L. The\nCholesky residual certifies the exact row matrix; transport, orbit-basis,\ngauge and assembly errors are deducted. Original directional-amplitude error\nremains an explicit unknown unless the complete interval budget is available.\n",
+        "assembly_kernel": "jit",
+        "weight": 1,
+        "name": "two",
+        "directional_multiplicity": 5523,
+        "row_matrix_shape": [
+          10240,
+          5523
+        ],
+        "edges": [
+          {
+            "edge": 1,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "spectators": [
+              17,
+              25,
+              52,
+              53,
+              84,
+              92,
+              96,
+              104,
+              119,
+              136,
+              147,
+              170,
+              181,
+              236,
+              249,
+              255
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.87074622085717e-09,
+            "annihilator_norm_upper": 1.0000000017523165,
+            "directional_assembly_upper": 2.0799353438069624e-07
+          },
+          {
+            "edge": 2,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              8,
+              10
+            ],
+            "spectators": [
+              26,
+              40,
+              52,
+              63,
+              84,
+              117,
+              139,
+              146,
+              183,
+              190,
+              192,
+              193,
+              203,
+              222,
+              228,
+              237
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.870746245917931e-09,
+            "annihilator_norm_upper": 1.0000000017523172,
+            "directional_assembly_upper": 2.0798212720037216e-07
+          }
+        ],
+        "center_ritz_minimum": null,
+        "cholesky_shift": 1e-05,
+        "strict_row_gram_lower": 9.992357686907803e-06,
+        "row_residual_upper": 7.642313092196144e-09,
+        "assembly_error_upper": 2.9413921122313946e-07,
+        "center_annihilated_singular_lower": 0.0031607749342048887,
+        "normal_map_singular_lower": 0.04342303218844876,
+        "normal_residual_upper": 1.2545129631627084e-08,
+        "annihilator_norm_upper": 1.0000000017523172,
+        "center_C_norm_upper": 169.91280482857542,
+        "center_projected_singular_lower": 0.0031116853766939225,
+        "center_projected_gram_lower": 9.682585883530796e-06,
+        "maximum_allowed_uniform_representative_true_amplitude_error": 0.00031758505887417377,
+        "original_full_error_available": false,
+        "physical_gram_positive": false,
+        "seconds": 146.57762038799956
+      },
+      "independent": {
+        "scope": "Independent blocked check of saved dyadic row-matrix Cholesky witnesses.\nChecks exact A* A - shift I - L L* using outward binary64 bounds. This\nvalidates only the dyadic row certificate; the separate assembly and\nphysical-amplitude transfer hypotheses are not replaced by it.\n",
+        "weight": 1,
+        "name": "two",
+        "shape": [
+          10240,
+          5523
+        ],
+        "shift": 1e-05,
+        "residual_frobenius_upper": 1.0211519092992671e-16,
+        "total_error_upper": 5.403945149050269e-09,
+        "independent_strict_row_gram_lower": 9.994596054850948e-06,
+        "archived_strict_row_gram_lower": 9.992357686907803e-06,
+        "common_lower_bound": 9.992357686907803e-06,
+        "seconds": 80.71276256799956
+      }
+    },
+    {
+      "weight": 3,
+      "name": "two",
+      "multiplicity": 5439,
+      "directional_dimension": 43512,
+      "center_projected_gram_lower": 2.8240396439399553e-06,
+      "strict_row_gram_lower": 2.9924542660070508e-06,
+      "exact_joint_gram_lower": 1.251799491168372e-13,
+      "exact_operator_positive": true,
+      "report": {
+        "gram_kernel": "herk_conjugate_lower",
+        "scope": "Directional multiplicity-space certificates with rigorous support-grouped assembly.\nUse exact monomial character line of original 384-element symmetry, never a\nsampled input. Select only output spectator fibers, assemble all three target\nmaps per representative edge and restrict with a checked dyadic L. The\nCholesky residual certifies the exact row matrix; transport, orbit-basis,\ngauge and assembly errors are deducted. Original directional-amplitude error\nremains an explicit unknown unless the complete interval budget is available.\n",
+        "assembly_kernel": "jit",
+        "weight": 3,
+        "name": "two",
+        "directional_multiplicity": 5439,
+        "row_matrix_shape": [
+          10240,
+          5439
+        ],
+        "edges": [
+          {
+            "edge": 1,
+            "union": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "spectators": [
+              18,
+              50,
+              78,
+              84,
+              89,
+              97,
+              124,
+              129,
+              132,
+              140,
+              171,
+              196,
+              215,
+              223,
+              224,
+              242
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.87074622085717e-09,
+            "annihilator_norm_upper": 1.0000000017523165,
+            "directional_assembly_upper": 2.0796230283956487e-07
+          },
+          {
+            "edge": 8,
+            "union": [
+              0,
+              1,
+              2,
+              4,
+              8,
+              9,
+              10,
+              12
+            ],
+            "spectators": [
+              2,
+              9,
+              13,
+              32,
+              51,
+              55,
+              58,
+              83,
+              128,
+              151,
+              187,
+              201,
+              208,
+              210,
+              220,
+              233
+            ],
+            "numerical_rank_selected": 448,
+            "annihilator_rows": 320,
+            "normal_residual_upper": 8.870746216741814e-09,
+            "annihilator_norm_upper": 1.0000000017523167,
+            "directional_assembly_upper": 2.0797274376692425e-07
+          }
+        ],
+        "center_ritz_minimum": null,
+        "cholesky_shift": 3e-06,
+        "strict_row_gram_lower": 2.9924542660070508e-06,
+        "row_residual_upper": 7.545733992948939e-09,
+        "assembly_error_upper": 2.9411049208126293e-07,
+        "center_annihilated_singular_lower": 0.0017295770598576212,
+        "normal_map_singular_lower": 0.04342303218844876,
+        "normal_residual_upper": 1.2545129610996454e-08,
+        "annihilator_norm_upper": 1.0000000017523167,
+        "center_C_norm_upper": 169.91280482857542,
+        "center_projected_singular_lower": 0.0016804879184153499,
+        "center_projected_gram_lower": 2.8240396439399553e-06,
+        "maximum_allowed_uniform_representative_true_amplitude_error": 0.00017151407995956054,
+        "original_full_error_available": false,
+        "physical_gram_positive": false,
+        "seconds": 119.90052645299966
+      },
+      "independent": {
+        "scope": "Independent blocked check of saved dyadic row-matrix Cholesky witnesses.\nChecks exact A* A - shift I - L L* using outward binary64 bounds. This\nvalidates only the dyadic row certificate; the separate assembly and\nphysical-amplitude transfer hypotheses are not replaced by it.\n",
+        "weight": 3,
+        "name": "two",
+        "shape": [
+          10240,
+          5439
+        ],
+        "shift": 3e-06,
+        "residual_frobenius_upper": 9.861396819501258e-17,
+        "total_error_upper": 5.335653470986211e-09,
+        "independent_strict_row_gram_lower": 2.9946643465290135e-06,
+        "archived_strict_row_gram_lower": 2.9924542660070508e-06,
+        "common_lower_bound": 2.9924542660070508e-06,
+        "seconds": 77.8768696269999
+      }
+    }
+  ],
+  "center_norm_upper": 63.223805774050675,
+  "old_center_norm_upper": 169.9128048285772,
+  "rational_psd_checks": 45,
+  "rational_transfer_scalar_checks": 20,
+  "matching_target_transport_count": 96,
+  "raw_matrix_manifest": [
+    {
+      "path": "continuation/edge_memory_2_pair_01_16/directional_cholesky.npy",
+      "bytes": 266342528,
+      "sha256": "2ce6409e15b504f64b09e7b51b081bc39ddc88c2b5fb51da6de8ca0272099026"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_01_16/directional_row_matrix.npy",
+      "bytes": 668467328,
+      "sha256": "c2a0cf9e6251ea1d91f7f15c3404b730dd0942633fffc8b0e8e0e9be24fb01b9"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_01_16/projected_edge_1.npy",
+      "bytes": 334233728,
+      "sha256": "95cbc6b33f0a9c391b8f3f3e73424da80cd797d777030ddb49755e332bdb04bb"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_01_16/projected_edge_4.npy",
+      "bytes": 334233728,
+      "sha256": "214c2e0a09bbeac30526fe08c46b11f7ad47d0a5c19bcc2baaa0544711f54afc"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_10_16/directional_cholesky.npy",
+      "bytes": 266342528,
+      "sha256": "c80da9a5f507f9ddb471e71ba155d28366abd1db35ee2b4c708ccefba35f3381"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_10_16/directional_row_matrix.npy",
+      "bytes": 668467328,
+      "sha256": "c23fce5b1217b6d9f3962f6590c06b8f872c766e6b7a87dd35b347fa76fac405"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_10_16/projected_edge_1.npy",
+      "bytes": 334233728,
+      "sha256": "a420277968b11387ae4bcf406171c3c410a085632ff1118a6ea10aa3457c5854"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_10_16/projected_edge_4.npy",
+      "bytes": 334233728,
+      "sha256": "14dc5cddb3d0f116a46bc6a6171c63b79232c6f46997516df647097593b7cf59"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_11_16/directional_cholesky.npy",
+      "bytes": 270536832,
+      "sha256": "63aa206a5dee97b6fe3c52dc60323d7f675883237b057e2d4516bfbe343ae533"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_11_16/directional_row_matrix.npy",
+      "bytes": 673710208,
+      "sha256": "8e75e335ae0f1fa3ac597afcd12d7e66de132d6fb04192cd8ece9ff53a8c51c2"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_11_16/projected_edge_1.npy",
+      "bytes": 336855168,
+      "sha256": "dbdf748cfd0086ef14e4b718e1be4854f1042412b6b65ea0f7b911f39e11b73c"
+    },
+    {
+      "path": "continuation/edge_memory_2_pair_11_16/projected_edge_4.npy",
+      "bytes": 336855168,
+      "sha256": "b52ec0b29b9ae217b290545e22597af58f356b05e990fc2012d89da05e2d6eab"
+    },
+    {
+      "path": "continuation/edge_memory_1_two_16/directional_cholesky.npy",
+      "bytes": 488056592,
+      "sha256": "9e9bc7c4c2db99c68a7e8719446dee784ad504b953a4227e848257678622b396"
+    },
+    {
+      "path": "continuation/edge_memory_1_two_16/directional_row_matrix.npy",
+      "bytes": 904888448,
+      "sha256": "1c29105dfe759d22cecdff3850fec0b33d0e6fca031b1f458eb8988a79948c9d"
+    },
+    {
+      "path": "continuation/edge_memory_1_two_16/projected_edge_1.npy",
+      "bytes": 452444288,
+      "sha256": "8fdd410e74c2bcb36cdf709c032baec6dc999daa0442803b75505a77de18cee6"
+    },
+    {
+      "path": "continuation/edge_memory_1_two_16/projected_edge_2.npy",
+      "bytes": 452444288,
+      "sha256": "dce9d4b1eabdd84e388f510397bd518535c9a0afc5cc31d631128922ca641220"
+    },
+    {
+      "path": "continuation/edge_memory_3_two_16/directional_cholesky.npy",
+      "bytes": 473323664,
+      "sha256": "c28c84a319ba6ff37ed12a1cb772473604ec4810386ca9337a0a83e27464dcae"
+    },
+    {
+      "path": "continuation/edge_memory_3_two_16/directional_row_matrix.npy",
+      "bytes": 891125888,
+      "sha256": "556768ea98c95ba7d123fc4f35204ea817fdf907da4e20a2cc2d9831d9514ce3"
+    },
+    {
+      "path": "continuation/edge_memory_3_two_16/projected_edge_1.npy",
+      "bytes": 445563008,
+      "sha256": "45bb5f0138322e4cd4a9d81acdab521abe5672e6dd6ca0d0f700f51f784e1faa"
+    },
+    {
+      "path": "continuation/edge_memory_3_two_16/projected_edge_8.npy",
+      "bytes": 445563008,
+      "sha256": "00d715a5d63510098236ae2e99927f6071d5e6ae0b9d4f1a048695b18c168649"
+    }
+  ],
+  "raw_matrix_total_bytes": 9377921184,
+  "raw_matrices_in_compact_archive": false,
+  "partial_spectral_edges": [],
+  "rows": [
+    {
+      "weight": 0,
+      "name": "trivial",
+      "multiplicity": 665,
+      "full_irrep_dimension": 1,
+      "directional_dimension": 665,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.2762296076015248e-05,
+      "kind": "joint_center",
+      "report": "continuation/invariant_center_certificate.json",
+      "allowed_representative_error_strict_upper": 0.0021280850756774925,
+      "scaled_center_joint_gram_lower": 0.00043475962457484264
+    },
+    {
+      "weight": 0,
+      "name": "standard",
+      "multiplicity": 2024,
+      "full_irrep_dimension": 3,
+      "directional_dimension": 6072,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.344620901577484e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_directional_0_standard/directional_certificate.json",
+      "center_projected_singular_lower": 0.002284207675495844,
+      "center_projected_gram_lower": 5.217604704794126e-06,
+      "allowed_representative_error_strict_upper": 0.0013187866617272563,
+      "previous_global_allowed_error": 0.00023313096964640311,
+      "local_transfer_factor": 1.7320508106039794,
+      "local_transfer_numerator_lower": 0.002284208146131658,
+      "local_transfer_error_factor_upper": 1.7320528121962944,
+      "local_transfer_denominator_upper": 1.000000206038977,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 1,
+      "axis_subgroup_transitive": true,
+      "transfer_directional_error_upper": 0.00048248256974453633,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0014719741693957353,
+      "tight_center_C_norm_upper": 55.11520478395705,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0008356843260283152,
+      "global_directional_error_upper": 0.004727344422643661,
+      "restricted_error_squared_matrix_upper": [
+        [
+          6.983682927693992e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          2.2347785290300124e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0014719741693957353,
+      "previous_joint_gram_lower": 1.3702726860783635e-13,
+      "orbit_transfer_joint_gram_lower": 1.344620901577484e-12
+    },
+    {
+      "weight": 0,
+      "name": "two",
+      "multiplicity": 1359,
+      "full_irrep_dimension": 2,
+      "directional_dimension": 2718,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 6.497977541714094e-07,
+      "kind": "joint_center",
+      "report": "continuation/character_0_a4/invariant_center_certificate.json",
+      "allowed_representative_error_strict_upper": 0.0009987334362186824,
+      "scaled_center_joint_gram_lower": 9.575697375563295e-05
+    },
+    {
+      "weight": 0,
+      "name": "signed_standard",
+      "multiplicity": 2056,
+      "full_irrep_dimension": 3,
+      "directional_dimension": 6168,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.060303514919121e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_grouped_0_signed_standard/directional_certificate.json",
+      "center_projected_singular_lower": 0.002119349298127604,
+      "center_projected_gram_lower": 4.491641447473968e-06,
+      "allowed_representative_error_strict_upper": 0.0012236057237243058,
+      "previous_global_allowed_error": 0.00021630518196409553,
+      "local_transfer_factor": 1.7320508106039794,
+      "local_transfer_numerator_lower": 0.002119349734796166,
+      "local_transfer_error_factor_upper": 1.7320528121962944,
+      "local_transfer_denominator_upper": 1.000000206038977,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 1,
+      "axis_subgroup_transitive": true,
+      "transfer_directional_error_upper": 0.00048248256974453633,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.001307115792027495,
+      "tight_center_C_norm_upper": 55.11520478395705,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0008356843260283152,
+      "global_directional_error_upper": 0.004727344422643661,
+      "restricted_error_squared_matrix_upper": [
+        [
+          6.983682927693992e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          2.2347785290300124e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.001307115792027495,
+      "previous_joint_gram_lower": 1.0761186628410733e-13,
+      "orbit_transfer_joint_gram_lower": 1.060303514919121e-12
+    },
+    {
+      "weight": 0,
+      "name": "sign",
+      "multiplicity": 697,
+      "full_irrep_dimension": 1,
+      "directional_dimension": 697,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 4.4237271095531096e-07,
+      "kind": "joint_center",
+      "report": "continuation/character_0_1/invariant_center_certificate.json",
+      "allowed_representative_error_strict_upper": 0.0009411748012610846,
+      "scaled_center_joint_gram_lower": 8.503776062676882e-05
+    },
+    {
+      "weight": 1,
+      "name": "trivial",
+      "multiplicity": 2801,
+      "full_irrep_dimension": 4,
+      "directional_dimension": 11204,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.260361749145287e-13,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_1_trivial_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0016820212847787623,
+      "center_projected_gram_lower": 2.8291956024487977e-06,
+      "allowed_representative_error_strict_upper": 0.0006866817188776578,
+      "previous_global_allowed_error": 0.00017167057850869002,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.0016820217736705002,
+      "local_transfer_error_factor_upper": 2.4494925777544636,
+      "local_transfer_denominator_upper": 1.0000002906572834,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.000450650471855304,
+      "tight_center_C_norm_upper": 55.11520604734379,
+      "axis_orbits": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329457,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          1.2352370249627926e-06,
+          5.233185672254419e-07
+        ],
+        [
+          5.233185672254419e-07,
+          8.462935410783931e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.0762165370836731e-05,
+          6.688960779230898e-06
+        ],
+        [
+          6.688960779230898e-06,
+          1.8485911983812345e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.000450650471855304,
+      "previous_joint_gram_lower": 1.1373948940754987e-16,
+      "orbit_transfer_joint_gram_lower": 1.260361749145287e-13
+    },
+    {
+      "weight": 1,
+      "name": "two",
+      "multiplicity": 5523,
+      "full_irrep_dimension": 8,
+      "directional_dimension": 44184,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 2.1940880156524657e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_1_two_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0031116853766939225,
+      "center_projected_gram_lower": 9.682585883530796e-06,
+      "allowed_representative_error_strict_upper": 0.001270339134475163,
+      "previous_global_allowed_error": 0.00031758505887417377,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.003111686281127942,
+      "local_transfer_error_factor_upper": 2.4494925777544636,
+      "local_transfer_denominator_upper": 1.0000002906572834,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.001880314563770464,
+      "tight_center_C_norm_upper": 55.11520604734379,
+      "axis_orbits": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329457,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          1.2352370249627926e-06,
+          5.233185672254419e-07
+        ],
+        [
+          5.233185672254419e-07,
+          8.462935410783931e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.0762165370836731e-05,
+          6.688960779230898e-06
+        ],
+        [
+          6.688960779230898e-06,
+          1.8485911983812345e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.001880314563770464,
+      "previous_joint_gram_lower": 1.413860980193568e-13,
+      "orbit_transfer_joint_gram_lower": 2.1940880156524657e-12
+    },
+    {
+      "weight": 1,
+      "name": "sign",
+      "multiplicity": 2729,
+      "full_irrep_dimension": 4,
+      "directional_dimension": 10916,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 5.483044110909604e-13,
+      "kind": "projected_center",
+      "report": "continuation/edge_grouped_1_sign/directional_certificate.json",
+      "center_projected_singular_lower": 0.0021713255655550706,
+      "center_projected_gram_lower": 4.714654711633047e-06,
+      "allowed_representative_error_strict_upper": 0.000886439181888517,
+      "previous_global_allowed_error": 0.0002216099875445845,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.0021713261966666616,
+      "local_transfer_error_factor_upper": 2.4494925777544636,
+      "local_transfer_denominator_upper": 1.0000002906572834,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0009399547526316377,
+      "tight_center_C_norm_upper": 55.11520604734379,
+      "axis_orbits": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329457,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          1.2352370249627926e-06,
+          5.233185672254419e-07
+        ],
+        [
+          5.233185672254419e-07,
+          8.462935410783931e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.0762165370836731e-05,
+          6.688960779230898e-06
+        ],
+        [
+          6.688960779230898e-06,
+          1.8485911983812345e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0009399547526316377,
+      "previous_joint_gram_lower": 1.8416268561082038e-14,
+      "orbit_transfer_joint_gram_lower": 5.483044110909604e-13
+    },
+    {
+      "weight": 2,
+      "name": "pair_00",
+      "multiplicity": 4048,
+      "full_irrep_dimension": 6,
+      "directional_dimension": 24288,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 2.3929009807996373e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_2_pair_00_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0031123325266871962,
+      "center_projected_gram_lower": 9.686613756675105e-06,
+      "allowed_representative_error_strict_upper": 0.0012706033321246081,
+      "previous_global_allowed_error": 0.00031765110834378074,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.003112333431309313,
+      "local_transfer_error_factor_upper": 2.44949257775446,
+      "local_transfer_denominator_upper": 1.000000290657283,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0019636609832605323,
+      "tight_center_C_norm_upper": 55.11520646854925,
+      "axis_orbits": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0011818361077318635,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          9.140024205360204e-07,
+          4.827341650027788e-07
+        ],
+        [
+          4.827341650027788e-07,
+          9.140024205360211e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.4624038677324534e-05,
+          7.723746612975609e-06
+        ],
+        [
+          7.723746612975609e-06,
+          1.462403867732455e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0019636609832605323,
+      "previous_joint_gram_lower": 1.4151049319164011e-13,
+      "orbit_transfer_joint_gram_lower": 2.3929009807996373e-12
+    },
+    {
+      "weight": 2,
+      "name": "pair_01",
+      "multiplicity": 4080,
+      "full_irrep_dimension": 6,
+      "directional_dimension": 24480,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.1360781280785603e-11,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_2_pair_01_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0054275158784989315,
+      "center_projected_gram_lower": 2.9457928611358025e-05,
+      "allowed_representative_error_strict_upper": 0.002215772158420482,
+      "previous_global_allowed_error": 0.0005539435197156649,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.005427517456045952,
+      "local_transfer_error_factor_upper": 2.44949257775446,
+      "local_transfer_denominator_upper": 1.000000290657283,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.004278844335072267,
+      "tight_center_C_norm_upper": 55.11520646854925,
+      "axis_orbits": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0011818361077318635,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          9.140024205360204e-07,
+          4.827341650027788e-07
+        ],
+        [
+          4.827341650027788e-07,
+          9.140024205360211e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.4624038677324534e-05,
+          7.723746612975609e-06
+        ],
+        [
+          7.723746612975609e-06,
+          1.462403867732455e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.004278844335072267,
+      "previous_joint_gram_lower": 9.366512840463131e-13,
+      "orbit_transfer_joint_gram_lower": 1.1360781280785603e-11
+    },
+    {
+      "weight": 2,
+      "name": "pair_10",
+      "multiplicity": 4080,
+      "full_irrep_dimension": 6,
+      "directional_dimension": 24480,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.1360779052207153e-11,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_2_pair_10_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.005427515458788316,
+      "center_projected_gram_lower": 2.9457924055386143e-05,
+      "allowed_representative_error_strict_upper": 0.00221577198707449,
+      "previous_global_allowed_error": 0.0005539434768791297,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.005427517036335215,
+      "local_transfer_error_factor_upper": 2.44949257775446,
+      "local_transfer_denominator_upper": 1.000000290657283,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.004278843915361653,
+      "tight_center_C_norm_upper": 55.11520646854925,
+      "axis_orbits": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0011818361077318635,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          9.140024205360204e-07,
+          4.827341650027788e-07
+        ],
+        [
+          4.827341650027788e-07,
+          9.140024205360211e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.4624038677324534e-05,
+          7.723746612975609e-06
+        ],
+        [
+          7.723746612975609e-06,
+          1.462403867732455e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.004278843915361653,
+      "previous_joint_gram_lower": 9.36651076446583e-13,
+      "orbit_transfer_joint_gram_lower": 1.1360779052207153e-11
+    },
+    {
+      "weight": 2,
+      "name": "pair_11",
+      "multiplicity": 4112,
+      "full_irrep_dimension": 6,
+      "directional_dimension": 24672,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 2.392316691458304e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_2_pair_11_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0031120927639241573,
+      "center_projected_gram_lower": 9.685121371269098e-06,
+      "allowed_representative_error_strict_upper": 0.0012705054494713168,
+      "previous_global_allowed_error": 0.0003176266376592488,
+      "local_transfer_factor": 2.4494897470754613,
+      "local_transfer_numerator_lower": 0.0031120936684765855,
+      "local_transfer_error_factor_upper": 2.44949257775446,
+      "local_transfer_denominator_upper": 1.000000290657283,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0019634212204974934,
+      "tight_center_C_norm_upper": 55.11520646854925,
+      "axis_orbits": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0011818361077318635,
+      "global_directional_error_upper": 0.004727344422643665,
+      "restricted_error_squared_matrix_upper": [
+        [
+          9.140024205360204e-07,
+          4.827341650027788e-07
+        ],
+        [
+          4.827341650027788e-07,
+          9.140024205360211e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.4624038677324534e-05,
+          7.723746612975609e-06
+        ],
+        [
+          7.723746612975609e-06,
+          1.462403867732455e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0019634212204974934,
+      "previous_joint_gram_lower": 1.4146439961457836e-13,
+      "orbit_transfer_joint_gram_lower": 2.392316691458304e-12
+    },
+    {
+      "weight": 3,
+      "name": "trivial",
+      "multiplicity": 2749,
+      "full_irrep_dimension": 4,
+      "directional_dimension": 10996,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.0926553665153919e-11,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_3_trivial_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.005427639954623279,
+      "center_projected_gram_lower": 2.9459275477022982e-05,
+      "allowed_representative_error_strict_upper": 0.002215822812242232,
+      "previous_global_allowed_error": 0.000553956183182078,
+      "local_transfer_factor": 2.449489747075461,
+      "local_transfer_numerator_lower": 0.005427641532206359,
+      "local_transfer_error_factor_upper": 2.4494925777544587,
+      "local_transfer_denominator_upper": 1.0000002906572822,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.004196269141645247,
+      "tight_center_C_norm_upper": 55.115206047458685,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329455,
+      "global_directional_error_upper": 0.004727344422643666,
+      "restricted_error_squared_matrix_upper": [
+        [
+          8.462935410783923e-07,
+          5.233185672254417e-07
+        ],
+        [
+          5.233185672254417e-07,
+          1.2352370249627926e-06
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.848591198381233e-05,
+          6.6889607792309045e-06
+        ],
+        [
+          6.6889607792309045e-06,
+          1.076216537083675e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.004196269141645247,
+      "previous_joint_gram_lower": 9.367126563166303e-13,
+      "orbit_transfer_joint_gram_lower": 1.0926553665153919e-11
+    },
+    {
+      "weight": 3,
+      "name": "two",
+      "multiplicity": 5439,
+      "full_irrep_dimension": 8,
+      "directional_dimension": 43512,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.251799491168372e-13,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_3_two_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.0016804879184153499,
+      "center_projected_gram_lower": 2.8240396439399553e-06,
+      "allowed_representative_error_strict_upper": 0.0006860557252236983,
+      "previous_global_allowed_error": 0.00017151407995956054,
+      "local_transfer_factor": 2.449489747075461,
+      "local_transfer_numerator_lower": 0.0016804884068614017,
+      "local_transfer_error_factor_upper": 2.4494925777544587,
+      "local_transfer_denominator_upper": 1.0000002906572822,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0004491171054373179,
+      "tight_center_C_norm_upper": 55.115206047458685,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329455,
+      "global_directional_error_upper": 0.004727344422643666,
+      "restricted_error_squared_matrix_upper": [
+        [
+          8.462935410783923e-07,
+          5.233185672254417e-07
+        ],
+        [
+          5.233185672254417e-07,
+          1.2352370249627926e-06
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.848591198381233e-05,
+          6.6889607792309045e-06
+        ],
+        [
+          6.6889607792309045e-06,
+          1.076216537083675e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0004491171054373179,
+      "previous_joint_gram_lower": 1.0553491790772908e-16,
+      "orbit_transfer_joint_gram_lower": 1.251799491168372e-13
+    },
+    {
+      "weight": 3,
+      "name": "sign",
+      "multiplicity": 2693,
+      "full_irrep_dimension": 4,
+      "directional_dimension": 10772,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.09265758907782e-11,
+      "kind": "projected_center",
+      "report": "continuation/edge_memory_3_sign_16/directional_certificate.json",
+      "center_projected_singular_lower": 0.005427644222746466,
+      "center_projected_gram_lower": 2.9459321808713084e-05,
+      "allowed_representative_error_strict_upper": 0.0022158245546947163,
+      "previous_global_allowed_error": 0.0005539566187955766,
+      "local_transfer_factor": 2.449489747075461,
+      "local_transfer_numerator_lower": 0.005427645800330787,
+      "local_transfer_error_factor_upper": 2.4494925777544587,
+      "local_transfer_denominator_upper": 1.0000002906572822,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 2,
+      "axis_subgroup_transitive": false,
+      "transfer_directional_error_upper": 0.0006696443514783419,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.004196273409768434,
+      "tight_center_C_norm_upper": 55.115206047458685,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0012645354014329455,
+      "global_directional_error_upper": 0.004727344422643666,
+      "restricted_error_squared_matrix_upper": [
+        [
+          8.462935410783923e-07,
+          5.233185672254417e-07
+        ],
+        [
+          5.233185672254417e-07,
+          1.2352370249627926e-06
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          1.848591198381233e-05,
+          6.6889607792309045e-06
+        ],
+        [
+          6.6889607792309045e-06,
+          1.076216537083675e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.004196273409768434,
+      "previous_joint_gram_lower": 9.367147675112658e-13,
+      "orbit_transfer_joint_gram_lower": 1.09265758907782e-11
+    },
+    {
+      "weight": 4,
+      "name": "trivial",
+      "multiplicity": 665,
+      "full_irrep_dimension": 1,
+      "directional_dimension": 665,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 4.410764745049734e-07,
+      "kind": "joint_center",
+      "report": "continuation/character_15_0/invariant_center_certificate.json",
+      "allowed_representative_error_strict_upper": 0.0009407766913989589,
+      "scaled_center_joint_gram_lower": 8.496583517563888e-05
+    },
+    {
+      "weight": 4,
+      "name": "standard",
+      "multiplicity": 2024,
+      "full_irrep_dimension": 3,
+      "directional_dimension": 6072,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.0443465934304093e-12,
+      "kind": "projected_center",
+      "report": "continuation/edge_grouped_4_standard/directional_certificate.json",
+      "center_projected_singular_lower": 0.0021094761316482924,
+      "center_projected_gram_lower": 4.449889549993843e-06,
+      "allowed_representative_error_strict_upper": 0.0012179054538225761,
+      "previous_global_allowed_error": 0.0002152975061299345,
+      "local_transfer_factor": 1.7320508106039794,
+      "local_transfer_numerator_lower": 0.0021094765662825975,
+      "local_transfer_error_factor_upper": 1.7320528121962944,
+      "local_transfer_denominator_upper": 1.000000206038977,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 1,
+      "axis_subgroup_transitive": true,
+      "transfer_directional_error_upper": 0.00048248256974453633,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0012972426255481834,
+      "tight_center_C_norm_upper": 55.11520478395705,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0008356843260283152,
+      "global_directional_error_upper": 0.004727344422643661,
+      "restricted_error_squared_matrix_upper": [
+        [
+          6.983682927693992e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          2.2347785290300124e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0012972426255481834,
+      "previous_joint_gram_lower": 1.0596287420634987e-13,
+      "orbit_transfer_joint_gram_lower": 1.0443465934304093e-12
+    },
+    {
+      "weight": 4,
+      "name": "two",
+      "multiplicity": 1359,
+      "full_irrep_dimension": 2,
+      "directional_dimension": 2718,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 2.7854027637896493e-14,
+      "kind": "projected_center",
+      "report": "continuation/edge_directional_4_two/directional_certificate.json",
+      "center_projected_singular_lower": 0.0010240863667476943,
+      "center_projected_gram_lower": 1.0487528865584929e-06,
+      "allowed_representative_error_strict_upper": 0.0005912559770338815,
+      "previous_global_allowed_error": 0.00010452037712802368,
+      "local_transfer_factor": 1.7320508106039796,
+      "local_transfer_numerator_lower": 0.0010240865777494024,
+      "local_transfer_error_factor_upper": 1.7320528121962946,
+      "local_transfer_denominator_upper": 1.0000002060389772,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 1,
+      "axis_subgroup_transitive": true,
+      "transfer_directional_error_upper": 0.00048248256974453633,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0002118528606467822,
+      "tight_center_C_norm_upper": 55.11520478395705,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0008356843260283154,
+      "global_directional_error_upper": 0.004727344422643661,
+      "restricted_error_squared_matrix_upper": [
+        [
+          6.983682927693996e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          2.2347785290300124e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0002118528606467822,
+      "previous_joint_gram_lower": 2.3180909136176857e-15,
+      "orbit_transfer_joint_gram_lower": 2.7854027637896493e-14
+    },
+    {
+      "weight": 4,
+      "name": "signed_standard",
+      "multiplicity": 2056,
+      "full_irrep_dimension": 3,
+      "directional_dimension": 6168,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 9.572423608815167e-13,
+      "kind": "projected_center",
+      "report": "continuation/edge_grouped_4_signed_standard/directional_certificate.json",
+      "center_projected_singular_lower": 0.0020541986356413613,
+      "center_projected_gram_lower": 4.219732034670829e-06,
+      "allowed_representative_error_strict_upper": 0.0011859910069841127,
+      "previous_global_allowed_error": 0.00020965577031844634,
+      "local_transfer_factor": 1.7320508106039794,
+      "local_transfer_numerator_lower": 0.0020541990588863477,
+      "local_transfer_error_factor_upper": 1.7320528121962944,
+      "local_transfer_denominator_upper": 1.000000206038977,
+      "center_C_norm_upper": 169.91280482857542,
+      "edge_count": 1,
+      "axis_subgroup_transitive": true,
+      "transfer_directional_error_upper": 0.00048248256974453633,
+      "transfer_error_rule": "axis-orbit quadratic error bound for actual selected targets",
+      "exact_projected_singular_lower": 0.0012419651295412523,
+      "tight_center_C_norm_upper": 55.11520478395705,
+      "axis_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "restricted_error_upper": 0.0008356843260283152,
+      "global_directional_error_upper": 0.004727344422643661,
+      "restricted_error_squared_matrix_upper": [
+        [
+          6.983682927693992e-07
+        ]
+      ],
+      "global_error_squared_matrix_upper": [
+        [
+          2.2347785290300124e-05
+        ]
+      ],
+      "orbit_transfer_projected_singular_lower": 0.0012419651295412523,
+      "previous_joint_gram_lower": 9.696574841244954e-14,
+      "orbit_transfer_joint_gram_lower": 9.572423608815167e-13
+    },
+    {
+      "weight": 4,
+      "name": "sign",
+      "multiplicity": 697,
+      "full_irrep_dimension": 1,
+      "directional_dimension": 697,
+      "exact_operator_positive": true,
+      "exact_joint_gram_lower": 1.1507038507501356e-05,
+      "kind": "joint_center",
+      "report": "continuation/character_15_1/invariant_center_certificate.json",
+      "allowed_representative_error_strict_upper": 0.0020545052655235856,
+      "scaled_center_joint_gram_lower": 0.00040521522106215724
+    }
+  ],
+  "github_changed": false
+}

@@ -1,0 +1,329 @@
+import BQG.EdgeElimination
+
+/-!
+# Original finite Q4: conditional joint positivity
+
+These theorems certify the real scalar transfer inequalities and the rational
+data of all twenty sectors. The exact original matrix enclosures, covariance,
+norm bounds and completeness of the sector decomposition are explicit input
+premises, established outside Lean by the archived interval and residual
+calculations. This module is not a proof of the complete physical HDA.
+-/
+
+namespace BQG.FiniteQ4
+open scoped BigOperators
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 4096
+
+def beta : ℝ := 43423032188448 / 1000000000000000
+def delta : ℝ := 669644351479 / 1000000000000000
+def gap : ℝ := 139 / 5000000000000000
+
+def ProjectedValid (ell err a q K u v : ℝ) : Prop :=
+  0 ≤ a ∧ 0 ≤ K ∧ 0 ≤ u ∧ 0 ≤ v ∧
+  0 < (ell-err)*beta-a*K ∧
+  q*beta+a ≤ u*((ell-err)*beta-a*K) ∧
+  1+K*u ≤ beta*v ∧ gap*(u^2+v^2) ≤ 1
+
+def DirectValid (tol : ℝ) : Prop :=
+  delta < tol ∧ gap ≤ 6*(tol-delta)^2
+
+def PSDUpper (p t q z : ℝ) : Prop :=
+  0 ≤ z^2-p ∧ 0 ≤ z^2-q ∧ t^2 ≤ (z^2-p)*(z^2-q)
+
+theorem positive_constants : 0 < beta ∧ 0 < gap ∧ 0 ≤ delta := by
+  norm_num [beta, gap, delta]
+
+/-- Eliminate the normal direction and certify a joint squared lower bound. -/
+theorem projected_scalar_bound (ell err a q K u v r b x : ℝ)
+    (hvld : ProjectedValid ell err a q K u v)
+    (hr : 0 ≤ r) (hb : 0 ≤ b) (hx : 0 ≤ x)
+    (hB : beta*b ≤ r+K*x)
+    (hC : (ell-err)*x ≤ q*r+a*b) :
+    gap*(b^2+x^2) ≤ r^2 := by
+  rcases hvld with ⟨ha,hK,hu0,hv0,hm,hu,hv,hg⟩
+  have hbpos : 0 < beta := positive_constants.1
+  have hgpos : 0 ≤ gap := positive_constants.2.1.le
+  have h1 := mul_le_mul_of_nonneg_left hC hbpos.le
+  have h2 := mul_le_mul_of_nonneg_left hB ha
+  have hmargin : ((ell-err)*beta-a*K)*x ≤ (q*beta+a)*r := by
+    nlinarith only [h1,h2]
+  have hs := mul_le_mul_of_nonneg_right hu hr
+  have hxu : x ≤ u*r := by
+    by_contra! hbad
+    have hlt := mul_lt_mul_of_pos_left hbad hm
+    nlinarith only [hmargin,hs,hlt]
+  have hxuK := mul_le_mul_of_nonneg_left hxu hK
+  have hvR := mul_le_mul_of_nonneg_right hv hr
+  have hbv : b ≤ v*r := by
+    by_contra! hbad
+    have hlt := mul_lt_mul_of_pos_left hbad hbpos
+    nlinarith only [hB,hxuK,hvR,hlt]
+  have hx2 : x^2 ≤ (u*r)^2 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hxu) (add_nonneg hx (mul_nonneg hu0 hr))]
+  have hb2 : b^2 ≤ (v*r)^2 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hbv) (add_nonneg hb (mul_nonneg hv0 hr))]
+  calc
+    gap*(b^2+x^2) ≤ gap*((v*r)^2+(u*r)^2) :=
+      mul_le_mul_of_nonneg_left (add_le_add hb2 hx2) hgpos
+    _ = (gap*(u^2+v^2))*r^2 := by ring
+    _ ≤ 1*r^2 := mul_le_mul_of_nonneg_right hg (sq_nonneg r)
+    _ = r^2 := by ring
+
+/-- Norm-level transfer: the checked center and its restricted error are
+separate premises. The analysis map need not annihilate B exactly. -/
+theorem projected_joint_map {E F H G : Type*}
+    [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [NormedAddCommGroup H] [NormedAddCommGroup G]
+    (B : E → H) (C C0 : F → H) (R : H →+ G)
+    (ell err a q K u v : ℝ)
+    (hvld : ProjectedValid ell err a q K u v)
+    (hB : ∀ b, beta*‖b‖ ≤ ‖B b‖)
+    (hC : ∀ x, ‖C x‖ ≤ K*‖x‖)
+    (hR : ∀ y, ‖R y‖ ≤ q*‖y‖)
+    (hRB : ∀ b, ‖R (B b)‖ ≤ a*‖b‖)
+    (hRC0 : ∀ x, ell*‖x‖ ≤ ‖R (C0 x)‖)
+    (hErr : ∀ x, ‖R (C x)-R (C0 x)‖ ≤ err*‖x‖)
+    (b : E) (x : F) :
+    gap*(‖b‖^2+‖x‖^2) ≤ ‖B b+C x‖^2 := by
+  have hBn : ‖B b‖ ≤ ‖B b+C x‖+‖C x‖ := by
+    calc
+      ‖B b‖ = ‖(B b+C x)-C x‖ := by rw [add_sub_cancel_right]
+      _ ≤ _ := norm_sub_le _ _
+  have hBn' : beta*‖b‖ ≤ ‖B b+C x‖+K*‖x‖ :=
+    (hB b).trans (hBn.trans (add_le_add_left (hC x) _))
+  have hc0 : ‖R (C0 x)‖ ≤ ‖R (C x)‖+‖R (C x)-R (C0 x)‖ := by
+    calc
+      ‖R (C0 x)‖ = ‖R (C x)-(R (C x)-R (C0 x))‖ := by rw [sub_sub_cancel]
+      _ ≤ _ := norm_sub_le _ _
+  have hc1 : ‖R (C x)‖ ≤ ‖R (B b+C x)‖+‖R (B b)‖ := by
+    calc
+      ‖R (C x)‖ = ‖R (B b+C x)-R (B b)‖ := by rw [map_add, add_sub_cancel_left]
+      _ ≤ _ := norm_sub_le _ _
+  have hc : (ell-err)*‖x‖ ≤ q*‖B b+C x‖+a*‖b‖ := by
+    nlinarith only [hRC0 x,hc0,hErr x,hc1,hR (B b+C x),hRB b]
+  exact projected_scalar_bound ell err a q K u v _ _ _ hvld
+    (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) hBn' hc
+
+/-- Rescale the archived direct certificates of [4B,C]. The supplied
+scaled coercivity applies to the input (b/4,x), hence b²/16+x². -/
+theorem direct_scaled_bound (tol r b x : ℝ) (h : DirectValid tol)
+    (hscaled : 96*(tol-delta)^2*(b^2/16+x^2) ≤ r^2) :
+    gap*(b^2+x^2) ≤ r^2 := by
+  have h1 := mul_le_mul_of_nonneg_right h.2 (add_nonneg (sq_nonneg b) (sq_nonneg x))
+  have h2 : 6*(tol-delta)^2*(b^2+x^2) ≤
+      96*(tol-delta)^2*(b^2/16+x^2) := by
+    nlinarith only [mul_nonneg (sq_nonneg (tol-delta)) (sq_nonneg x)]
+  exact h1.trans (h2.trans hscaled)
+
+/-- Positive semidefiniteness of a real 2-by-2 symmetric form follows
+from its two diagonal and determinant inequalities. -/
+theorem psd_principal_minors (p t q x y : ℝ)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hd : t^2 ≤ p*q) :
+    0 ≤ p*x^2+2*t*x*y+q*y^2 := by
+  by_cases hz : p = 0
+  · have ht : t = 0 := by
+      rw [hz, zero_mul] at hd
+      nlinarith [sq_nonneg t]
+    calc
+      0 ≤ q*y^2 := mul_nonneg hq (sq_nonneg y)
+      _ = p*x^2+2*t*x*y+q*y^2 := by rw [hz,ht]; ring
+  · have hp' : 0 < p := lt_of_le_of_ne hp (Ne.symm hz)
+    have h1 := mul_nonneg (sub_nonneg.mpr hd) (sq_nonneg y)
+    have h2 : 0 ≤ p*(p*x^2+2*t*x*y+q*y^2) := by
+      nlinarith only [sq_nonneg (p*x+t*y),h1]
+    by_contra! hbad
+    exact (not_lt_of_ge h2) (mul_neg_of_pos_of_neg hp' hbad)
+
+theorem orbit_quadratic_upper (p t q z x y : ℝ)
+    (h : PSDUpper p t q z) :
+    p*x^2+2*t*x*y+q*y^2 ≤ z^2*(x^2+y^2) := by
+  have hdet : (-t)^2 ≤ (z^2-p)*(z^2-q) := by
+    calc
+      (-t)^2 = t^2 := by ring
+      _ ≤ _ := h.2.2
+  have hpsd := psd_principal_minors (z^2-p) (-t) (z^2-q) x y h.1 h.2.1 hdet
+  nlinarith only [hpsd]
+
+/-- Summation over orthogonal sectors. The norm-decomposition identities
+must be supplied by the covariance/isotypic reduction, not assumed silently. -/
+theorem finite_sector_sum {ι : Type*} (s : Finset ι) (b x r : ι → ℝ)
+    (h : ∀ i ∈ s, gap*(b i^2+x i^2) ≤ r i^2) :
+    gap*(∑ i ∈ s, (b i^2+x i^2)) ≤ ∑ i ∈ s, r i^2 := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum h
+
+/-- Actual conservative rational error budget: four directional columns
+and the two nonzero scaled-normal columns; other normal errors are zero. -/
+theorem representative_budget :
+    (627221437578287 / 1000000000000000000 : ℝ)^2 +
+    (165799687276142 / 1000000000000000000 : ℝ)^2 +
+    (165799687276142 / 1000000000000000000 : ℝ)^2 +
+    (6144327358503 / 1000000000000000000 : ℝ)^2 +
+    2*(13203159552 / 1000000000000000000 : ℝ)^2 ≤ delta^2 := by
+  norm_num [delta]
+
+/-- Dimension totals from the archived multiplicity times irrep dimension
+table. This is a count, not by itself a proof of representation completeness. -/
+theorem dimension_totals :
+    ([665,6072,2718,6168,697,11204,44184,10916,24288,24480,24480,24672,10996,43512,10772,665,6072,2718,6168,697] : List ℕ).sum = 262144 ∧
+    ([2864,24192,11424,24192,2864,43712,174720,43712,99840,96768,96768,99840,43712,174720,43712,2864,24192,11424,24192,2864] : List ℕ).sum = 1048576 ∧
+    (262144+1048576 : ℕ) = 1310720 := by decide
+
+/- The five direct and fifteen projected checks use rational input data
+rounded outward from the actual pass-6 ledger. Integer u,v round the
+inverse projected singular margin and normal coefficient upward. -/
+
+theorem w0_trivial : DirectValid (2128085075677 / 1000000000000000) := by
+  norm_num [DirectValid, delta, gap]
+
+theorem w0_two : DirectValid (998733436218 / 1000000000000000) := by
+  norm_num [DirectValid, delta, gap]
+
+theorem w0_sign : DirectValid (941174801261 / 1000000000000000) := by
+  norm_num [DirectValid, delta, gap]
+
+theorem w4_trivial : DirectValid (940776691398 / 1000000000000000) := by
+  norm_num [DirectValid, delta, gap]
+
+theorem w4_sign : DirectValid (2054505265523 / 1000000000000000) := by
+  norm_num [DirectValid, delta, gap]
+
+theorem w0_standard : ProjectedValid (2318919065551 / 1000000000000000) (835684326029 / 1000000000000000) (8870747 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119932128381 / 1000000000000) 680 863196 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w0_signed_standard : ProjectedValid (2154060654216 / 1000000000000000) (835684326029 / 1000000000000000) (8870747 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119932128381 / 1000000000000) 766 972362 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w1_trivial : ProjectedValid (1731110426747 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933391767 / 1000000000000) 2220 2818027 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w1_two : ProjectedValid (3160774934204 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933391767 / 1000000000000) 532 675329 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w1_sign : ProjectedValid (2220414849743 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933391767 / 1000000000000) 1064 1350634 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w2_pair_00 : ProjectedValid (3161422084318 / 1000000000000000) (1181836107732 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933812973 / 1000000000000) 510 647403 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w2_pair_01 : ProjectedValid (5476606109055 / 1000000000000000) (1181836107732 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933812973 / 1000000000000) 234 297056 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w2_pair_10 : ProjectedValid (5476605689344 / 1000000000000000) (1181836107732 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933812973 / 1000000000000) 234 297056 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w2_pair_11 : ProjectedValid (3161182321486 / 1000000000000000) (1181836107732 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752318 / 1000000000000000) (55119933812973 / 1000000000000) 510 647403 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w3_trivial : ProjectedValid (5476730185202 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119933391882 / 1000000000000) 239 303403 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w3_two : ProjectedValid (1729577059857 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119933391882 / 1000000000000) 2227 2826913 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w3_sign : ProjectedValid (5476734453327 / 1000000000000000) (1264535401433 / 1000000000000000) (12545130 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119933391882 / 1000000000000) 239 303403 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w4_standard : ProjectedValid (2144187485702 / 1000000000000000) (835684326029 / 1000000000000000) (8870747 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119932128381 / 1000000000000) 771 978708 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w4_two : ProjectedValid (1058797497168 / 1000000000000000) (835684326029 / 1000000000000000) (8870747 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119932128381 / 1000000000000) 4721 5992723 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w4_signed_standard : ProjectedValid (2088909978306 / 1000000000000000) (835684326029 / 1000000000000000) (8870747 / 1000000000000000) (1000000001752317 / 1000000000000000) (55119932128381 / 1000000000000) 806 1023136 := by
+  norm_num [ProjectedValid, beta, gap]
+
+theorem w0_standard_orbit_bounds :
+    PSDUpper (698368292769399226 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (835684326029 / 1000000000000000) ∧
+    PSDUpper (22347785290300124464 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (3037685798377520768554 / 1000000000000000000) (0 / 1000000000000000000) (0 / 1000000000000000000) (55115204783958 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w0_signed_standard_orbit_bounds :
+    PSDUpper (698368292769399226 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (835684326029 / 1000000000000000) ∧
+    PSDUpper (22347785290300124464 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (3037685798377520768554 / 1000000000000000000) (0 / 1000000000000000000) (0 / 1000000000000000000) (55115204783958 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w1_trivial_orbit_bounds :
+    PSDUpper (1235237024962792592 / 1000000000000000000000000) (523318567225441889 / 1000000000000000000000000) (846293541078393135 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (10762165370836730922 / 1000000000000000000000000) (6688960779230897751 / 1000000000000000000000000) (18485911983812344686 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (998686920672460018978 / 1000000000000000000) (1176601317398959508865 / 1000000000000000000) (2358729916287559717603 / 1000000000000000000) (55115206047344 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w1_two_orbit_bounds :
+    PSDUpper (1235237024962792592 / 1000000000000000000000000) (523318567225441889 / 1000000000000000000000000) (846293541078393135 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (10762165370836730922 / 1000000000000000000000000) (6688960779230897751 / 1000000000000000000000000) (18485911983812344686 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (998686920672460018978 / 1000000000000000000) (1176601317398959508865 / 1000000000000000000) (2358729916287559717603 / 1000000000000000000) (55115206047344 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w1_sign_orbit_bounds :
+    PSDUpper (1235237024962792592 / 1000000000000000000000000) (523318567225441889 / 1000000000000000000000000) (846293541078393135 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (10762165370836730922 / 1000000000000000000000000) (6688960779230897751 / 1000000000000000000000000) (18485911983812344686 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (998686920672460018978 / 1000000000000000000) (1176601317398959508865 / 1000000000000000000) (2358729916287559717603 / 1000000000000000000) (55115206047344 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w2_pair_00_orbit_bounds :
+    PSDUpper (914002420536020392 / 1000000000000000000000000) (482734165002778801 / 1000000000000000000000000) (914002420536021133 / 1000000000000000000000000) (1181836107732 / 1000000000000000) ∧
+    PSDUpper (14624038677324534416 / 1000000000000000000000000) (7723746612975608683 / 1000000000000000000000000) (14624038677324549662 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (1678059791739875436179 / 1000000000000000000) (1358915596159252572762 / 1000000000000000000) (1679480612696663911266 / 1000000000000000000) (55115206468550 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w2_pair_01_orbit_bounds :
+    PSDUpper (914002420536020392 / 1000000000000000000000000) (482734165002778801 / 1000000000000000000000000) (914002420536021133 / 1000000000000000000000000) (1181836107732 / 1000000000000000) ∧
+    PSDUpper (14624038677324534416 / 1000000000000000000000000) (7723746612975608683 / 1000000000000000000000000) (14624038677324549662 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (1678059791739875436179 / 1000000000000000000) (1358915596159252572762 / 1000000000000000000) (1679480612696663911266 / 1000000000000000000) (55115206468550 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w2_pair_10_orbit_bounds :
+    PSDUpper (914002420536020392 / 1000000000000000000000000) (482734165002778801 / 1000000000000000000000000) (914002420536021133 / 1000000000000000000000000) (1181836107732 / 1000000000000000) ∧
+    PSDUpper (14624038677324534416 / 1000000000000000000000000) (7723746612975608683 / 1000000000000000000000000) (14624038677324549662 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (1678059791739875436179 / 1000000000000000000) (1358915596159252572762 / 1000000000000000000) (1679480612696663911266 / 1000000000000000000) (55115206468550 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w2_pair_11_orbit_bounds :
+    PSDUpper (914002420536020392 / 1000000000000000000000000) (482734165002778801 / 1000000000000000000000000) (914002420536021133 / 1000000000000000000000000) (1181836107732 / 1000000000000000) ∧
+    PSDUpper (14624038677324534416 / 1000000000000000000000000) (7723746612975608683 / 1000000000000000000000000) (14624038677324549662 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (1678059791739875436179 / 1000000000000000000) (1358915596159252572762 / 1000000000000000000) (1679480612696663911266 / 1000000000000000000) (55115206468550 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w3_trivial_orbit_bounds :
+    PSDUpper (846293541078392288 / 1000000000000000000000000) (523318567225441677 / 1000000000000000000000000) (1235237024962792592 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (18485911983812331134 / 1000000000000000000000000) (6688960779230904527 / 1000000000000000000000000) (10762165370836749556 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (2357726084308230838361 / 1000000000000000000) (1177109538346617227945 / 1000000000000000000) (999937887604825846211 / 1000000000000000000) (55115206047459 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w3_two_orbit_bounds :
+    PSDUpper (846293541078392288 / 1000000000000000000000000) (523318567225441677 / 1000000000000000000000000) (1235237024962792592 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (18485911983812331134 / 1000000000000000000000000) (6688960779230904527 / 1000000000000000000000000) (10762165370836749556 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (2357726084308230838361 / 1000000000000000000) (1177109538346617227945 / 1000000000000000000) (999937887604825846211 / 1000000000000000000) (55115206047459 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w3_sign_orbit_bounds :
+    PSDUpper (846293541078392288 / 1000000000000000000000000) (523318567225441677 / 1000000000000000000000000) (1235237024962792592 / 1000000000000000000000000) (1264535401433 / 1000000000000000) ∧
+    PSDUpper (18485911983812331134 / 1000000000000000000000000) (6688960779230904527 / 1000000000000000000000000) (10762165370836749556 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (2357726084308230838361 / 1000000000000000000) (1177109538346617227945 / 1000000000000000000) (999937887604825846211 / 1000000000000000000) (55115206047459 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w4_standard_orbit_bounds :
+    PSDUpper (698368292769399226 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (835684326029 / 1000000000000000) ∧
+    PSDUpper (22347785290300124464 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (3037685798377520768554 / 1000000000000000000) (0 / 1000000000000000000) (0 / 1000000000000000000) (55115204783958 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w4_two_orbit_bounds :
+    PSDUpper (698368292769399649 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (835684326029 / 1000000000000000) ∧
+    PSDUpper (22347785290300124464 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (3037685798377520768554 / 1000000000000000000) (0 / 1000000000000000000) (0 / 1000000000000000000) (55115204783958 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+theorem w4_signed_standard_orbit_bounds :
+    PSDUpper (698368292769399226 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (835684326029 / 1000000000000000) ∧
+    PSDUpper (22347785290300124464 / 1000000000000000000000000) (0 / 1000000000000000000000000) (0 / 1000000000000000000000000) (4727344422644 / 1000000000000000) ∧
+    PSDUpper (3037685798377520768554 / 1000000000000000000) (0 / 1000000000000000000) (0 / 1000000000000000000) (55115204783958 / 1000000000000) := by
+  norm_num [PSDUpper]
+
+end
+end BQG.FiniteQ4

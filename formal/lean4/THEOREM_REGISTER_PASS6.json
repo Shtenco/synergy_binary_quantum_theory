@@ -1,0 +1,709 @@
+{
+  "scope": "Historical successful 125 proofs plus authored new formal transfer module; new build must be checked.",
+  "previous_verified_commit": "ad99db1342ade64e189eb2141db38d65d167e7e2",
+  "previous_runs": [
+    49104999649,
+    49104999577
+  ],
+  "historical_count": 125,
+  "authored_new_count": 44,
+  "total_authored": 169,
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "modules": [
+    "Core",
+    "Continuation",
+    "V4Data",
+    "V4Spectral",
+    "OpticalV17",
+    "HistoricalChain",
+    "ContinuumGR",
+    "MicroscopicBridge",
+    "HistoricalV18",
+    "OrderedHistory",
+    "OriginalHistory",
+    "EdgeElimination",
+    "FiniteQ4Transfer"
+  ],
+  "theorems": [
+    {
+      "module": "Core",
+      "name": "BQG.normal_coefficients"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.geometric_HH"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.geometric_DH"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.geometric_DD"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.scalar_HH_scaled"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.scalar_HH"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.scalar_HH_potential_independent"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.transport_mul"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.transport_comm"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.transport_relation"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.transport_HDA"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.reverse_HDA_defect"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.weyl_quadratic"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.reconstruct_history"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.all_words_intertwine"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.projected_clock_zero"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.refinement_defect"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.master_zero_iff"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.spectral_gap_distance"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.physical_selector_gap"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.clock_calibration_bound"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.two_projector_gap"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.nine_null_directions"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.einstein_from_trace"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.higgs_neutral_mass_factor"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.massless_pole"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.spectator_offset"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.yukawa_realizes_any"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.hypercharge_trace_zero"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.hypercharge_cubic_zero"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.gw170817_sine_bound"
+    },
+    {
+      "module": "Core",
+      "name": "BQG.walsh_inner"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.ordered_structure_transport"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.commutator_intertwines"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.reverse_HDA_closed_iff"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.potential_HH_invariant"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.radial_coefficients_zero"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.radial_coefficients_step"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.radial_coefficients_unique"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.weak_scalar_commutator_limit"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.weak_commutator_form"
+    },
+    {
+      "module": "Continuation",
+      "name": "BQG.weak_commutator_limit"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.active_intertwines"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.basis_right_inverse"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.basis_left_inverse"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.small_blocks_annihilator"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.gap_witness_nonzero"
+    },
+    {
+      "module": "V4Data",
+      "name": "BQG.V4.gap_witness_equation"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.realMat_mul"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.realMat_one"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.realMat_zero"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.realMat_sub"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.realMat_smul"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.nonzero_coordinate"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.eigen_transport"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.active_eigen_normal"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.normal_action"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.diagonal_lower"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.partner_facts"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.sqrt7_bounds"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.activeGapScaled_bounds"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.normal_positive_gap"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.normal_gap_attained"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.active_positive_gap"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.active_gap_attained"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.original_active_gap"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.real_small_annihilator"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.factor_action"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.small_positive_gap"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.global_positive_gap"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.global_gap_attained"
+    },
+    {
+      "module": "V4Spectral",
+      "name": "BQG.V4.V4_exact_gaps"
+    },
+    {
+      "module": "OpticalV17",
+      "name": "BQG.V17.optical_constant_curvature_invisible"
+    },
+    {
+      "module": "OpticalV17",
+      "name": "BQG.V17.optical_kernel_reconstruct"
+    },
+    {
+      "module": "OpticalV17",
+      "name": "BQG.V17.optical_kernel_iff"
+    },
+    {
+      "module": "OpticalV17",
+      "name": "BQG.V17.optical_map_sub"
+    },
+    {
+      "module": "OpticalV17",
+      "name": "BQG.V17.optical_reconstruction_unique"
+    },
+    {
+      "module": "HistoricalChain",
+      "name": "BQG.optical_einstein_components"
+    },
+    {
+      "module": "HistoricalChain",
+      "name": "BQG.clock_join_assoc"
+    },
+    {
+      "module": "HistoricalChain",
+      "name": "BQG.transport_reflects_equality"
+    },
+    {
+      "module": "HistoricalChain",
+      "name": "BQG.history_transfers_bracket"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.contractive_moving_limit"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.projected_two_action_limit"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.finite_external_matrix_element_limit"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.weak_HH_external_limit"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.V21_geometric_HDA_all"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.lambda_constant_connected"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.optical_field_metric"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.metric_multiple_trace"
+    },
+    {
+      "module": "ContinuumGR",
+      "name": "BQG.Continuum.optical_einstein_connected"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.two_sided_master_residual"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.exact_master_from_two_sided"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.two_sided_master_norm_bound"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.scale_free_leakage_limit"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.anchor_positive_from_budget"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.finite_prefix_not_uniform_gap"
+    },
+    {
+      "module": "MicroscopicBridge",
+      "name": "BQG.Micro.zero_energy_clock_obstruction"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.exact_n1_row_certificate"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.exact_n1_gram"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.exact_mask73_component"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.mask73_residual_exact"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.mask73_residual_positive"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.normalized_mask73_component_positive"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.fixed_profile_residual_not_zero_limit"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.leading_correction_required"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.projected_route_residual_exact"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.projected_route_residual_lower"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.nonempty_history_on_kernel"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.compressed_HH_history_invariant"
+    },
+    {
+      "module": "HistoricalV18",
+      "name": "BQG.ReverseV18.transported_defect_nonzero"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.ordered_split_general"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.ordered_split_compensation"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.ordered_projected_compensation"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.ordered_block_upper"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.ordered_block_leakage"
+    },
+    {
+      "module": "OrderedHistory",
+      "name": "BQG.OrderedHistory.compensated_matrix_element_limit"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.face_wedge_identity"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.face_remainder_cubic_bound"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.finite_current_limit"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.bounded_current_remainder"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.vertical_product_zero"
+    },
+    {
+      "module": "OriginalHistory",
+      "name": "BQG.OriginalHistory.vertical_history_double_transfer"
+    },
+    {
+      "module": "EdgeElimination",
+      "name": "BQG.EdgeElimination.edge_elimination_scalar"
+    },
+    {
+      "module": "EdgeElimination",
+      "name": "BQG.EdgeElimination.projected_residual_lower"
+    },
+    {
+      "module": "EdgeElimination",
+      "name": "BQG.EdgeElimination.squared_residual_lower"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.positive_constants"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.projected_scalar_bound"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.projected_joint_map"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.direct_scaled_bound"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.psd_principal_minors"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.orbit_quadratic_upper"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.finite_sector_sum"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.representative_budget"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.dimension_totals"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_trivial"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_two"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_sign"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_trivial"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_sign"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_standard"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_signed_standard"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_trivial"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_two"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_sign"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_00"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_01"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_10"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_11"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_trivial"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_two"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_sign"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_standard"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_two"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_signed_standard"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_standard_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w0_signed_standard_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_trivial_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_two_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w1_sign_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_00_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_01_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_10_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w2_pair_11_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_trivial_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_two_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w3_sign_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_standard_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_two_orbit_bounds"
+    },
+    {
+      "module": "FiniteQ4Transfer",
+      "name": "BQG.FiniteQ4.w4_signed_standard_orbit_bounds"
+    }
+  ],
+  "interval_recurrences_internalized_in_lean": false,
+  "large_matrix_witnesses_internalized_in_lean": false,
+  "physical_HDA_proved": false
+}
