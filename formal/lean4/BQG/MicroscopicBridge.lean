@@ -49,7 +49,8 @@ theorem anchor_positive_from_budget (energy : ℕ → ℝ)
     (limit g b : ℝ) (hlim : Tendsto energy atTop (𝓝 limit))
     (hbudget : ∀ n, g-b ≤ energy n) (hg : b < g) :
     0 < limit := by
-  have hh : g-b ≤ limit := le_of_tendsto hlim (Filter.Eventually.of_forall hbudget)
+  have hEv : ∀ᶠ n in (atTop : Filter ℕ), g-b ≤ energy n := Filter.Eventually.of_forall hbudget
+  have hh : g-b ≤ limit := le_of_tendsto hlim hEv
   linarith
 
 /-- A countermodel to inference of a uniform gap from a finite prefix,
@@ -61,6 +62,7 @@ theorem finite_prefix_not_uniform_gap (N : ℕ) :
   · intro n hn
     simp [hn]
   · intro n
+    change 0 < (if n ≤ N then (1 : ℝ) else 1 / ((n : ℝ)+1))
     split <;> positivity
   · rintro ⟨g,hg,hall⟩
     obtain ⟨m,hm⟩ := exists_nat_gt (1/g)
@@ -80,7 +82,9 @@ theorem zero_energy_clock_obstruction (δ trJ : ℝ)
     (hδ : δ < 1) (ht : 16*(1-δ) ≤ trJ)
     (hCS : trJ^2 ≤ (4800000000/32041)*(0 : ℝ)) : False := by
   have hb := BQG.clock_calibration_bound δ 0 trJ (by linarith) ht hCS
-  have hpos : 0 < (32041/18750000 : ℝ)*(1-δ)^2 := by positivity
+  have hp : 0 < 1-δ := by linarith
+  have hpos : 0 < (32041/18750000 : ℝ)*(1-δ)^2 :=
+    mul_pos (by norm_num) (pow_pos hp 2)
   linarith
 
 end

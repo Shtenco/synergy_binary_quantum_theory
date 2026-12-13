@@ -53,21 +53,21 @@ theorem projected_two_action_limit (A : E →L[ℝ] F) (B : F →L[ℝ] G)
 end SobolevChain
 
 theorem finite_external_matrix_element_limit {ι : Type*} (s : Finset ι)
-    (c : ℕ → ι → ℂ) (c∞ weight : ι → ℂ)
-    (hc : ∀ i ∈ s, Tendsto (fun n => c n i) atTop (𝓝 (c∞ i))) :
+    (c : ℕ → ι → ℂ) (cLimit weight : ι → ℂ)
+    (hc : ∀ i ∈ s, Tendsto (fun n => c n i) atTop (𝓝 (cLimit i))) :
     Tendsto (fun n => ∑ i ∈ s, weight i * c n i) atTop
-      (𝓝 (∑ i ∈ s, weight i * c∞ i)) := by
+      (𝓝 (∑ i ∈ s, weight i * cLimit i)) := by
   exact tendsto_finset_sum s (fun i hi =>
     (tendsto_const_nhds : Tendsto (fun _ : ℕ => weight i) atTop (𝓝 (weight i))).mul (hc i hi))
 
 /-- Exact finite Weyl bracket, followed by external coefficient convergence. -/
 theorem weak_HH_external_limit {ι : Type*} (s : Finset ι)
-    (c : ℕ → ι → ℂ) (c∞ weight : ι → ℂ) (HH : ℕ → ℂ) (z : ℂ)
-    (hc : ∀ i ∈ s, Tendsto (fun n => c n i) atTop (𝓝 (c∞ i)))
+    (c : ℕ → ι → ℂ) (cLimit weight : ι → ℂ) (HH : ℕ → ℂ) (z : ℂ)
+    (hc : ∀ i ∈ s, Tendsto (fun n => c n i) atTop (𝓝 (cLimit i)))
     (hWeyl : ∀ n, HH n = z * ∑ i ∈ s, weight i * c n i) :
-    Tendsto HH atTop (𝓝 (z * ∑ i ∈ s, weight i * c∞ i)) := by
+    Tendsto HH atTop (𝓝 (z * ∑ i ∈ s, weight i * cLimit i)) := by
   have h := (tendsto_const_nhds : Tendsto (fun _ : ℕ => z) atTop (𝓝 z)).mul
-    (finite_external_matrix_element_limit s c c∞ weight hc)
+    (finite_external_matrix_element_limit s c cLimit weight hc)
   rw [show HH = (fun n => z * ∑ i ∈ s, weight i * c n i) from funext hWeyl]
   exact h
 
