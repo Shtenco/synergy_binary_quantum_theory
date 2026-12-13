@@ -115,7 +115,8 @@ theorem mask73_residual_positive : 0 < mask73Residual := by
     simpa using Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 1) (by norm_num : (1:ℝ) < 2)
   have h6 : Real.sqrt 6 < 3 := by
     have h := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 6) (by norm_num : (6:ℝ) < 9)
-    simpa using h
+    rw [show (9 : ℝ) = 3^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 3)] at h
+    exact h
   linarith
 
 /-- Exact positive size of the mask73 component on the normalized n1.
@@ -152,6 +153,98 @@ scaled residual vanishes. Does not insert that correction into H. -/
 theorem leading_correction_required (correction : ℝ)
     (h : mask73Residual + correction = 0) :
     correction = -mask73Residual := by linarith
+
+/-- On the intermediate physical ray n1, the original scalar-mask weights
+are grouped by the three squared frequencies in units of 3/20.
+The original integer reconstruction checks every weight independently. -/
+def groupedRouteResidual (a b c : ℝ) : ℝ :=
+  (3/320)*(a-b-Real.sqrt c*(Real.sqrt a-Real.sqrt b))
+
+def projectedRouteResidual : ℝ :=
+  (8*groupedRouteResidual 0 0 0 + 8*groupedRouteResidual 0 2 2 +
+   16*groupedRouteResidual 0 3 3 + 8*groupedRouteResidual 2 0 2 +
+   16*groupedRouteResidual 2 1 3 + 128*groupedRouteResidual 2 3 3 +
+   64*groupedRouteResidual 2 4 4 + 16*groupedRouteResidual 3 1 2 +
+   64*groupedRouteResidual 3 1 4 + 128*groupedRouteResidual 3 2 3 +
+   8*groupedRouteResidual 3 3 0) / 464
+
+theorem projected_route_residual_exact :
+    projectedRouteResidual = (81-21*Real.sqrt 2-21*Real.sqrt 3-6*Real.sqrt 6)/9280 := by
+  have h22 := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
+  have h33 := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  have h23 : Real.sqrt 2 * Real.sqrt 3 = Real.sqrt 6 := by
+    rw [← Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
+    norm_num
+  have h4 : Real.sqrt (4:ℝ) = 2 := by norm_num
+  norm_num [projectedRouteResidual, groupedRouteResidual, h4, Real.sqrt_zero, Real.sqrt_one] <;>
+    nlinarith [h22,h33,h23]
+
+/-- Certified nonzero physical-corner coefficient, not just leakage. -/
+theorem projected_route_residual_lower :
+    (24 / 1000000 : ℝ) < projectedRouteResidual := by
+  rw [projected_route_residual_exact]
+  have h2 := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 2)
+    (show (2:ℝ) < (1414214/1000000)^2 by norm_num)
+  have h3 := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 3)
+    (show (3:ℝ) < (1732051/1000000)^2 by norm_num)
+  have h6 := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 6)
+    (show (6:ℝ) < (2449490/1000000)^2 by norm_num)
+  rw [Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 1414214/1000000)] at h2
+  rw [Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 1732051/1000000)] at h3
+  rw [Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2449490/1000000)] at h6
+  linarith
+
+/-- Every nonempty word of the original annihilating constraints vanishes
+on both sides of the common-kernel projection. -/
+theorem nonempty_history_on_kernel {R : Type*} [Ring R] {ι : Type*}
+    (A : ι → R) (P : R) (hL : ∀ i, P*A i = 0) (hR : ∀ i, A i*P = 0) :
+    ∀ w : List ι, w ≠ [] →
+      P*historyWord A w = 0 ∧ historyWord A w*P = 0 := by
+  intro w
+  induction w with
+  | nil => simp
+  | cons i w ih =>
+    intro _
+    constructor
+    · change P*(A i*historyWord A w) = 0
+      rw [← mul_assoc, hL i, zero_mul]
+    · by_cases hw : w = []
+      · subst w
+        simp [historyWord, hR i]
+      · change (A i*historyWord A w)*P = 0
+        rw [mul_assoc, (ih hw).2, mul_zero]
+
+/-- A stronger obstruction than a boundedness estimate: any additive
+history terms annihilating the kernel on both sides cannot change its
+compressed HH, at any regulator, regardless of coefficient growth. -/
+theorem compressed_HH_history_invariant {R : Type*} [Ring R]
+    (P A C B D : R) (hBL : P*B=0) (hBR : B*P=0)
+    (hDL : P*D=0) (hDR : D*P=0) :
+    P*comm (A+B) (C+D)*P = P*comm A C*P := by
+  calc
+    _ = P*comm A C*P + P*A*(D*P) + (P*B)*C*P + (P*B)*(D*P) -
+        P*C*(B*P) - (P*D)*A*P - (P*D)*(B*P) := by
+          unfold comm
+          noncomm_ring
+    _ = _ := by rw [hBL,hBR,hDL,hDR]; simp
+
+/-- A faithful conjugation of the entire old route algebra transports
+rather than cancels its defect. This does not exclude new geometric
+derivations, changed carriers or mixed metric/history operators. -/
+theorem transported_defect_nonzero {R : Type*} [Ring R]
+    (W V A C T : R) (hVW : V*W=1) (hWV : W*V=1)
+    (h : comm A C ≠ T) :
+    comm (transport W V A) (transport W V C) ≠ transport W V T := by
+  intro hh
+  rw [transport_comm W V A C hVW] at hh
+  apply h
+  have h' := congrArg (transport V W) hh
+  have hcancel (X : R) : transport V W (transport W V X) = X := by
+    unfold transport
+    calc
+      V*(W*X*V)*W = (V*W)*X*(V*W) := by noncomm_ring
+      _ = X := by simp [hVW]
+  simpa only [hcancel] using h'
 
 end
 end BQG.ReverseV18

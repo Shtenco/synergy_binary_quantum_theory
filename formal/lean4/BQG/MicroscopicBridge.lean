@@ -49,8 +49,7 @@ theorem anchor_positive_from_budget (energy : ℕ → ℝ)
     (limit g b : ℝ) (hlim : Tendsto energy atTop (𝓝 limit))
     (hbudget : ∀ n, g-b ≤ energy n) (hg : b < g) :
     0 < limit := by
-  have hEv : ∀ᶠ n in (atTop : Filter ℕ), g-b ≤ energy n := Filter.Eventually.of_forall hbudget
-  have hh : g-b ≤ limit := le_of_tendsto hlim hEv
+  have hh : g-b ≤ limit := le_of_tendsto_of_tendsto' tendsto_const_nhds hlim hbudget
   linarith
 
 /-- A countermodel to inference of a uniform gap from a finite prefix,
