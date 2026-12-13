@@ -1,5 +1,5 @@
 {
-  "scope": "Historical successful 125 proofs plus authored new formal transfer module; new build must be checked.",
+  "scope": "All 169 listed Lean declarations compiled successfully and had their axiom dependencies printed; matrix/covariance hypotheses remain explicit.",
   "previous_verified_commit": "ad99db1342ade64e189eb2141db38d65d167e7e2",
   "previous_runs": [
     49104999649,
@@ -28,682 +28,1670 @@
   "theorems": [
     {
       "module": "Core",
-      "name": "BQG.normal_coefficients"
+      "name": "BQG.normal_coefficients",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.geometric_HH"
+      "name": "BQG.geometric_HH",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.geometric_DH"
+      "name": "BQG.geometric_DH",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.geometric_DD"
+      "name": "BQG.geometric_DD",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.scalar_HH_scaled"
+      "name": "BQG.scalar_HH_scaled",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.scalar_HH"
+      "name": "BQG.scalar_HH",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.scalar_HH_potential_independent"
+      "name": "BQG.scalar_HH_potential_independent",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.transport_mul"
+      "name": "BQG.transport_mul",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.transport_comm"
+      "name": "BQG.transport_comm",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.transport_relation"
+      "name": "BQG.transport_relation",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.transport_HDA"
+      "name": "BQG.transport_HDA",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.reverse_HDA_defect"
+      "name": "BQG.reverse_HDA_defect",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.weyl_quadratic"
+      "name": "BQG.weyl_quadratic",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.reconstruct_history"
+      "name": "BQG.reconstruct_history",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.all_words_intertwine"
+      "name": "BQG.all_words_intertwine",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.projected_clock_zero"
+      "name": "BQG.projected_clock_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.refinement_defect"
+      "name": "BQG.refinement_defect",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.master_zero_iff"
+      "name": "BQG.master_zero_iff",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.spectral_gap_distance"
+      "name": "BQG.spectral_gap_distance",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.physical_selector_gap"
+      "name": "BQG.physical_selector_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.clock_calibration_bound"
+      "name": "BQG.clock_calibration_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.two_projector_gap"
+      "name": "BQG.two_projector_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.nine_null_directions"
+      "name": "BQG.nine_null_directions",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.einstein_from_trace"
+      "name": "BQG.einstein_from_trace",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.higgs_neutral_mass_factor"
+      "name": "BQG.higgs_neutral_mass_factor",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.massless_pole"
+      "name": "BQG.massless_pole",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.spectator_offset"
+      "name": "BQG.spectator_offset",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.yukawa_realizes_any"
+      "name": "BQG.yukawa_realizes_any",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.hypercharge_trace_zero"
+      "name": "BQG.hypercharge_trace_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.hypercharge_cubic_zero"
+      "name": "BQG.hypercharge_cubic_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.gw170817_sine_bound"
+      "name": "BQG.gw170817_sine_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Core",
-      "name": "BQG.walsh_inner"
+      "name": "BQG.walsh_inner",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.ordered_structure_transport"
+      "name": "BQG.ordered_structure_transport",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.commutator_intertwines"
+      "name": "BQG.commutator_intertwines",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.reverse_HDA_closed_iff"
+      "name": "BQG.reverse_HDA_closed_iff",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.potential_HH_invariant"
+      "name": "BQG.potential_HH_invariant",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.radial_coefficients_zero"
+      "name": "BQG.radial_coefficients_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.radial_coefficients_step"
+      "name": "BQG.radial_coefficients_step",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.radial_coefficients_unique"
+      "name": "BQG.radial_coefficients_unique",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.weak_scalar_commutator_limit"
+      "name": "BQG.weak_scalar_commutator_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.weak_commutator_form"
+      "name": "BQG.weak_commutator_form",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "Continuation",
-      "name": "BQG.weak_commutator_limit"
+      "name": "BQG.weak_commutator_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.active_intertwines"
+      "name": "BQG.V4.active_intertwines",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.basis_right_inverse"
+      "name": "BQG.V4.basis_right_inverse",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.basis_left_inverse"
+      "name": "BQG.V4.basis_left_inverse",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.small_blocks_annihilator"
+      "name": "BQG.V4.small_blocks_annihilator",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.gap_witness_nonzero"
+      "name": "BQG.V4.gap_witness_nonzero",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "V4Data",
-      "name": "BQG.V4.gap_witness_equation"
+      "name": "BQG.V4.gap_witness_equation",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.realMat_mul"
+      "name": "BQG.V4.realMat_mul",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.realMat_one"
+      "name": "BQG.V4.realMat_one",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.realMat_zero"
+      "name": "BQG.V4.realMat_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.realMat_sub"
+      "name": "BQG.V4.realMat_sub",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.realMat_smul"
+      "name": "BQG.V4.realMat_smul",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.nonzero_coordinate"
+      "name": "BQG.V4.nonzero_coordinate",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.eigen_transport"
+      "name": "BQG.V4.eigen_transport",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.active_eigen_normal"
+      "name": "BQG.V4.active_eigen_normal",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.normal_action"
+      "name": "BQG.V4.normal_action",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.diagonal_lower"
+      "name": "BQG.V4.diagonal_lower",
+      "verification": "passed",
+      "axioms": []
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.partner_facts"
+      "name": "BQG.V4.partner_facts",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.sqrt7_bounds"
+      "name": "BQG.V4.sqrt7_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.activeGapScaled_bounds"
+      "name": "BQG.V4.activeGapScaled_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.normal_positive_gap"
+      "name": "BQG.V4.normal_positive_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.normal_gap_attained"
+      "name": "BQG.V4.normal_gap_attained",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.active_positive_gap"
+      "name": "BQG.V4.active_positive_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.active_gap_attained"
+      "name": "BQG.V4.active_gap_attained",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.original_active_gap"
+      "name": "BQG.V4.original_active_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.real_small_annihilator"
+      "name": "BQG.V4.real_small_annihilator",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.factor_action"
+      "name": "BQG.V4.factor_action",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.small_positive_gap"
+      "name": "BQG.V4.small_positive_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.global_positive_gap"
+      "name": "BQG.V4.global_positive_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.global_gap_attained"
+      "name": "BQG.V4.global_gap_attained",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "V4Spectral",
-      "name": "BQG.V4.V4_exact_gaps"
+      "name": "BQG.V4.V4_exact_gaps",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OpticalV17",
-      "name": "BQG.V17.optical_constant_curvature_invisible"
+      "name": "BQG.V17.optical_constant_curvature_invisible",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OpticalV17",
-      "name": "BQG.V17.optical_kernel_reconstruct"
+      "name": "BQG.V17.optical_kernel_reconstruct",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OpticalV17",
-      "name": "BQG.V17.optical_kernel_iff"
+      "name": "BQG.V17.optical_kernel_iff",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OpticalV17",
-      "name": "BQG.V17.optical_map_sub"
+      "name": "BQG.V17.optical_map_sub",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OpticalV17",
-      "name": "BQG.V17.optical_reconstruction_unique"
+      "name": "BQG.V17.optical_reconstruction_unique",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalChain",
-      "name": "BQG.optical_einstein_components"
+      "name": "BQG.optical_einstein_components",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalChain",
-      "name": "BQG.clock_join_assoc"
+      "name": "BQG.clock_join_assoc",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalChain",
-      "name": "BQG.transport_reflects_equality"
+      "name": "BQG.transport_reflects_equality",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "HistoricalChain",
-      "name": "BQG.history_transfers_bracket"
+      "name": "BQG.history_transfers_bracket",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.contractive_moving_limit"
+      "name": "BQG.Continuum.contractive_moving_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.projected_two_action_limit"
+      "name": "BQG.Continuum.projected_two_action_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.finite_external_matrix_element_limit"
+      "name": "BQG.Continuum.finite_external_matrix_element_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.weak_HH_external_limit"
+      "name": "BQG.Continuum.weak_HH_external_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.V21_geometric_HDA_all"
+      "name": "BQG.Continuum.V21_geometric_HDA_all",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.lambda_constant_connected"
+      "name": "BQG.Continuum.lambda_constant_connected",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.optical_field_metric"
+      "name": "BQG.Continuum.optical_field_metric",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.metric_multiple_trace"
+      "name": "BQG.Continuum.metric_multiple_trace",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "ContinuumGR",
-      "name": "BQG.Continuum.optical_einstein_connected"
+      "name": "BQG.Continuum.optical_einstein_connected",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.two_sided_master_residual"
+      "name": "BQG.Micro.two_sided_master_residual",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.exact_master_from_two_sided"
+      "name": "BQG.Micro.exact_master_from_two_sided",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.two_sided_master_norm_bound"
+      "name": "BQG.Micro.two_sided_master_norm_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.scale_free_leakage_limit"
+      "name": "BQG.Micro.scale_free_leakage_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.anchor_positive_from_budget"
+      "name": "BQG.Micro.anchor_positive_from_budget",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.finite_prefix_not_uniform_gap"
+      "name": "BQG.Micro.finite_prefix_not_uniform_gap",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "MicroscopicBridge",
-      "name": "BQG.Micro.zero_energy_clock_obstruction"
+      "name": "BQG.Micro.zero_energy_clock_obstruction",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.exact_n1_row_certificate"
+      "name": "BQG.ReverseV18.exact_n1_row_certificate",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.exact_n1_gram"
+      "name": "BQG.ReverseV18.exact_n1_gram",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.exact_mask73_component"
+      "name": "BQG.ReverseV18.exact_mask73_component",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.mask73_residual_exact"
+      "name": "BQG.ReverseV18.mask73_residual_exact",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.mask73_residual_positive"
+      "name": "BQG.ReverseV18.mask73_residual_positive",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.normalized_mask73_component_positive"
+      "name": "BQG.ReverseV18.normalized_mask73_component_positive",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.fixed_profile_residual_not_zero_limit"
+      "name": "BQG.ReverseV18.fixed_profile_residual_not_zero_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.leading_correction_required"
+      "name": "BQG.ReverseV18.leading_correction_required",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.projected_route_residual_exact"
+      "name": "BQG.ReverseV18.projected_route_residual_exact",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.projected_route_residual_lower"
+      "name": "BQG.ReverseV18.projected_route_residual_lower",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.nonempty_history_on_kernel"
+      "name": "BQG.ReverseV18.nonempty_history_on_kernel",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.compressed_HH_history_invariant"
+      "name": "BQG.ReverseV18.compressed_HH_history_invariant",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "HistoricalV18",
-      "name": "BQG.ReverseV18.transported_defect_nonzero"
+      "name": "BQG.ReverseV18.transported_defect_nonzero",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.ordered_split_general"
+      "name": "BQG.OrderedHistory.ordered_split_general",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.ordered_split_compensation"
+      "name": "BQG.OrderedHistory.ordered_split_compensation",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.ordered_projected_compensation"
+      "name": "BQG.OrderedHistory.ordered_projected_compensation",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.ordered_block_upper"
+      "name": "BQG.OrderedHistory.ordered_block_upper",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.ordered_block_leakage"
+      "name": "BQG.OrderedHistory.ordered_block_leakage",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OrderedHistory",
-      "name": "BQG.OrderedHistory.compensated_matrix_element_limit"
+      "name": "BQG.OrderedHistory.compensated_matrix_element_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.face_wedge_identity"
+      "name": "BQG.OriginalHistory.face_wedge_identity",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.face_remainder_cubic_bound"
+      "name": "BQG.OriginalHistory.face_remainder_cubic_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.finite_current_limit"
+      "name": "BQG.OriginalHistory.finite_current_limit",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.bounded_current_remainder"
+      "name": "BQG.OriginalHistory.bounded_current_remainder",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.vertical_product_zero"
+      "name": "BQG.OriginalHistory.vertical_product_zero",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "module": "OriginalHistory",
-      "name": "BQG.OriginalHistory.vertical_history_double_transfer"
+      "name": "BQG.OriginalHistory.vertical_history_double_transfer",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "EdgeElimination",
-      "name": "BQG.EdgeElimination.edge_elimination_scalar"
+      "name": "BQG.EdgeElimination.edge_elimination_scalar",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "EdgeElimination",
-      "name": "BQG.EdgeElimination.projected_residual_lower"
+      "name": "BQG.EdgeElimination.projected_residual_lower",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "EdgeElimination",
-      "name": "BQG.EdgeElimination.squared_residual_lower"
+      "name": "BQG.EdgeElimination.squared_residual_lower",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.positive_constants"
+      "name": "BQG.FiniteQ4.positive_constants",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.projected_scalar_bound"
+      "name": "BQG.FiniteQ4.projected_scalar_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.projected_joint_map"
+      "name": "BQG.FiniteQ4.projected_joint_map",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.direct_scaled_bound"
+      "name": "BQG.FiniteQ4.direct_scaled_bound",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.psd_principal_minors"
+      "name": "BQG.FiniteQ4.psd_principal_minors",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.orbit_quadratic_upper"
+      "name": "BQG.FiniteQ4.orbit_quadratic_upper",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.finite_sector_sum"
+      "name": "BQG.FiniteQ4.finite_sector_sum",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.representative_budget"
+      "name": "BQG.FiniteQ4.representative_budget",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.dimension_totals"
+      "name": "BQG.FiniteQ4.dimension_totals",
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_trivial"
+      "name": "BQG.FiniteQ4.w0_trivial",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_two"
+      "name": "BQG.FiniteQ4.w0_two",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_sign"
+      "name": "BQG.FiniteQ4.w0_sign",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_trivial"
+      "name": "BQG.FiniteQ4.w4_trivial",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_sign"
+      "name": "BQG.FiniteQ4.w4_sign",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_standard"
+      "name": "BQG.FiniteQ4.w0_standard",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_signed_standard"
+      "name": "BQG.FiniteQ4.w0_signed_standard",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_trivial"
+      "name": "BQG.FiniteQ4.w1_trivial",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_two"
+      "name": "BQG.FiniteQ4.w1_two",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_sign"
+      "name": "BQG.FiniteQ4.w1_sign",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_00"
+      "name": "BQG.FiniteQ4.w2_pair_00",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_01"
+      "name": "BQG.FiniteQ4.w2_pair_01",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_10"
+      "name": "BQG.FiniteQ4.w2_pair_10",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_11"
+      "name": "BQG.FiniteQ4.w2_pair_11",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_trivial"
+      "name": "BQG.FiniteQ4.w3_trivial",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_two"
+      "name": "BQG.FiniteQ4.w3_two",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_sign"
+      "name": "BQG.FiniteQ4.w3_sign",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_standard"
+      "name": "BQG.FiniteQ4.w4_standard",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_two"
+      "name": "BQG.FiniteQ4.w4_two",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_signed_standard"
+      "name": "BQG.FiniteQ4.w4_signed_standard",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_standard_orbit_bounds"
+      "name": "BQG.FiniteQ4.w0_standard_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w0_signed_standard_orbit_bounds"
+      "name": "BQG.FiniteQ4.w0_signed_standard_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_trivial_orbit_bounds"
+      "name": "BQG.FiniteQ4.w1_trivial_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_two_orbit_bounds"
+      "name": "BQG.FiniteQ4.w1_two_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w1_sign_orbit_bounds"
+      "name": "BQG.FiniteQ4.w1_sign_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_00_orbit_bounds"
+      "name": "BQG.FiniteQ4.w2_pair_00_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_01_orbit_bounds"
+      "name": "BQG.FiniteQ4.w2_pair_01_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_10_orbit_bounds"
+      "name": "BQG.FiniteQ4.w2_pair_10_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w2_pair_11_orbit_bounds"
+      "name": "BQG.FiniteQ4.w2_pair_11_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_trivial_orbit_bounds"
+      "name": "BQG.FiniteQ4.w3_trivial_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_two_orbit_bounds"
+      "name": "BQG.FiniteQ4.w3_two_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w3_sign_orbit_bounds"
+      "name": "BQG.FiniteQ4.w3_sign_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_standard_orbit_bounds"
+      "name": "BQG.FiniteQ4.w4_standard_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_two_orbit_bounds"
+      "name": "BQG.FiniteQ4.w4_two_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "module": "FiniteQ4Transfer",
-      "name": "BQG.FiniteQ4.w4_signed_standard_orbit_bounds"
+      "name": "BQG.FiniteQ4.w4_signed_standard_orbit_bounds",
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "interval_recurrences_internalized_in_lean": false,
   "large_matrix_witnesses_internalized_in_lean": false,
-  "physical_HDA_proved": false
+  "physical_HDA_proved": false,
+  "verified_commit": "10205cec022e18d44559de49a7956500a924cd90",
+  "verification_run": 49155428168,
+  "verification_job": 151211733826,
+  "verified_count": 169,
+  "new_verified_count": 44,
+  "native_dependency_count": 14,
+  "new_native_dependency_count": 0
 }

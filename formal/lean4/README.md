@@ -4,13 +4,13 @@
 
 Historical commit `ad99db1342ade64e189eb2141db38d65d167e7e2` passed 125 declaration checks across 12 modules: [full build](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49104999649), [continuum audit](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49104999577). The earlier 81/81 release below is historical.
 
-The new module `BQG.FiniteQ4Transfer` adds 44 authored declarations; the root imports all 13 modules and prints the dependencies of all 169 named theorems. See `THEOREM_REGISTER_PASS6.json`. The newly authored scripts must pass the new CI run before being described as kernel-verified.
+The new module `BQG.FiniteQ4Transfer` adds 44 successfully verified declarations; the root imports all 13 modules and prints the dependencies of all 169 named theorems. See `THEOREM_REGISTER_PASS6.json`. The [full build and axiom audit](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49155428168) passed at `10205cec022e18d44559de49a7956500a924cd90`: **169/169 declarations**, including **44/44 new proofs**, all without `Lean.ofReduceBool`. Of all 169, 155 do not depend on `Lean.ofReduceBool`; 14 historical declarations do. No missing axiom reports, `sorryAx`, or unexpected axiom dependencies. The audit record contains all named dependencies.
 
 The new rational common coercivity bound is 139/5000000000000000, given the exact original matrix/norm/covariance premises. Five direct and fifteen projected transfer checks, 45 PSD scalar checks bundled in 15 sector theorems, exact rational aggregate budget, dimension counts, and the scalar/norm and summation implications are included. The 187 interval recurrences and large matrix residuals remain independently computed evidence, not fully internalized in Lean. No physical HDA proof is asserted.
 
 
 
-## Verified release — 13 December 2026
+## Historical verified release — 13 December 2026 (81 declarations)
 
 All **81/81 declarations** passed Lean 4.19.0 / Mathlib v4.19.0 compilation and independent axiom inspection in [run 49048477466](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49048477466) and [full build 49048477516](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49048477516), at source commit `3d70622e9eb46b78cfa6f9379aafee00ce76fa9f`.
 
