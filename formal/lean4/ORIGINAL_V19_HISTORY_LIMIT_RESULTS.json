@@ -1,0 +1,36 @@
+{
+  "scope": "Original V19/V21/V27 only; no V61 data. Local fixed-reference-chart limit; not graph refinement.",
+  "source_hash_checks": 6,
+  "historical_V19_reexecution": {
+    "basis_coefficient_checks": 9600,
+    "random_lapse_coefficient_checks": 40960,
+    "affine_diagonal_zero_checks": 12288,
+    "automorphism_coefficient_checks": 983040,
+    "archived_report_equal": true
+  },
+  "historical_V21_reexecution": {
+    "total": 9061,
+    "operator_word_curvature": 8334,
+    "origin_connection": 81,
+    "passed": true
+  },
+  "directional_current_map_rank": 4,
+  "exact_axis_map_checks": 320,
+  "new_polynomial_pairs": 64,
+  "pair_coefficient_checks": 5120,
+  "first_order_limit_checks": 5120,
+  "cubic_remainder_checks": 3072,
+  "affine_remainder_checks": 3072,
+  "maximum_tested_twice_remainder_coefficient_l1": 863,
+  "fourier_support_exclusion_checks": 5,
+  "two_word_weighted_norm_bound_without_hbar": "1801276739475706288892039186000000000000000000",
+  "physical_identification_proved": false,
+  "prior_verified": {
+    "count": 116,
+    "native_dependency": 14,
+    "without_native_dependency": 102,
+    "run": 49081632128
+  },
+  "new_theorems": 6,
+  "status": "Lean verification pending; original source coefficient verifiers executed locally"
+}
