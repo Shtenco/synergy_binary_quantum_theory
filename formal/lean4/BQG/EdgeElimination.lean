@@ -73,7 +73,7 @@ theorem squared_residual_lower
     (a/b)^2*y^2 ≤ r^2 := by
   have h1 : a/b*y ≤ r := by
     rw [div_mul_eq_mul_div]
-    exact (div_le_iff₀ hb).2 h
+    exact (div_le_iff₀ hb).2 (by simpa [mul_comm r b] using h)
   have h2 : 0 ≤ a/b*y := mul_nonneg (div_nonneg ha hb.le) hy
   calc
     _ = (a/b*y)^2 := by ring
