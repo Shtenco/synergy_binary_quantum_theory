@@ -30,7 +30,7 @@ theorem face_remainder_cubic_bound (a LN LM KN KM dn dm rn rm : ℝ)
   calc
     _ ≤ |dn*rm|+|dm*rn| := by
       simpa only [sub_eq_add_neg, abs_neg] using abs_add_le (dn*rm) (-(dm*rn))
-    _ = |dn|*|rm|+|dm|*|rn| := by rw [abs_mul, abs_mul]
+    _ = |dn| * |rm|+|dm| * |rn| := by rw [abs_mul, abs_mul]
     _ ≤ (2*a*LN)*(a^2*KM)+(2*a*LM)*(a^2*KN) :=
       add_le_add
         (mul_le_mul hdn hrm (abs_nonneg _) (by positivity))
