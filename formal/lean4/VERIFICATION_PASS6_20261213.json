@@ -1,0 +1,19 @@
+{
+  "verified_source_commit": "10205cec022e18d44559de49a7956500a924cd90",
+  "run_id": 49155428168,
+  "job_id": 151211733826,
+  "conclusion": "success",
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "historical": 125,
+  "new": 44,
+  "total": 169,
+  "modules": 13,
+  "missing_reports": 0,
+  "native_dependency_count": 14,
+  "new_native_dependency_count": 0,
+  "unexpected_axioms": [],
+  "sorryAx": 0,
+  "build_success_log": "2026-12-13T19:50:34.0891078Z Build completed successfully.",
+  "scope": "All 169 listed Lean declarations compiled successfully and had their axiom dependencies printed; matrix/covariance hypotheses remain explicit."
+}

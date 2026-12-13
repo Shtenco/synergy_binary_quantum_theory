@@ -1,0 +1,18 @@
+{
+  "scope": "Inventory of local calculation directory; not a statement of Git upload",
+  "files": 1392,
+  "text": 699,
+  "npz": 637,
+  "npy": 56,
+  "canonical_interval_index": {
+    "count": 187,
+    "sha256": "22e06c8173505881d4590980a51ad6fbaf89dcd7ddb58f3b24e540106d218808",
+    "max_certified_radius": 0.00023081769226644894
+  },
+  "compact_archive": {
+    "name": "BQG_pass6_source_and_small_certificates.zip",
+    "sha256": "b4f944f616efdc85e681a058b10c25f93495393b9a0fcc5c15899905049407d2",
+    "entries": 1338,
+    "uploaded_to_github": false
+  }
+}
