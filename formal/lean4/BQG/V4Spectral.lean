@@ -104,9 +104,12 @@ theorem normal_action (x : Fin 32 → ℝ) (i : Fin 32) :
   have hentry (j : Fin 32) : realMat normalForm i j =
       (if j=i then (diagonal i : ℝ) else 0) +
       (if j=partner i then (coupling i : ℝ) else 0) := by
-    by_cases h : j=i <;> by_cases hp : j=partner i <;>
-      simp only [realMat, normalForm, h, hp, if_pos, if_neg,
-        Rat.cast_add, Rat.cast_intCast, Rat.cast_zero] <;> ring
+    have castConditional (p : Prop) [Decidable p] (z : ℤ) :
+        ((if p then (z : ℚ) else 0 : ℚ) : ℝ) =
+          (if p then (z : ℝ) else 0) := by
+      by_cases h : p <;> simp [h]
+    unfold realMat normalForm
+    rw [Rat.cast_add, castConditional, castConditional]
   simp [Matrix.mulVec, dotProduct, hentry, add_mul, ite_mul, Finset.sum_add_distrib]
 
 end
