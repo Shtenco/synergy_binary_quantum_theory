@@ -28,6 +28,8 @@ jobs:
             namespace: BQG.OrderedHistory
           - module: OriginalHistory
             namespace: BQG.OriginalHistory
+          - module: EdgeElimination
+            namespace: BQG.EdgeElimination
     defaults:
       run:
         working-directory: formal/lean4
@@ -56,7 +58,7 @@ jobs:
           ns=os.environ["NAMESPACE"]
           source=pathlib.Path(f"BQG/{module}.lean").read_text()
           names=re.findall(r"^theorem\s+(\w+)",source,re.M)
-          assert len(names)=={"ContinuumGR":9,"MicroscopicBridge":7,"HistoricalV18":13,"OrderedHistory":6,"OriginalHistory":6}[module],names
+          assert len(names)=={"ContinuumGR":9,"MicroscopicBridge":7,"HistoricalV18":13,"OrderedHistory":6,"OriginalHistory":6,"EdgeElimination":3}[module],names
           assert not re.search(r"^\s*(?:axiom|sorry|admit)\b",source,re.M)
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"continuum"/"Audit.lean"
           p.write_text(f"import BQG.{module}\n"+"".join(f"#print axioms {ns}.{n}\n" for n in names))
