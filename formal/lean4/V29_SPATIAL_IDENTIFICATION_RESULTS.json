@@ -1,0 +1,59 @@
+{
+  "scope": "V19/V20/V29: exact representation and quadratic-readout construction, not a computed full-current rank or physical HDA.",
+  "source_hashes": {
+    "V19/bqg_pw_hda_v19/README.md": "e249b62799ead7b431ea0d603c78a6249f09c2a6a5a3135be820421ecd885ff0",
+    "V19/bqg_pw_hda_v19/currents_results.json": "b7b5319d0ccecad7b2bd0dbcb929c1d509f17656d9977eb4c6421472f225a244",
+    "V29/bqg_reverse_v29/README.md": "1eb5482fafefa3821bf6ca208b239e2e49ccd27c4a767670ac5cabfacec330be",
+    "V29/bqg_reverse_v29/verify.py": "1f4840e6bd4aec00806048e3ab68fe08ee399b2bf0235a32fa645ed5c6c4424c",
+    "V29/bqg_reverse_v29/v26_return_results.json": "c4ff5b833961d106f2ac2e9aa62ed7de9e9f1348dc28ffdbb785d577ae951636",
+    "V20/bqg_reverse_v20/README.md": "a6d347eee3879abef16c4f4c69db7f1cbde391c414b5ff08c86eb62b8d22c72b"
+  },
+  "group_elements": 384,
+  "original_current_coefficient_checks": 320,
+  "walsh_covariance_checks": 24576,
+  "anchor_dimension": 65536,
+  "selected_target_dimension": 6291456,
+  "directional_frame_dimension": 262144,
+  "even_reserve_dimension": 983040,
+  "off_identity_abs": {
+    "A": 27776,
+    "X": 51200,
+    "E": 53376,
+    "Y": 12928
+  },
+  "virtual_identity_dimension": 2949120,
+  "virtual_off_identity_abs_upper": 217856,
+  "strict_character_margin": 2731264,
+  "irreducible_multiplicity_lower_factor": "21338/3",
+  "quadratic_readout_moments": [
+    [
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "fixed_node_DH_norm_lower_squared": "96123/25000000",
+  "fixed_node_DH_norm_lower_approx": 0.062007418910965804,
+  "full_current_response_can_vanish": true,
+  "full_current_rank_computed": false,
+  "physical_HDA_proved": false
+}
