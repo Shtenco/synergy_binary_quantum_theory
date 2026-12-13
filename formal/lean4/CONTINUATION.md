@@ -1,6 +1,6 @@
 # BQG Lean continuation
 
-This supplement preserves the original certificate and SHA256SUMS. It introduces ten theorem declarations in BQG/Continuation.lean.
+This supplement preserves the original certificate and historical manifest (now SHA256SUMS.original-c4d439d). It introduces ten theorem declarations in BQG/Continuation.lean.
 
 | Result | Scope |
 | --- | --- |
@@ -11,7 +11,7 @@ This supplement preserves the original certificate and SHA256SUMS. It introduces
 | radial_coefficients_zero, radial_coefficients_step, radial_coefficients_unique | Existence and uniqueness of the formal recursive coefficients at all degrees |
 | weak_scalar_commutator_limit, weak_commutator_form, weak_commutator_limit | Weak-form limit criterion in a complex inner product space; no requirement of strong convergence of ordered second actions |
 
-The source proofs are intended for Lean/Mathlib v4.19.0. The local runtime has no Lean installation and no network access to obtain it. CI must establish elaboration and axiom dependencies; these declarations must not be called kernel-verified until CI succeeds.
+The source proofs are intended for Lean/Mathlib v4.19.0. The local runtime has no Lean installation and no network access to obtain it. CI has now established successful elaboration and axiom dependencies for all 10 declarations with no native compiler trust: https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49048477466/job/150871550434.
 
 Build the original modules first, then:
 ```sh

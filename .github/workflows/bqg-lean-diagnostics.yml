@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - bqg/lean/continuation
+      - main
     paths:
       - '.github/workflows/bqg-lean-diagnostics.yml'
       - 'formal/lean4/**'

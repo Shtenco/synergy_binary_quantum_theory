@@ -1,6 +1,24 @@
 # BQG — formal mathematical core in Lean 4
 
-**Lean 4.19.0 / Mathlib v4.19.0.** Initial formalization of the December 11–12, 2026 BQG reverse-core certificates. This package contains proof scripts, exact rational data reconstructed from the original V4 archive, and the generation program. No experimental particle mass is inserted.
+## Verified release — 13 December 2026
+
+All **81/81 declarations** passed Lean 4.19.0 / Mathlib v4.19.0 compilation and independent axiom inspection in [run 49048477466](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49048477466) and [full build 49048477516](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49048477516), at source commit `3d70622e9eb46b78cfa6f9379aafee00ce76fa9f`.
+
+| Module | Passed | Native compiler dependency |
+|---|---:|---:|
+| Core | 32/32 | 0 |
+| Continuation | 10/10 | 0 |
+| V4Data | 6/6 | 5 |
+| V4Spectral | 24/24 | 9 |
+| OpticalV17 | 5/5 | 0 |
+| HistoricalChain | 4/4 | 0 |
+| Total | **81/81** | **14** |
+
+No proof placeholders, custom physics axioms, missing axiom reports or unexpected dependencies. The 14 native-dependent theorems use or inherit `Lean.ofReduceBool`; the other 67 do not. See [verification record](VERIFICATION_20261213.json). The archived V4 block-spectrum gap 1152 and active gap 5760−1152√7 are certified with attainment. The optical and continuum theorems have explicit hypotheses; the complete original microscopic physical theory is not thereby proved.
+
+The original source manifest is preserved in `SHA256SUMS.original-c4d439d`, and refers to the unmodified sources at commit `c4d439defc30b701904e5940de0f8cb6c168ad04`. The current `SHA256SUMS` describes the updated formal directory. The original V4 ZIP and generator are unchanged; the generator reproduces the original pre-optimization source, not the updated release. Run it in a separate checkout of the original commit to avoid overwriting verified sources.
+
+**Lean 4.19.0 / Mathlib v4.19.0.** Verified continuation of the December 11–12, 2026 BQG reverse-core certificates. This package contains proof scripts, exact rational data reconstructed from the original V4 archive, and the generation program. No experimental particle mass is inserted.
 
 ## Build
 
@@ -33,6 +51,7 @@ The root module prints the axiom dependencies of the main theorems. There are no
 
 `generate_v4.py` verifies the original archive SHA-256 manifest, reconstructs all raw master blocks from the original integer overlap records and the original Gram formula, and generates `BQG/V4Data.lean`. It verifies the similarity A B = B C, both inverse identities, all small annihilators and the global gap eigenvector by exact SymPy rational arithmetic. The master matrices are divided by 24 for the certificate; `V4_exact_gaps` restores the original scale. The 25 small blocks are padded to 4x4 by zeros; the 38 one-dimensional zero blocks are accounted for by the zero part of `OriginalSpectrum`.
 
+In a separate checkout of the original commit:
 ```sh
 python -m pip install sympy
 python generate_v4.py original_v4.zip
@@ -52,6 +71,6 @@ Historical sources:
 
 ## Exact scope and verification status
 
-The Python rational reconstruction has actually passed. **Lean compilation has not run locally:** Lean/Lake are not installed in the available container and the network cannot retrieve the toolchain. `LOCAL_CHECK.log` records that limitation. The supplied CI recipe is a build procedure, not evidence of an already completed build.
+The original Python rational reconstruction passed. `LOCAL_CHECK.log` records the historical limitation of the original local environment. The independent GitHub Actions runs linked above now provide actual successful Lean compilation and axiom audits of all 81 declarations.
 
 The formal statements concern the archived finite block spectrum and exact algebraic parts of the historical theorems. They do not prove the graph-to-block reduction from all microscopic tensor constraints inside Lean, analytic common-domain continuum convergence, the physical noncommuting metric identification, a full interacting Lorentzian quantum HDA, dynamical selection of the numerical SM Yukawa couplings, or experimental confirmation of a nonzero quantum-gravity effect. The observational input is an explicit inequality. Those are separate statements, not hidden axioms. The theorem map identifies exactly what is being formalized.

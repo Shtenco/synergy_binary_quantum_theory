@@ -1,0 +1,56 @@
+{
+  "verified_source_commit": "3d70622e9eb46b78cfa6f9379aafee00ce76fa9f",
+  "restored_original_commit": "c4d439defc30b701904e5940de0f8cb6c168ad04",
+  "verification_completed_utc": "2026-12-13T01:00:00.917817Z",
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "runs": {
+    "full": 49048477516,
+    "independent": 49048477466
+  },
+  "jobs": {
+    "Core": 150871550396,
+    "Continuation": 150871550434,
+    "OpticalV17": 150871550371,
+    "HistoricalChain": 150871550371,
+    "V4Data": 150871550073,
+    "V4Spectral": 150871550073
+  },
+  "modules": {
+    "Core": 32,
+    "Continuation": 10,
+    "V4Data": 6,
+    "V4Spectral": 24,
+    "OpticalV17": 5,
+    "HistoricalChain": 4
+  },
+  "total": 81,
+  "without_native_compiler_trust": 67,
+  "with_native_compiler_trust": 14,
+  "native_dependency": "Lean.ofReduceBool",
+  "unexpected_axioms": 0,
+  "missing_axiom_reports": 0,
+  "proof_placeholders": 0,
+  "custom_physics_axioms": 0,
+  "finite_spectrum": {
+    "global_gap": "1152",
+    "active_gap": "5760 - 1152 sqrt(7)",
+    "active_approx": 2712.0944896535916,
+    "attainment": true
+  },
+  "scope": "The archived block spectrum, exact algebraic and conditional continuum/optical results. Not an unconditional proof of original microscopic Lorentzian quantum HDA, graph-to-block identification, physical continuum metric, full Einstein dynamics or SM masses.",
+  "source_blobs": {
+    "Core.lean": "1db5ffe42f299e7cdb5b5d9881c8c5e2af93b448",
+    "Continuation.lean": "d4037017ccf1a806b3c8a34eae3e6696a55fe173",
+    "HistoricalChain.lean": "0c0c004b08603e0efa7470887a5ac3fdb6146aae",
+    "OpticalV17.lean": "e03262dcb2cafddf824fe146375add4ba76422ec",
+    "V4Data.lean": "3c180b8912a3eabeda59218f760e89ab137e0d91",
+    "V4Spectral.lean": "7903eb69b16450bdac63bd0e3be31bcb2ddeb4b0"
+  },
+  "original_archive": {
+    "path": "original_v4.zip",
+    "git_blob": "4118f8666414f6a4b3997296be82d0d8baa6cde7",
+    "sha256": "11ad77bd83407316bdfc747330faf0c9f4a5eb52259935ef61747034983f740c",
+    "status": "Unchanged Git blob; SHA-256 retained from original manifest (binary not retrieved again through UTF-8-only connector)."
+  }
+}
