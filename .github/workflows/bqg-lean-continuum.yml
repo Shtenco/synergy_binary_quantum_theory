@@ -1,0 +1,79 @@
+name: BQG continuum GR and microscopic bridge
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - bqg/lean/continuum
+    paths:
+      - 'formal/lean4/**'
+      - '.github/workflows/bqg-lean-continuum.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: ContinuumGR
+            namespace: BQG.Continuum
+          - module: MicroscopicBridge
+            namespace: BQG.Micro
+    defaults:
+      run:
+        working-directory: formal/lean4
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Compile and audit every theorem
+        env:
+          MODULE: ${{ matrix.module }}
+          NAMESPACE: ${{ matrix.namespace }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/continuum"
+          lake build "+BQG.$MODULE" 2>&1 | tee "$RUNNER_TEMP/continuum/build.log"
+          python3 - <<'PY'
+          import pathlib,re,os
+          module=os.environ["MODULE"]
+          ns=os.environ["NAMESPACE"]
+          source=pathlib.Path(f"BQG/{module}.lean").read_text()
+          names=re.findall(r"^theorem\s+(\w+)",source,re.M)
+          assert len(names)==(9 if module=="ContinuumGR" else 7),names
+          assert not re.search(r"^\s*(?:axiom|sorry|admit)\b",source,re.M)
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"continuum"/"Audit.lean"
+          p.write_text(f"import BQG.{module}\n"+"".join(f"#print axioms {ns}.{n}\n" for n in names))
+          PY
+          lake env lean "$RUNNER_TEMP/continuum/Audit.lean" 2>&1 | tee "$RUNNER_TEMP/continuum/axioms.log"
+          python3 - <<'PY'
+          import pathlib,re,os
+          module=os.environ["MODULE"]
+          ns=os.environ["NAMESPACE"]
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"continuum"
+          log=(p/"axioms.log").read_text()
+          names=re.findall(r"^theorem\s+(\w+)",pathlib.Path(f"BQG/{module}.lean").read_text(),re.M)
+          for n in names:
+              q=ns+"."+n
+              m=re.search(r"'"+re.escape(q)+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log)
+              assert m,("missing",q)
+              a={x.strip() for x in (m.group(1) or "").split(",") if x.strip()}
+              assert a <= {"propext","Classical.choice","Quot.sound"},(q,a)
+          print(f"PASS: {module}: {len(names)}/{len(names)}; no native compiler dependency")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuum-${{ matrix.module }}
+          path: ${{ runner.temp }}/continuum
+          if-no-files-found: warn
