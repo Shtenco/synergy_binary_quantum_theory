@@ -1,0 +1,56 @@
+{
+  "baseline": "04a2896c1bd92722c07ff74f7a952478f5273f46",
+  "scope": "Fixed-Q4 original V1–V29 weighted constraints; partial invariant deflation only",
+  "verified_lean": 200,
+  "previous_VI_manifest_records": 245,
+  "full_orbits": {
+    "individual": 114,
+    "simultaneous": 98,
+    "total": 118
+  },
+  "invariant": {
+    "all_half": 243,
+    "signed_root_anchor": 2864,
+    "full_output": 497800,
+    "selected_output": 395576,
+    "residual_output": 102224,
+    "orbit1_output": 256,
+    "orbit3_output": 288
+  },
+  "new_numeric_blocks": 25,
+  "anchor": {
+    "orbit1_nonzero_entries": 4,
+    "orbit3_nonzero_entries": 4,
+    "invariant_witness_lower": "94161301268741468568517275735/324518553658426726783156020576256",
+    "old_domain_fails_some_invariant_anchors": true
+  },
+  "partial": {
+    "orbit": 1,
+    "interval_blocks": 4,
+    "new_sources": 768,
+    "new_source_dim": 294912,
+    "local_dim": 16,
+    "certified_local_dim": 12,
+    "positive_LDL": 12,
+    "positive_integer_minors": 12,
+    "transport_checks": 768,
+    "weighted_gram_lower": "1/50000000",
+    "full_orbit_output": 98304,
+    "certified_output": 73728,
+    "augmented_output": 151281664,
+    "invariant_certified_lower": 192,
+    "invariant_augmented_lower": 395768,
+    "invariant_remaining_upper": 102032,
+    "old_source_zero_hit_checks": 64608,
+    "cross_stages": 38,
+    "cross_potential_incidences": 29568,
+    "partial_Schur_lower": "10^-1292",
+    "augmented_selected_projection_lower": "10^-1291"
+  },
+  "full_residual_proved": false,
+  "uniform_tail_correction_proved": false,
+  "full_kernel_proved": false,
+  "physical_connection_proved": false,
+  "physical_HDA_proved": false,
+  "fitted_parameters": 0
+}
