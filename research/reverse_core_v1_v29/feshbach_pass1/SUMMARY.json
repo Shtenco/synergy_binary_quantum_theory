@@ -1,0 +1,79 @@
+{
+  "baseline": "20d42c4996ab045b7c0e6f48238c27244b6b6577",
+  "scope": "Original finite reference diagnostics; not physical HDA or SM derivation",
+  "manifest_checks": {
+    "V6": 33,
+    "V15": 14,
+    "V18": 19
+  },
+  "V6": {
+    "P": 3,
+    "Q": 137,
+    "individual_cyclic_dimensions": [
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "alternating_cyclic_dimension": 11,
+    "uniform_cyclic_lower": 25,
+    "schur_checks": 18,
+    "coupled_gap": "1118947/51731",
+    "alternating_coupled_gap": "1132/33457",
+    "all_order_local_commutative": true
+  },
+  "V15": {
+    "dim": 64,
+    "lambda": "3/5",
+    "charge_blocks": 27,
+    "exact_Schur_checks": 57,
+    "pole_norm_checks": 19,
+    "E2": "(43-sqrt(409))/10",
+    "E3": "(28-sqrt(79))/5",
+    "three_body": "(-43+3sqrt(409)-2sqrt(79))/10",
+    "three_body_interval": [
+      "-5259/500000",
+      "-10513/1000000"
+    ]
+  },
+  "V18": {
+    "P": 32,
+    "Q": 108,
+    "scaled_units": "H/(2sqrt(2))",
+    "single_Q_nullity": 64,
+    "single_coupling_rank": 21,
+    "single_Q_B_zero": true,
+    "resolvent_z": 355,
+    "full_row_sum_bound": 354,
+    "nonzero_commutators": 10,
+    "lie_rank_lower": 205,
+    "modular_prime": 1009,
+    "minor_determinants": [
+      936,
+      774
+    ],
+    "uniform_Q_nullity": 20,
+    "P_extended": 52,
+    "Q_nonzero": 88,
+    "nonzero_Q_gap_lower": "36/185",
+    "zero_pole_residue_rank": 15,
+    "regular_at_zero_rank": 0,
+    "regular_derivative_rank": 30,
+    "full_uniform_kernel_dim": 22
+  },
+  "RG": {
+    "free_axial_squared": "4*z-z^2",
+    "interacting": false,
+    "physical_a": false
+  },
+  "lean": {
+    "previous_verified": 187,
+    "new_verified": 0
+  },
+  "status": {
+    "physical_SM": false,
+    "absolute_masses": false,
+    "physical_HDA": false
+  }
+}
