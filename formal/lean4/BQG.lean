@@ -12,6 +12,7 @@ import BQG.OriginalHistory
 import BQG.EdgeElimination
 import BQG.FiniteQ4Transfer
 import BQG.GaugeDynamics
+import BQG.CommonMaster
 
 -- Full historical and new theorem axiom audit. No new custom axioms.
 #print axioms BQG.normal_coefficients
@@ -202,3 +203,10 @@ import BQG.GaugeDynamics
 #print axioms BQG.GaugeDynamics.wilson_triangle_covariance
 #print axioms BQG.GaugeDynamics.pure_gauge_triangle
 #print axioms BQG.GaugeDynamics.invariant_projector_mass_commutes
+
+#print axioms BQG.CommonMaster.master_zero_terms
+#print axioms BQG.CommonMaster.schur_zero_forward
+#print axioms BQG.CommonMaster.schur_zero_backward
+#print axioms BQG.CommonMaster.spectator_radius_bound
+#print axioms BQG.CommonMaster.spectator_trace_bound
+#print axioms BQG.CommonMaster.weighted_spectator_bound_positive

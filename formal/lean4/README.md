@@ -1,5 +1,10 @@
 # BQG — formal mathematical core in Lean 4
 
+## OMEGA II common master — 14 December 2026
+
+193/193 declarations in 15 modules verified at f3bcb9b068e80d047bdbfc7ccbc6f956d5eff0df, [successful CI run 49340493631](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49340493631), [complete register](COMMON_MASTER_REGISTER.json). Six new CommonMaster theorems; all new are independent of Lean.ofReduceBool. OMEGA III interval computations remain separate from Lean.
+
+
 ## Gauge dynamics audit — 14 December 2026
 
 **187/187 declarations in 14 modules compiled successfully**, including 18 new GaugeDynamics declarations. [CI run](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49185803755), verified source commit `36dbd7c06fb63c9b22bbad07b082d1a4b4f70e73`, [complete audit register](GAUGE_AUDIT_REGISTER.json). No unexpected axiom dependencies; 14 historical native-dependent declarations and zero new. The original V6 matrix and Spin(10) integer checks are external computational evidence, not all internalized in Lean. The physical gauge symmetry selection and HDA remain open.

@@ -1,0 +1,29 @@
+{
+  "scope": "OMEGA III selected 192 rows, not full original kernel",
+  "prior_Lean_verified": 193,
+  "source_hashes": {
+    "frontier.py": "1c7c91068fe274eaba058a1fe07d29d1ccfaed2990eba917ce5eab971e683ed6",
+    "certify_unique.py": "75af92af70e496a0cbce531f763aa1b0343d29187ceba6fca72b245b670763d2",
+    "e_pilot.py": "8811257d9598c8711596a79b58e8fd6628f136c30bf5dbad8307ed0731a9f675"
+  },
+  "reverse_source_sectors_one_row": 2703,
+  "reverse_input_dimension_one_row": 33757184,
+  "private_source_sectors": 8256,
+  "private_source_dimension": 123469824,
+  "selected_output_dimension": 12582912,
+  "private_E_amplitudes_112bit": 43,
+  "all_private_Gram_lower": "1491/10000",
+  "all_private_Gram_upper": "491/1000",
+  "all_private_weighted_Gram_lower": "497/430467210000",
+  "selected_anchor_norm_upper": "223/1000",
+  "integer_positive_minors": 320,
+  "private_LDL_positive_pivots": 16,
+  "K_selected_upper": "1268545415472/12425",
+  "G_selected_lower": "12425/1268545427897",
+  "G_private_upper": "76718750/21072886321919",
+  "full_frontier_rows": 31280,
+  "frontier_orbits": 118,
+  "frontier_rows_remaining": 31088,
+  "possible_frontier_rows_touched_by_repairs": 8784,
+  "full_kernel_proved": false
+}
