@@ -1,5 +1,10 @@
 # BQG — formal mathematical core in Lean 4
 
+## OMEGA V — triangular repair
+
+200/200 declarations in 16 modules verified at 832675248322c5ff3e285426abf287cd6c7a40f1; [CI](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49390247826), [axiom register](TRIANGULAR_REPAIR_REGISTER.json). Seven new declarations and no new native dependencies. OMEGA VI computations are separate interval/analytic evidence.
+
+
 ## OMEGA II common master — 14 December 2026
 
 193/193 declarations in 15 modules verified at f3bcb9b068e80d047bdbfc7ccbc6f956d5eff0df, [successful CI run 49340493631](https://github.com/Shtenco/synergy_binary_quantum_theory/actions/runs/49340493631), [complete register](COMMON_MASTER_REGISTER.json). Six new CommonMaster theorems; all new are independent of Lean.ofReduceBool. OMEGA III interval computations remain separate from Lean.
