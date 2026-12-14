@@ -13,6 +13,7 @@ import BQG.EdgeElimination
 import BQG.FiniteQ4Transfer
 import BQG.GaugeDynamics
 import BQG.CommonMaster
+import BQG.TriangularRepair
 
 -- Full historical and new theorem axiom audit. No new custom axioms.
 #print axioms BQG.normal_coefficients
@@ -210,3 +211,11 @@ import BQG.CommonMaster
 #print axioms BQG.CommonMaster.spectator_radius_bound
 #print axioms BQG.CommonMaster.spectator_trace_bound
 #print axioms BQG.CommonMaster.weighted_spectator_bound_positive
+
+#print axioms BQG.TriangularRepair.repair_preserves_prior
+#print axioms BQG.TriangularRepair.two_stage_right_inverse
+#print axioms BQG.TriangularRepair.finiteSeries_left
+#print axioms BQG.TriangularRepair.nilpotent_repair_inverse
+#print axioms BQG.TriangularRepair.pow_lower_band
+#print axioms BQG.TriangularRepair.strictly_lower_nilpotent
+#print axioms BQG.TriangularRepair.orthogonal_gram_increment
