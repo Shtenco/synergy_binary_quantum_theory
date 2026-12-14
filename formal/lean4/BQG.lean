@@ -11,6 +11,7 @@ import BQG.OrderedHistory
 import BQG.OriginalHistory
 import BQG.EdgeElimination
 import BQG.FiniteQ4Transfer
+import BQG.GaugeDynamics
 
 -- Full historical and new theorem axiom audit. No new custom axioms.
 #print axioms BQG.normal_coefficients
@@ -182,3 +183,22 @@ import BQG.FiniteQ4Transfer
 #print axioms BQG.FiniteQ4.w4_standard_orbit_bounds
 #print axioms BQG.FiniteQ4.w4_two_orbit_bounds
 #print axioms BQG.FiniteQ4.w4_signed_standard_orbit_bounds
+
+#print axioms BQG.GaugeDynamics.car_bilinear_commutator
+#print axioms BQG.GaugeDynamics.clifford_bivector_commutator
+#print axioms BQG.GaugeDynamics.word_sandwich_support
+#print axioms BQG.GaugeDynamics.common_projector_commutes
+#print axioms BQG.GaugeDynamics.node_gram_bounds
+#print axioms BQG.GaugeDynamics.node_gram_transverse
+#print axioms BQG.GaugeDynamics.node_gram_parallel
+#print axioms BQG.GaugeDynamics.pair_charge_nonzero
+#print axioms BQG.GaugeDynamics.neutral_difference_roots
+#print axioms BQG.GaugeDynamics.centralizer_root_counts
+#print axioms BQG.GaugeDynamics.sterile_only_bilinear
+#print axioms BQG.GaugeDynamics.extra_charge_trace
+#print axioms BQG.GaugeDynamics.extra_charge_cubic
+#print axioms BQG.GaugeDynamics.sterile_extra_charge
+#print axioms BQG.GaugeDynamics.charged_amplitude_selects_zero
+#print axioms BQG.GaugeDynamics.wilson_triangle_covariance
+#print axioms BQG.GaugeDynamics.pure_gauge_triangle
+#print axioms BQG.GaugeDynamics.invariant_projector_mass_commutes

@@ -1,0 +1,13 @@
+{
+  "verified_source_commit": "36dbd7c06fb63c9b22bbad07b082d1a4b4f70e73",
+  "run_id": 49185803755,
+  "job_id": 151309049709,
+  "conclusion": "success",
+  "total": 187,
+  "new": 18,
+  "modules": 14,
+  "missing": 0,
+  "unexpected_axioms": [],
+  "native_dependency_count": 14,
+  "new_native_dependency_count": 0
+}
