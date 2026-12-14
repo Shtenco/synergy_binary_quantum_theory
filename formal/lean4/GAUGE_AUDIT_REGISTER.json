@@ -1,5 +1,5 @@
 {
-  "scope": "Gauge audit candidate; historical 169 verified at pass 6, new proofs require a successful CI run.",
+  "scope": "All 187 declarations compiled and individually audited; encoded algebra and conditional implications, not a derivation of physical gauge dynamics.",
   "historical_verified": 169,
   "new_authored": 18,
   "total_authored": 187,
@@ -1664,92 +1664,165 @@
     {
       "name": "BQG.GaugeDynamics.car_bilinear_commutator",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.clifford_bivector_commutator",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.word_sandwich_support",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.common_projector_commutes",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.node_gram_bounds",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.node_gram_transverse",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.node_gram_parallel",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.pair_charge_nonzero",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.neutral_difference_roots",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.centralizer_root_counts",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": []
     },
     {
       "name": "BQG.GaugeDynamics.sterile_only_bilinear",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.extra_charge_trace",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.extra_charge_cubic",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.sterile_extra_charge",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.charged_amplitude_selects_zero",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.wilson_triangle_covariance",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.pure_gauge_triangle",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": [
+        "propext"
+      ]
     },
     {
       "name": "BQG.GaugeDynamics.invariant_projector_mass_commutes",
       "module": "GaugeDynamics",
-      "verification": "pending"
+      "verification": "passed",
+      "axioms": []
     }
-  ]
+  ],
+  "verified_source_commit": "36dbd7c06fb63c9b22bbad07b082d1a4b4f70e73",
+  "verification_run": 49185803755,
+  "verification_job": 151309049709,
+  "verified_count": 187,
+  "new_verified_count": 18,
+  "native_dependency_count": 14,
+  "new_native_dependency_count": 0
 }
