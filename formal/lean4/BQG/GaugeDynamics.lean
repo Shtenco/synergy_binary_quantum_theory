@@ -52,7 +52,8 @@ theorem common_projector_commutes {R : Type*} [Ring R]
     _ = a*(e*b)*e := by noncomm_ring
     _ = a*b*(e*e) := by rw [hb]; noncomm_ring
     _ = b*a*e := by rw [he,hab]
-    _ = b*(a*e)*e := by rw [← he]; noncomm_ring
+    _ = b*a*(e*e) := by rw [he]
+    _ = b*(a*e)*e := by noncomm_ring
     _ = b*(e*a)*e := by rw [ha]
     _ = _ := by noncomm_ring
 
