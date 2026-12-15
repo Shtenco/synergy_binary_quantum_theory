@@ -1,0 +1,163 @@
+{
+  "scope": "Conditional original V1-V29 signed-Q4 finite first-frontier continuation, not full regular kernel or physical HDA",
+  "baseline": "7dcb5681faa312a5d98ff781b838bfa41ec75ca4",
+  "baseline_joint_orbits": 101,
+  "baseline_joint_rank": 398984,
+  "frontier_dimension": 497800,
+  "remaining_dimension": 98816,
+  "lean": {
+    "verified": 202,
+    "run": 49560956108,
+    "job": 152600209021,
+    "new_theorems": [
+      "BQG.ProtectedRepair.protected_deflation",
+      "BQG.ProtectedRepair.protected_nilpotent_inverse"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "success": true
+  },
+  "closure82_recheck": {
+    "sha256": "7647bcd043156d2c15370f7816433934325f43ec38d39c1cc6cc338c84683535",
+    "manifest_checks": 157,
+    "crc_ok": true,
+    "protected_grams_rechecked": 94
+  },
+  "individual": [
+    {
+      "orbit": 21,
+      "invariant_dim": 1056,
+      "candidates": 36,
+      "gram_dim": 4,
+      "weighted_lower_conservative": 1.0213e-8
+    },
+    {
+      "orbit": 37,
+      "invariant_dim": 2112,
+      "candidates": 39,
+      "gram_dim": 2,
+      "weighted_lower_conservative": 1.8477e-9
+    },
+    {
+      "orbit": 41,
+      "invariant_dim": 4096,
+      "candidates": 19,
+      "gram_dim": 4,
+      "weighted_lower_conservative": 4.4248e-8
+    },
+    {
+      "orbit": 57,
+      "invariant_dim": 16384,
+      "candidates": 34,
+      "gram_dim": 4,
+      "weighted_lower_conservative": 4.4248e-8
+    }
+  ],
+  "partial_compensator": {
+    "stages": 53,
+    "reused": 42,
+    "new_grams": 11,
+    "source_classes": 90,
+    "source_sectors": 29664,
+    "forward_stage_pairs": 196,
+    "all_frontier_incidences": 301056,
+    "protected_hits": 0,
+    "backward_hits": 0,
+    "nilpotency_index": 15,
+    "invariant_output_dimension": 310860,
+    "unpeeled": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      38,
+      39,
+      40,
+      42,
+      43,
+      44,
+      45,
+      50,
+      51,
+      52,
+      53,
+      54,
+      58,
+      61,
+      70,
+      71,
+      72,
+      83,
+      85,
+      89,
+      90,
+      92,
+      93
+    ]
+  },
+  "pair": {
+    "source_registry": "FULL_SUPPORT_AUDIT.json",
+    "source_class": 1125,
+    "source_representative": "00110111122311111112111112121111",
+    "source_dimension": 4096,
+    "target_orbits": [
+      21,
+      72
+    ],
+    "target_dimensions": [
+      1056,
+      2048
+    ],
+    "sampled_shape": [
+      5120,
+      4096
+    ],
+    "strict_rank_lower": 2047,
+    "interval_defect_upper": 1.7324078009979807e-9,
+    "integer_defect_exact": "37611511013/35184372088832",
+    "integer_lower_exact": "35146760577819/2311503844829298688",
+    "minor_sha256": "9cd1b67759c1248f52c32e9284772cfb1c57b20287772e7a3c320b2540ea61b5",
+    "old_row_dimension": 2048,
+    "additional_joint_rank_proved": 0
+  },
+  "failed": {
+    "e_only_no_certified_nonzero": [
+      449,
+      2282
+    ],
+    "kkv579_no_certified_nonzero": true,
+    "exact_zero_claim": false,
+    "kkv579_repeated_square_normalization_native_replay_unverified": true
+  },
+  "next_kkv_candidates": [
+    1757,
+    455,
+    2552
+  ],
+  "archive": {
+    "name": "BQG_PROTECTED_PAIR21_72_RANK2047.zip",
+    "sha256": "5f3bf8121dbcca066984629dc72a1215c0c9cc261a7051906ac553c09461118d",
+    "bytes": 7003332,
+    "manifest_verified": 227,
+    "crc_ok": true,
+    "binary_uploaded": false
+  },
+  "full_kernel_proved": false,
+  "physical_HDA_proved": false
+}
