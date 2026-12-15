@@ -16,10 +16,10 @@ theorem protected_deflation {R : Type*} [Ring R]
   · constructor
     · calc
         p*(u-t*a*u)=p*u-(p*t)*a*u := by noncomm_ring
-        _=0 := by rw [hpu,hpt,zero_mul,sub_zero]
+        _=0 := by simp [hpu,hpt]
     · calc
         q*(u-t*a*u)=q*u-(q*t)*a*u := by noncomm_ring
-        _=q*u := by rw [hqt,zero_mul,sub_zero]
+        _=q*u := by simp [hqt]
 
 theorem protected_nilpotent_inverse {R : Type*} [Ring R]
     (a p q t z : R) (n : ℕ) (hbt : a*t=1-z) (hz : z^n=0)

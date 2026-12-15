@@ -1,0 +1,19 @@
+# Protected closure of invariant orbit 82 — 2864/2864
+
+15 December 2026. Original V1–V29 E/KKV formulas, signed Q4 covariance, and historical outward binary64 interval contract. No new physical coefficient. This is a finite first-frontier result conditional on the OMEGA VIII 100-orbit certificate and the 94-stage protected compensator.
+
+## Rank certificate
+
+The previous rank-1230 witness was extended on nested coordinate sets. 1792x2064 gave rank >=1724. The 4096x4112 matrix gave rank >=2862. An additional 1024 rows gave rank >=2863. Finally the signed root stabilizer projector (24 actions) was used numerically to locate a missing row. The selected final row is 30585, the additional source column (471,8459). Direct interval evaluation, not the numerical projector or Schur residual, establishes the final 2864x2864 minor. The E-only candidate pool contains 3584 columns and 5120 initial rows plus 16 projector-selected rows. The exact target character dimension is 2864, hence this is full target surjectivity. Final minor column counts: E31 85, E469 27, E471 1420, E1916 1332. KKV669 and all prior witnesses are retained but are not required for this final minor.
+
+Outward interval infinity defect <=1.9303854017235163e-5; independent integer defect <=307293300705/8796093022208 < 1. The exact lower bound is 8488799721503/62753869416437383168. Integer dot product absolute bound 1585688270442676360 < 2^63. Six limb matrix products use integer entries exactly representable in binary64; all absolute partial sums are bounded by 3075008891696 < 2^53. All 13 split certificate files passed SHA-256 and CRC. A large intermediate compressed minor failed CRC; the intact candidate was used to regenerate the final split certificate. Do not use the damaged intermediate file.
+
+The accelerated tensor product computes identical group sums using original interval local factors and exact rational uniform error propagation (no omitted small terms). For E31, E469, E1916, E471 the first old batch was cross-checked by interval overlap. Local evaluator functions were transcribed previously; native GitHub-module replay remains unverified.
+
+## Joint transfer
+
+Let J be the 94 repaired old rows, Q={0,...,5}, S=J union Q. The protected inverse T satisfies B_J T=I, B_Q T=B_82 T=0. The four group-closed source orbits U are pairwise disjoint, exclude the anchor, and are disjoint from T's support. Their protected-row transitions are absent by necessary support, except E31 on 0,1,2 which vanish by the earlier exact symbolic audit. Therefore B_Q U=0. For V=U-T B_J U, B_S V=0 and B_82 V=B_82 U. The final minor proves surjectivity of B_82 on V. Using the prior OMEGA VIII onto map for S, the stacked map is onto S plus 82. Nonzero original shell weights do not alter these finite ranks. All 94 saved dyadic Gram certificates rechecked; 28 protected/target source checks. Consequently 101 complete invariant orbits, dimension 398984/497800, remaining 98816 in 17 orbits. This does not prove the full infinite regular projector or the physical nonlinear HDA. No new Lean compilation credited.
+
+## Replay
+
+The split MINOR_2864 directory contains centers, radii, candidate inverse and selected coordinates. Run `python bqg_close82/integer_split.py bqg_close82/MINOR_2864` from the extracted archive. `direct_replay.py` recomputes the original E-group sums for the selected rows and columns, in batches. The bundled original local evaluator transcriptions are not asserted byte-identical to the GitHub source modules. The archive contains the earlier protected-plan data and code and references the prior archives by SHA-256, rather than replacing them. All source and target labels are doubled spins. The finite-stage result depends on historical OMEGA VIII certificates; their full binary witness is not present in this archive.
