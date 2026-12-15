@@ -1,0 +1,47 @@
+{
+  "source_orbit": 669,
+  "source": "01231101111111011111210111111111",
+  "target": "11111111111111111111111111111111",
+  "scope": "Exact rank of selected source-to-target invariant map, conditional on inherited signed covariance and historical interval contract. Not full orbit or joint compensation.",
+  "source_orbit_size": 192,
+  "source_stabilizer": 2,
+  "source_invariant_dimension": 528,
+  "target_invariant_dimension": 2864,
+  "root0_preimages": 24,
+  "unique_root_action_vertex_pairs": 384,
+  "source_involution_checks": 8,
+  "sampled_rows_and_rank": [
+    [
+      64,
+      59
+    ],
+    [
+      256,
+      226
+    ],
+    [
+      512,
+      445
+    ],
+    [
+      768,
+      528
+    ]
+  ],
+  "rank_exact": 528,
+  "interval_defect_upper": 0.00030442786147886515,
+  "integer_defect_upper_exact": "69716849445/70368744177664",
+  "integer_defect_upper_decimal": 0.0009907360186645064,
+  "integer_lower_exact": "70299027328219/665777859749621006336",
+  "integer_lower_decimal": 1.055893137609838e-7,
+  "int64_dot_abs_bound": "3590450030104916680",
+  "int64_safe": true,
+  "minor_sha256": "157dc9ddc60f1db7207e2ad36b077f5222b5c0ed5f9a5a1a733572e88d9b748b",
+  "local_runtime": "Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0",
+  "local_modules": "Transcribed original V01/V12 evaluator functions; GitHub-native rerun pending",
+  "minor_binary_published": false,
+  "full_orbit_rank_proved": false,
+  "joint_compensation_proved": false,
+  "full_kernel_proved": false,
+  "physical_HDA_proved": false
+}
