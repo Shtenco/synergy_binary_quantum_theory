@@ -1,0 +1,227 @@
+{
+  "scope": "Original KKV/E interval Gram certificates. Numerical eigensolver chooses\nprincipal subspace and preconditioner; only outward defect bound certifies.\nNo new physical parameter. Partial rank is not full row surjectivity.",
+  "orbit": 98,
+  "target": "11221111111111211111112111111111",
+  "active": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12
+  ],
+  "local_dim": 512,
+  "certified_rank_lower": 512,
+  "spectator_dim": 128,
+  "orbit_size": 96,
+  "certified_output_dim_lower": 6291456,
+  "full_output_dim": 6291456,
+  "numerical_rank": 512,
+  "numeric_min": 1.3597122138845965e-12,
+  "numeric_max": 5.889905301380988e-07,
+  "preconditioned_defect_upper": "5697788221792477/295147905179352825856",
+  "preconditioner_frobenius_sq": "530511726646274819239871461739639634525356379334816380839377736884126901226999984651304732073773504833476761065971365396814059039954320145182728998975073/95268205270873786358080970147496530326800480428008152797215483387004752771599292606210513399154418065180265231976520474104247304665780191232",
+  "positive_Gram_lower": "95266366131756150277154334910276583878314011632910913922433787549778360491128876046107020723903077631366534812426769763074399742748354674688/530511726646274819239871461739639634525356379334816380839377736884126901226999984651304732073773504833476761065971365396814059039954320145182728998975073",
+  "conservative_Gram_lower": "1/10000000000000",
+  "missing_tokens": [],
+  "sources": 1056,
+  "source_dim": 11206656,
+  "no_sibling_hits": true,
+  "all_transport_checks": 1056,
+  "blocks": [
+    {
+      "source": "00220110111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "a3d9b5e0bde1aadcf83f6d89ef7eb1e9716009176d00c94806cf9e90f8565086",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        1
+      ]
+    },
+    {
+      "source": "20220110111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "017176daf3485e45a158b42391117f1ce2ee86c8db2d9db2dd39fd63fdec69be",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        1
+      ]
+    },
+    {
+      "source": "20222112111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "6cd864e0174fb9b8f78e4904c6a4aed774f2fadcde15f7749f31d6aa951cb751",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        4
+      ]
+    },
+    {
+      "source": "22220110111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "33e9ca06ec00fd414d570697b7e7a38d8233da8553672468d3cc62e959048573",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        3
+      ]
+    },
+    {
+      "source": "22220112111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "dd4c694563aa80cd9e0bf29786cab2f23c5e4db5d1bca7e838554e77d946500c",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        6
+      ]
+    },
+    {
+      "source": "22222110111111211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kind": "E",
+      "token": "a7b9e8702421d95317a3e0d3b2b65e9d261d6156404508196079399ec39200d6",
+      "weight_square": "1/131072",
+      "shape": [
+        16,
+        6
+      ]
+    },
+    {
+      "source": "30122012111101211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "KKV",
+      "token": "075da3848b5f8e10",
+      "weight_square": "1/25509168",
+      "shape": [
+        64,
+        2
+      ]
+    },
+    {
+      "source": "30122012111121211111112111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kind": "KKV",
+      "token": "f3d78176abc976ea",
+      "weight_square": "1/25509168",
+      "shape": [
+        64,
+        4
+      ]
+    },
+    {
+      "source": "00331211121121211111122111111111",
+      "active": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "kind": "KKV",
+      "token": "f050804433fbfecf",
+      "weight_square": "1/25509168",
+      "shape": [
+        128,
+        16
+      ]
+    },
+    {
+      "source": "00111211121121211111122111111111",
+      "active": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "kind": "KKV",
+      "token": "a2c94e5cbe5c7717",
+      "weight_square": "1/131072",
+      "shape": [
+        128,
+        16
+      ]
+    },
+    {
+      "source": "02132112111111311111113111111111",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "kind": "KKV",
+      "token": "f71c19f9670354f9",
+      "weight_square": "1/25509168",
+      "shape": [
+        128,
+        16
+      ]
+    }
+  ],
+  "full_individual_orbit_proved": true,
+  "joint_with_previous_proved": false
+}
