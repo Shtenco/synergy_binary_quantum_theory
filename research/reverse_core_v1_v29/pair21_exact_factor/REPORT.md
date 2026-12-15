@@ -1,0 +1,25 @@
+# Exact factorization of E1125 and compensated E1119 directions
+
+15 December 2026. Continuation of original V1-V29, with inherited signed Q4 covariance and interval contract. No new physics. Previous joint rank 398984/497800 (101/118 orbits) retained, conditional on prior certificates; no new full joint rank claimed.
+
+## Exact obstruction for E1125
+
+Recomputed all 8192 root-representative output coordinates (4096 each for 21 and 72), all 4096 source coordinates. Strict interval and independent integer certificates establish rank 2048 for row 72 and rank >=2048 for the stacked pair. For the latter integer defect <=15982142133/17592186044416 <0.001. The old sampled minor had rank 2047. Full rank of row72 follows because its signed invariant dimension is 2048.
+
+An independent exact symbolic replay of the original local E word gives B21=c B72 in matching local coordinates, c approximately 3.439316264962322. All 16 cross-products vanish after expansion. Both target stabilizers are nested (sizes 4,2), each full root-preimage set is a single orbit of its respective stabilizer. Identity coordinate map J between target72 and target21 intertwines the smaller stabilizer: 32 exact local CG recoupling comparisons, including two local signs -1 whose product is +1, and two global orientation phase checks. The denominator of c is strictly nonzero by 112-bit dyadic interval. Thus P21 J P72=P21 J. With root0 unnormalized group sums, A21=2 c P21 J A72. This establishes exact stacked rank 2048, not just a numerical rank estimate, and ker A72 is contained in ker A21. V28 sector weights have the same target shell and do not invalidate the rank relation. No increase of the old 101-row joint certificate is possible using this source alone.
+
+Exact symbolic zero calculations: five local E blocks for (449,21), (2282,72), (448,20), and both preimages of (448,21). Full necessary support verified to contain no KKV word for these pairs. These five previously numerical zero candidates are now exact under the same formulas. Source1123 has the same exact scalar ratio as 1125, hence cannot break that dependency on the pair by itself.
+
+## New conditional directions from E1119
+
+The local B21 and B72 for class1119 are also exactly proportional, with ratio d approximately -1.146438754987441, but d != c. All required preimages enumerated; the same nested target stabilizers apply. An independent 112-bit rational cross-product interval proves |numerator separation| >0.08321. Full group projection on all 4096 output coordinates of row21 and all 2048 input columns gives rank >=984. The independent integer inverse defect is 5021749311/17592186044416 <0.000286. On row39 the full 2048x2048 map has exact rank2048; defect <=10483000453/70368744177664 <0.00015. Source1119 touches only 21,39,72 among rows protected by the existing 53-stage inverse. Source1125 avoids 39 and touches only 21,72 among those rows.
+
+Choose a right inverse of A72^(1125), which exists by the rank certificate. Subtract the E1125 correction for the row72 output of E1119. The residual row21 map equals (1-c/d) A21^(1119), because both root0 maps satisfy their exact proportionality identities. As c/d != 1, this residual has rank >=984. The 53-stage inverse can then remove its outputs on those selected old rows without changing 21,39,72,82 or the other protected rows. However row39 is still injective on E1119, so no nonzero joint increment preserving all old rows has been established. A compensator for row39 preserving row21 and the remaining protected constraints is required.
+
+## Further candidates and KKV
+
+Eight E-only clusters enumerated by complete necessary support, not just grade; CLUSTER_CANDIDATES.json records dimensions and candidates. In particular cluster 21,39,72,90 has demand9248 and source capacity16480 (9 classes, includes known zero candidates); source classes 2772,2905 connect 39 to90, 1301,1385 reach90 only, and3546 reaches72 and90. Capacity is not rank. The larger 21,39,72,90,93 cluster has demand17440 and capacity40160. Keep the previous partial compensator intact. The selected KKV1757 target21 representative covers 4 preimages by stabilizer symmetry; seven CK checkpoint arrays finished and verified. No complete KKV1757 amplitude or rank yet; 455 requires multiple intermediate spins on21, and repeated-square2552 requires normalization audit. Do not count unfinished computations.
+
+## Reproduce
+
+Extract the prior BQG_PROTECTED_PAIR21_72_RANK2047.zip and this archive into a common parent directory. In bqg_pair21_next run full_pair1125.py build then certify, exact_pair_factor.py, compare_e_sources.py 1123 1119, ratio_and_support.py, project1119.py. Run ../bqg_close82/integer_split.py on the four new saved minors. KKV progress can resume with kkv_pair.py 1757 21. Large full sampled arrays are regenerated, not included. No native GitHub evaluator rerun or new Lean compilation in this pass; historical 202 declarations remain verified. Infinite regular positivity and physical HDA remain open.

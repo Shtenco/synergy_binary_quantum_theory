@@ -1,0 +1,94 @@
+{
+  "baseline": "64c97f8e668e8ca78bba637f24e523a00646f6b6",
+  "scope": "Conditional finite first-frontier rank, not infinite kernel or HDA",
+  "previous_joint_rank": 398984,
+  "joint_rank_lower": 399216,
+  "increment": 232,
+  "frontier_dimension": 497800,
+  "full_joint_orbits": 101,
+  "orbit21": {
+    "rank_lower_after_all_old_row_compensation": 232,
+    "dimension": 1056
+  },
+  "local_screen": {
+    "source_target_pairs": 15,
+    "local_blocks": 24,
+    "nonzero_rank_witnesses": 21
+  },
+  "local_inverse": [
+    {
+      "source": 3546,
+      "row": 90,
+      "local_dim": 16,
+      "spectator": 256,
+      "defect": 6.188845828544536e-14
+    },
+    {
+      "source": 1119,
+      "row": 39,
+      "local_dim": 8,
+      "spectator": 256,
+      "defect": 1.6278210327142503e-14
+    }
+  ],
+  "deflated_sources": [
+    {
+      "id": 1301,
+      "columns": 128,
+      "rank_lower": 104,
+      "integer_defect": "9680833497981/70368744177664"
+    },
+    {
+      "id": 1385,
+      "columns": 128,
+      "rank_lower": 128,
+      "integer_defect": "1569083797293/35184372088832"
+    },
+    {
+      "id": 2905,
+      "columns": 64,
+      "rank_lower": 64,
+      "integer_defect": "1473366135655/35184372088832"
+    }
+  ],
+  "combined": [
+    {
+      "sources": [
+        1301,
+        1385
+      ],
+      "rank_lower": 232,
+      "shape": [
+        4096,
+        256
+      ],
+      "integer_defect": "3580895028659/17592186044416",
+      "minor_sha256": "5c7fa56dc86ffcc78ce2e11f412f92473873fc05314698dc3ee6938ae309ca74"
+    },
+    {
+      "sources": [
+        1301,
+        1385,
+        2905
+      ],
+      "rank_lower": 232,
+      "shape": [
+        4096,
+        320
+      ],
+      "integer_defect": "10140393901785/35184372088832",
+      "minor_sha256": "7070d6cbf556d6c8eacc6c976584de2a2d4f2fb5b60e7536f07f2ab7fd6a2c32"
+    }
+  ],
+  "archive": {
+    "name": "BQG_PROTECTED_CLUSTER21_RANK399216.zip",
+    "sha256": "9b68468de98491aa5d97731bb5a04d76498bc90e3d05195ce609cb3adc09a3a1",
+    "bytes": 6339549,
+    "manifest_verified": 25,
+    "crc_ok": true,
+    "binary_uploaded": false
+  },
+  "prior_lean_verified": 202,
+  "full_kernel_proved": false,
+  "physical_HDA_proved": false
+}
