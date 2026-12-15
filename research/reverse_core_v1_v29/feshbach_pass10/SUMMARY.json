@@ -1,0 +1,71 @@
+{
+  "stage": "OMEGA X local support and shell gate",
+  "baseline_main": "c1dcc22a1637811896ac13648e191342b5a40617",
+  "baseline_viii": "3c7959635055e78265f471f2cee5341ddc048b44",
+  "frontier": {
+    "orbits": 118,
+    "root_targets": 1955,
+    "root_target_rows": 31280,
+    "output_dim": 190201856,
+    "invariant_dim": 497800,
+    "anchor_invariant_dim": 243,
+    "signed_root_anchor_invariant_dim": 2864
+  },
+  "full_support": {
+    "representative_preimage_union": 52238,
+    "source_orbit_classes": 4587,
+    "source_sectors": 1579368,
+    "source_full_dim": 5413670912,
+    "source_invariant_dim": 14126477,
+    "source_zero_invariant_classes": 0,
+    "source_target_incidences": 31178192,
+    "reciprocity_checks": 63860,
+    "pairwise_orbit_checks": 13924,
+    "pairs_with_shared_source_classes": 6903,
+    "minimum_source_degree": 2,
+    "maximum_source_degree": 4072
+  },
+  "residual": {
+    "residual_orbits": 18,
+    "selected_orbits": 100,
+    "residual_invariant_dim": 101680,
+    "representative_preimage_union": 16547,
+    "source_orbits": 2918,
+    "source_sectors": 997760,
+    "positive_source_orbits": 2918,
+    "zero_invariant_source_orbits": 0,
+    "source_invariant_dim": 10758137,
+    "source_orbits_avoiding_selected": 0,
+    "source_invariant_dim_avoiding_selected": 0,
+    "residual_pair_count": 153,
+    "pairs_with_shared_positive_sources": 153
+  },
+  "structural_flow": {
+    "all_118": {
+      "demand": 497800,
+      "flow": 497800,
+      "saturated": true,
+      "source_classes_used": 370,
+      "allocated_edges": 465
+    },
+    "residual_18": {
+      "demand": 101680,
+      "flow": 101680,
+      "saturated": true,
+      "source_classes_used": 118,
+      "allocated_edges": 131
+    }
+  },
+  "exact_control_tests": 55,
+  "cross_checked_source_classes": 2918,
+  "cross_checked_class_incidence_edges": 44518,
+  "prior_lean_verified": 200,
+  "new_lean_verified": 0,
+  "individual_invariant_confirmed_published": 116,
+  "individual_invariant_IX_reported_unverified_here": 117,
+  "simultaneous_invariant_published": 100,
+  "actual_new_Q4_gram_certificates": 0,
+  "full_kernel_proved": false,
+  "physical_HDA_proved": false,
+  "fitted_physical_parameters": 0
+}
