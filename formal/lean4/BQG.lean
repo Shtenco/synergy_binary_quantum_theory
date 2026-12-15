@@ -14,6 +14,7 @@ import BQG.FiniteQ4Transfer
 import BQG.GaugeDynamics
 import BQG.CommonMaster
 import BQG.TriangularRepair
+import BQG.ProtectedRepair
 
 -- Full historical and new theorem axiom audit. No new custom axioms.
 #print axioms BQG.normal_coefficients
@@ -219,3 +220,6 @@ import BQG.TriangularRepair
 #print axioms BQG.TriangularRepair.pow_lower_band
 #print axioms BQG.TriangularRepair.strictly_lower_nilpotent
 #print axioms BQG.TriangularRepair.orthogonal_gram_increment
+
+#print axioms BQG.ProtectedRepair.protected_deflation
+#print axioms BQG.ProtectedRepair.protected_nilpotent_inverse
