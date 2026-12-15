@@ -1,0 +1,150 @@
+{
+  "baseline": "03302819b016cd00bf01ae425c87af0450477ada",
+  "scope": "Conditional on original signed Q4 covariance, original evaluator conventions and historical outward binary64 interval contract. Rank bounds on a projected target; not full simultaneous compensation.",
+  "target_orbit": 82,
+  "target_dimension": 2864,
+  "prior_rank": 528,
+  "new_rank_lower": 743,
+  "gain": 215,
+  "sampled_rows": 768,
+  "columns": 784,
+  "source_certificates": [
+    {
+      "id": 669,
+      "rank": 528,
+      "rechecked": true
+    },
+    {
+      "id": 31,
+      "selected_columns": 128,
+      "rank_lower": 117,
+      "group_terms": 96,
+      "orthogonality_interval_checks": 1536
+    },
+    {
+      "id": 469,
+      "selected_columns": 128,
+      "group_terms": 96,
+      "orthogonality_interval_checks": 1536
+    }
+  ],
+  "combined_witnesses": [
+    {
+      "sources": [
+        669,
+        31
+      ],
+      "rank": 645,
+      "defect_exact": "320183016575/35184372088832",
+      "lower_exact": "34864189072257/501753811331090219008",
+      "minor_sha256": "dd7caafea03c53899f82251db1f0de5a7764b4cd6c20f041c4c14fdd78a9d73e"
+    },
+    {
+      "sources": [
+        669,
+        31,
+        469
+      ],
+      "rank": 743,
+      "defect_exact": "668331579939/70368744177664",
+      "lower_exact": "69700412597725/894369456374344056832",
+      "minor_sha256": "f87ec16410db2ebdb5d871bf33c6790e64759b2fba74c03a1fd4d4eea6f66a7d",
+      "int64_dot_abs_bound": "1897505468381224350"
+    }
+  ],
+  "symbolic_e31": {
+    "old_support_rows": 12,
+    "local_blocks": 14,
+    "exact_zero_blocks": 11,
+    "scalar_entries": 104,
+    "exact_zero_entries": 97,
+    "exact_zero_rows": [
+      0,
+      1,
+      2,
+      8,
+      9,
+      11,
+      12,
+      19,
+      20
+    ],
+    "nonzero_rows": [
+      38,
+      39,
+      40
+    ]
+  },
+  "cross_rank_lower": [
+    {
+      "source": 31,
+      "target": 38,
+      "rank": 117
+    },
+    {
+      "source": 31,
+      "target": 39,
+      "rank": 117
+    },
+    {
+      "source": 31,
+      "target": 40,
+      "rank": 117
+    },
+    {
+      "source": 469,
+      "target": 11,
+      "rank": 116
+    }
+  ],
+  "subset_joint_bounds": [
+    {
+      "sources": [
+        31
+      ],
+      "untouched_old_orbits": 97,
+      "old_dimensions": 392024,
+      "target_rank_lower": 117,
+      "stacked_rank_lower": 392141
+    },
+    {
+      "sources": [
+        669,
+        31
+      ],
+      "untouched_old_orbits": 50,
+      "old_dimensions": 251380,
+      "target_rank_lower": 645,
+      "stacked_rank_lower": 252025
+    },
+    {
+      "sources": [
+        669,
+        31,
+        469
+      ],
+      "untouched_old_orbits": 35,
+      "old_dimensions": 209108,
+      "target_rank_lower": 743,
+      "stacked_rank_lower": 209851
+    }
+  ],
+  "prior_joint_orbits": 100,
+  "prior_joint_rank": 396120,
+  "new_joint_full_rank_increment_proved": 0,
+  "full_orbit_rank_proved": false,
+  "joint_all_100_proved": false,
+  "full_kernel_proved": false,
+  "physical_HDA_proved": false,
+  "new_lean_verified": 0,
+  "archive": {
+    "name": "BQG_ORBIT82_JOINT_E_KKV_743_CERTIFICATE.zip",
+    "sha256": "f4d50983daea928d5cb44b90c60c411bd19a463a43a8e28776592c724929fa67",
+    "files": 54,
+    "bytes": 52886218,
+    "sha256_verified": 54,
+    "crc_ok": true,
+    "uploaded_binary": false
+  },
+  "source_provenance": "Local replay used transcribed V01/V12 modules; no independent GitHub-native rerun."
+}
