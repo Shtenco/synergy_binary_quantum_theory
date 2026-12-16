@@ -41,7 +41,7 @@ for L in range(10,210):
 print(json.dumps(dict(selected_dimension=v['selected_output'],loss_upper=lost,
     retained_lower=dim,first_frontier_remaining_upper=v['full_output']-dim,
     A_norm_squared_upper=a2,selected_inverse_squared_power10=upper(R2),
-    selected_C_power10=upper(C),selected_projection_lower_power10=-upper(L2+C),
+    selected_C_power10=upper(C),selected_projection_lower_power10=-upper(2*(L2+C)),
     four_shell_ratios={n:str(rho(n)) for n in (11,21,101,1001)},
     operator_tail_ceiling={n:math.ceil(tail(n)) for n in (10,100,10000,10**6,10**12)},
     full_C_certified=False,all_shell_ratio_certified=False),indent=2))
