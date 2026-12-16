@@ -1,0 +1,272 @@
+[
+  {
+    "path": "V01/bqg_reverse_overlap_exact.py",
+    "sha256": "61058e2672d863b719d6c720a3eca9131a060f7489f150a67dae54adce33cfb5",
+    "exit": 0
+  },
+  {
+    "path": "V02/bqg_reverse_pachner.py",
+    "sha256": "3720f9c0f517b364692337d72074c5cc74499faa1c91261fca6538e8f9461519",
+    "exit": 0
+  },
+  {
+    "path": "V03/fixed_point_physics.py",
+    "sha256": "32fbaf5b9d9bf518a0bd414d075481e05cdee2bc2561852eea6ab5e440b2f134",
+    "exit": 0
+  },
+  {
+    "path": "V04/physical_projector.py",
+    "sha256": "181d154a4f3473ca198e6c99be71729bb0d181640d0c25a8bc6d29d300e83f34",
+    "exit": 0
+  },
+  {
+    "path": "V05/reverse_obstruction.py",
+    "sha256": "a0ee28d1ae57967ea5c21873118498293e7413c64d242baed9ff75ced19b4bed",
+    "exit": 0
+  },
+  {
+    "path": "V06/resonant_filter.py",
+    "sha256": "37f7d39bda57b4596bcf9434c1a69229b7575071310f04e41e1ae7ecc4f8a642",
+    "exit": 0
+  },
+  {
+    "path": "V07/verify_continuum.py",
+    "sha256": "84c77e5e4ca0c80376513ca81859347b3469f26cba9a4a2bc0324bd95b44d098",
+    "exit": 0
+  },
+  {
+    "path": "V07/verify_cubic.py",
+    "sha256": "36b923b34ccfe4113563bac2e6cf7d31e77dd98cae8ca0960b8656e37af144bc",
+    "exit": 0
+  },
+  {
+    "path": "V07/verify_extension.py",
+    "sha256": "e34b73d3416bb9809075079c657f4017ba8d5e80ddd1c65f1160eede4be92498",
+    "exit": 0
+  },
+  {
+    "path": "V07/verify_refinement.py",
+    "sha256": "a17745863aed798cd50e57d3bfafe49a92a4a3c2cfc44f10d33cb340045e107b",
+    "exit": 0
+  },
+  {
+    "path": "V08/verify_adm_grid.py",
+    "sha256": "82b8a04261c884b59aa082f56f71d53598422fc77f3186f3e52498342ec575b8",
+    "exit": 1
+  },
+  {
+    "path": "V08/verify_v8.py",
+    "sha256": "f2c60847cb3e34c56d1ca848ace83d4881dfe72af74d0f1967334c566ecb7d83",
+    "exit": 0
+  },
+  {
+    "path": "V09/verify_v9.py",
+    "sha256": "d49c7efd4466a422afd89911e5a917f70c028eb388debc04babc7e712c8c2514",
+    "exit": 0
+  },
+  {
+    "path": "V10/verify_geometry_selection.py",
+    "sha256": "83a85ece8a015e3a271259fd912f6adb414556537648ad1ebd447011a86b4779",
+    "exit": 0
+  },
+  {
+    "path": "V10/verify_v10.py",
+    "sha256": "816d4208e3943fb4b780a750fb5700d747fbff2351e1360db5afa9aab36721ce",
+    "exit": 0
+  },
+  {
+    "path": "V11/verify_embedding.py",
+    "sha256": "158f14ff6d85f755fbf077afdf91f55a974fcd5985770f2af09864624f95fb56",
+    "exit": 0
+  },
+  {
+    "path": "V11/verify_interaction.py",
+    "sha256": "9f219f5933d3a43ffb5c5e08f543c7ba527e8fb8bb5b34913d3d0e8f9be6f7d3",
+    "exit": 0
+  },
+  {
+    "path": "V11/verify_v11.py",
+    "sha256": "0f4b651cc067d733c1de83006fc8c6150671cf95806e071e44debd92842e981c",
+    "exit": 0
+  },
+  {
+    "path": "V12/verify_original_kernel.py",
+    "sha256": "e09fb495f0a207cf6fab58c210dfe00ccb28ae43fbb750688b499a7558f2caca",
+    "exit": 0
+  },
+  {
+    "path": "V12/verify_v12.py",
+    "sha256": "f19651856d0b6a08d6d0f353badfc0e89c869371f722ded2f15ff264b48edbc5",
+    "exit": 0
+  },
+  {
+    "path": "V13/verify_inverse.py",
+    "sha256": "8f495eb21b9d361ba311004d187429e6b4f8124cf77155e91c9b7a47da285420",
+    "exit": 0
+  },
+  {
+    "path": "V13/verify_kernel_ideal.py",
+    "sha256": "59bc84e152312def438161e365192d05a8573ce3e1ba558727c8247db1618975",
+    "exit": 0
+  },
+  {
+    "path": "V14/verify_observer.py",
+    "sha256": "0f56a453484fb5d81d861b7370cc0eddb5c595f53f6b3cf31f39cd0f6388881c",
+    "exit": 0
+  },
+  {
+    "path": "V14/verify_observer_band.py",
+    "sha256": "2bd7704d731c3b79ec21039917648b98ebe6fafbbd25a729c0a0d232dcca1502",
+    "exit": 0
+  },
+  {
+    "path": "V14/verify_spectral_inverse.py",
+    "sha256": "9380c271570fa8c1da735be246b437a0b3ca7b8c8d8254e01617ee9fb9e15dc2",
+    "exit": 0
+  },
+  {
+    "path": "V15/verify_common_cone.py",
+    "sha256": "90d14859416beb7adb75e2e538d2d7d8a9c9b63a8a218de44fcf2ec744e4b7f2",
+    "exit": 0
+  },
+  {
+    "path": "V15/verify_continuum.py",
+    "sha256": "aa02761c802a10167486b68f904425e38cc69c0c0e2340b198ba5810a8afdec3",
+    "exit": 0
+  },
+  {
+    "path": "V15/verify_network.py",
+    "sha256": "80a328c2c5466c2414079df198eee247fc6a35a26454f02b182c00f72185ebc9",
+    "exit": 0
+  },
+  {
+    "path": "V15/verify_scale.py",
+    "sha256": "0cdd77df706637acf6c671c0f1179a1e9320e16cf8dfe63d614d32a2f16759a3",
+    "exit": 0
+  },
+  {
+    "path": "V16/verify_tt_scale.py",
+    "sha256": "d25daf8f17e00c288ce135c37911efcb4ea469d04312392b18ba76c08935fefa",
+    "exit": 0
+  },
+  {
+    "path": "V16/verify_vacuum.py",
+    "sha256": "a3395187fda5327363a32e885ff7fd4210a7159d5bcb298695e24d0463eec34e",
+    "exit": 0
+  },
+  {
+    "path": "V16/verify_ward.py",
+    "sha256": "78e353fbcd133a6bb3c17a4f65ac46981ab7ff5a231a4f852112d76a129c28d4",
+    "exit": 0
+  },
+  {
+    "path": "V18/bqg_reverse_v18/verify_exact_link.py",
+    "sha256": "46d0631b57d7f607f027872cfb3994c34b2d42997b8a90cc34e56dc1e323f279",
+    "exit": 0
+  },
+  {
+    "path": "V18/bqg_reverse_v18/verify_minors.py",
+    "sha256": "d6638c2ac2c57e577066863b432a786bafd637a8817cb5d0331822f3333da1c1",
+    "exit": 0
+  },
+  {
+    "path": "V19/bqg_pw_hda_v19/verify_covariance.py",
+    "sha256": "e0279a21280267830688c71c00329dc2e119fd697694267960609692b7ad5ac0",
+    "exit": 0
+  },
+  {
+    "path": "V19/bqg_pw_hda_v19/verify_currents.py",
+    "sha256": "64750060a0a49e71ff0e45c1512c99d6b04dcf30a3b80c06faa8dc053b052537",
+    "exit": 0
+  },
+  {
+    "path": "V19/bqg_pw_hda_v19/verify_locality.py",
+    "sha256": "454c285d1d5526e9059cfa464e3c667c309e2129c52433067537d7da64473dda",
+    "exit": 0
+  },
+  {
+    "path": "V20/bqg_reverse_v20/verify.py",
+    "sha256": "5d81b6863048ccf1f2090620cfe4c449a6fdd49105565ce195a1c85fc8e89fb8",
+    "exit": 0
+  },
+  {
+    "path": "V21/bqg_reverse_v21/verify.py",
+    "sha256": "31372f65b0b2e5cf2735e438b9e2cbea7955591e4fe3c762f4c395e397a72de4",
+    "exit": 0
+  },
+  {
+    "path": "V22/bqg_reverse_v22/verify.py",
+    "sha256": "c9e05556bb582d6aeeda5bae4a4f5e360b1ccc6cc8d4f0def0020b13b96dfe9a",
+    "exit": 0
+  },
+  {
+    "path": "V22/bqg_reverse_v22/verify_all_spin.py",
+    "sha256": "5409c4ce1d3acdba8374e34582f93ef98720ed8ac4983daae7a2c26da18db38c",
+    "exit": 0
+  },
+  {
+    "path": "V23/bqg_reverse_v23/verify_flux.py",
+    "sha256": "ad265dc88ec3fb4de998bbb92ab9bf696d2082c62aad761329c225f0591f6e8c",
+    "exit": 0
+  },
+  {
+    "path": "V23/bqg_reverse_v23/verify_polar.py",
+    "sha256": "48fe2cb907532f67ce7d238b5b574e621d21bb0ecfb2c9396c8ad5a18b775a6c",
+    "exit": 0
+  },
+  {
+    "path": "V23/bqg_reverse_v23/verify_transport_symmetry.py",
+    "sha256": "35dad98b4d4e2759593984dfbb0095613b0c7c63d51b94b064f7493221fe2297",
+    "exit": 0
+  },
+  {
+    "path": "V24/bqg_reverse_v24/verify_coherent_metric.py",
+    "sha256": "763702de8fe4f7cc93ad224e49a91b016cc850f8e91ab05675f0d0c9fed336ad",
+    "exit": 0
+  },
+  {
+    "path": "V24/bqg_reverse_v24/verify_full_transport.py",
+    "sha256": "609a6fd48c87a6b2ee0208208055614932650cc38d53b8472ec38b1e189bf8c9",
+    "exit": 0
+  },
+  {
+    "path": "V25/bqg_reverse_v25/verify.py",
+    "sha256": "093b624b6113091e2480524c5b4f5ecb6d5a628a21d4d79a64a2a77e36b66c7f",
+    "exit": 0
+  },
+  {
+    "path": "V25/bqg_reverse_v25/verify_invariant.py",
+    "sha256": "abd65d9fcf42a3ba7d580ae4ed5bdd9c7414bc702cec27c8f4ebfa36408aaebe",
+    "exit": 0
+  },
+  {
+    "path": "V26/bqg_reverse_v26/verify_clock.py",
+    "sha256": "bd88e79800de61726eb62c93c5b4c6df64ff10c150cfd7a6644af47cda393685",
+    "exit": 0
+  },
+  {
+    "path": "V26/bqg_reverse_v26/verify_return.py",
+    "sha256": "1db6204f7fe834e2d676ff1a52ef73c6086d8f286203addc53b4458c9c06bffe",
+    "exit": 0
+  },
+  {
+    "path": "V27/verify.py",
+    "sha256": "cf4e3b89a26496f233c10e8f529abb6c608f1236d729173a0978be696e2a3b86",
+    "exit": 0
+  },
+  {
+    "path": "V28/bqg_reverse_v28/verify.py",
+    "sha256": "5a4b547c9cd1f2fac86bae07eaf5f0fb45ca86103f9deac9c1dd7e4f3a5d4d72",
+    "exit": 0
+  },
+  {
+    "path": "V29/bqg_reverse_v29/verify.py",
+    "sha256": "1f4840e6bd4aec00806048e3ab68fe08ee399b2bf0235a32fa645ed5c6c4424c",
+    "exit": 0
+  },
+  {
+    "path": "V29/bqg_reverse_v29/verify_v26_return.py",
+    "sha256": "1db6204f7fe834e2d676ff1a52ef73c6086d8f286203addc53b4458c9c06bffe",
+    "exit": 0
+  }
+]
