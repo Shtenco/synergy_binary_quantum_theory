@@ -1,0 +1,35 @@
+{
+  "c_squared": "32041/4758976800",
+  "s_squared": "131/331",
+  "alignment_sq": "4197371/1575221320800",
+  "alignment_sq_display": 2.664623024444782e-06,
+  "dimensions": [
+    {
+      "anchor": 243,
+      "even_extra": 2621,
+      "odd": 2864,
+      "rank_threshold": 5728,
+      "compression_size": 16755,
+      "conditional_rank_threshold": 5485
+    },
+    {
+      "anchor": 171,
+      "even_extra": 2126,
+      "odd": 2297,
+      "rank_threshold": 4594,
+      "compression_size": 16116,
+      "conditional_rank_threshold": 4423
+    },
+    {
+      "anchor": 171,
+      "even_extra": 0,
+      "odd": 171,
+      "rank_threshold": 342,
+      "compression_size": 13990,
+      "conditional_rank_threshold": 171
+    }
+  ],
+  "numerical_alignment_cases": 240,
+  "numerical_interlacing_cases": 30,
+  "physical_spectrum_computed": false
+}
