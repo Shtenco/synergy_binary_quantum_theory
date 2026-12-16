@@ -1,0 +1,162 @@
+{
+  "none": {
+    "above": 352,
+    "below": 160,
+    "radius_upper": 5.0514481023787e-19
+  },
+  "0": {
+    "above": 360,
+    "below": 152,
+    "radius_upper": 3.968264056898322e-17
+  },
+  "1": {
+    "above": 368,
+    "below": 144,
+    "radius_upper": 2.3397160139476486e-17
+  },
+  "2": {
+    "above": 416,
+    "below": 96,
+    "radius_upper": 1.563400009501318e-17
+  },
+  "3": {
+    "above": 416,
+    "below": 96,
+    "radius_upper": 5.366696794775524e-16
+  },
+  "4": {
+    "above": 368,
+    "below": 144,
+    "radius_upper": 3.2131811308646624e-17
+  },
+  "01": {
+    "above": 376,
+    "below": 136,
+    "radius_upper": 3.8352260178908504e-17
+  },
+  "02": {
+    "above": 424,
+    "below": 88,
+    "radius_upper": 4.2424947549278665e-17
+  },
+  "03": {
+    "above": 424,
+    "below": 88,
+    "radius_upper": 5.146407610342774e-16
+  },
+  "04": {
+    "above": 376,
+    "below": 136,
+    "radius_upper": 4.690877502027739e-17
+  },
+  "12": {
+    "above": 432,
+    "below": 80,
+    "radius_upper": 1.9724676082559197e-17
+  },
+  "13": {
+    "above": 432,
+    "below": 80,
+    "radius_upper": 5.000095046018064e-16
+  },
+  "14": {
+    "above": 384,
+    "below": 128,
+    "radius_upper": 3.929157843237982e-17
+  },
+  "23": {
+    "above": 480,
+    "below": 32,
+    "radius_upper": 3.754603962750555e-16
+  },
+  "24": {
+    "above": 432,
+    "below": 80,
+    "radius_upper": 4.6755030865490794e-17
+  },
+  "34": {
+    "above": 432,
+    "below": 80,
+    "radius_upper": 4.965648646757943e-16
+  },
+  "012": {
+    "above": 440,
+    "below": 72,
+    "radius_upper": 4.210750122950259e-17
+  },
+  "013": {
+    "above": 440,
+    "below": 72,
+    "radius_upper": 4.553708381092501e-16
+  },
+  "014": {
+    "above": 392,
+    "below": 120,
+    "radius_upper": 4.698998626442274e-17
+  },
+  "023": {
+    "above": 488,
+    "below": 24,
+    "radius_upper": 3.3528743711317795e-16
+  },
+  "024": {
+    "above": 440,
+    "below": 72,
+    "radius_upper": 3.816147334716101e-17
+  },
+  "034": {
+    "above": 440,
+    "below": 72,
+    "radius_upper": 3.3338167170047626e-16
+  },
+  "123": {
+    "above": 496,
+    "below": 16,
+    "radius_upper": 3.190396130051074e-16
+  },
+  "124": {
+    "above": 448,
+    "below": 64,
+    "radius_upper": 3.946444072334576e-17
+  },
+  "134": {
+    "above": 448,
+    "below": 64,
+    "radius_upper": 4.638977190692823e-16
+  },
+  "234": {
+    "above": 496,
+    "below": 16,
+    "radius_upper": 3.2042664169276453e-16
+  },
+  "0123": {
+    "above": 504,
+    "below": 8,
+    "radius_upper": 2.715634527502443e-16
+  },
+  "0124": {
+    "above": 456,
+    "below": 56,
+    "radius_upper": 3.7488830666338735e-17
+  },
+  "0134": {
+    "above": 456,
+    "below": 56,
+    "radius_upper": 3.192334583318119e-16
+  },
+  "0234": {
+    "above": 504,
+    "below": 8,
+    "radius_upper": 2.376981098816985e-16
+  },
+  "1234": {
+    "above": 504,
+    "below": 8,
+    "radius_upper": 2.947257602003504e-16
+  },
+  "01234": {
+    "above": 512,
+    "below": 0,
+    "radius_upper": 2.373798011440896e-16
+  }
+}
