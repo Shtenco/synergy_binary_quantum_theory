@@ -1,0 +1,12 @@
+{
+  "invariant": {
+    "A": 243,
+    "X": 2864,
+    "E": 2621,
+    "A_sign": 190
+  },
+  "reserve": 8163,
+  "centered_upper_factor": "-224287/19200000000"
+}
+V18 paths 30720 kernel dimension 3 physical Gram [1, 464, 1161216]
+All five projected generators and their first and second expectation responses vanish.
