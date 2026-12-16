@@ -1,0 +1,33 @@
+{
+  "group": 384,
+  "even_invariants_by_m": {
+    "-16": 0,
+    "-14": 0,
+    "-12": 4,
+    "-10": 4,
+    "-8": 14,
+    "-6": 32,
+    "-4": 51,
+    "-2": 66,
+    "0": 91,
+    "2": 66,
+    "4": 51,
+    "6": 32,
+    "8": 14,
+    "10": 4,
+    "12": 4,
+    "14": 0,
+    "16": 0
+  },
+  "trivial_zero": 72,
+  "sign_zero": 19,
+  "orientation_rank": 171,
+  "selected_compression_rank_lower": 342,
+  "root_bound": "331/100",
+  "gram_lower": "10605571/60000000000",
+  "gram_gain": "331/200",
+  "reserve_min_sq": "131/331",
+  "signed_retention_max": "1/2",
+  "label_retention_max": "1/32",
+  "full_kernel_established": false
+}
