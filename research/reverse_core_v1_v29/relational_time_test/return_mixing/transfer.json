@@ -1,0 +1,12 @@
+{
+  "scope": "central numerical diagnostic only",
+  "amplitude_extremes": [
+    0.00024142411210707664,
+    0.003429561040179957
+  ],
+  "flux_extremes": [
+    1.2749974673948557e-08,
+    2.572882941106671e-06
+  ],
+  "homogeneity_error": 8.41105907185811e-15
+}
