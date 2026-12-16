@@ -1,0 +1,12 @@
+{
+  "clock_frame": 5728,
+  "KKV_gap": "4197371/60000000000",
+  "first_rows_weighted_lower": "4197371/23235475190065034926518313920000000000000000000010605571",
+  "decimal": 1.806449390712139e-49,
+  "physical_limit_positive_proven": false,
+  "conditional_anchor_commutator_lower": 198,
+  "conditional_extended_commutator_lower": 342,
+  "frame_lift_controls": 21,
+  "sharp_rank_controls": 20,
+  "clock_ambiguity": true
+}
