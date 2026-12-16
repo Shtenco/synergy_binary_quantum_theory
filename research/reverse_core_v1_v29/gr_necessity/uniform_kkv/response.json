@@ -1,0 +1,37 @@
+{
+  "anchor_invariants": 243,
+  "target_invariant_kernel": 13648,
+  "group_elements": 384,
+  "gram_uniform": {
+    "outer": [
+      "24548673989/200000000000",
+      "61371815599/500000000000"
+    ],
+    "approx": [
+      0.12274336994533334,
+      0.122743631197186
+    ]
+  },
+  "flux_second_derivative": {
+    "outer": [
+      "53700224351/500000000000",
+      "53700338649/500000000000"
+    ],
+    "approx": [
+      0.10740044870216668,
+      0.10740067729753774
+    ]
+  },
+  "clock_reserve_fraction": {
+    "outer": [
+      "241589287/31250000000",
+      "999129866599/1000000000000"
+    ],
+    "approx": [
+      0.007730857184174549,
+      0.9991298665984408
+    ]
+  },
+  "orbit_operator": "V26 selected T, not all outputs",
+  "full_physical_mode": false
+}
