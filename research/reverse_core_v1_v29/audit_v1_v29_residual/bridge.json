@@ -1,0 +1,21 @@
+{
+  "grid_archived_L54_max": {
+    "relative_defect": 9.459009937826273e-05,
+    "DD_relative_defect": 0.0050500446037724436,
+    "DH_relative_defect": 0.004538055035820031
+  },
+  "optical": {
+    "rays": 9,
+    "Riemann_components": 20,
+    "screen_map_rank": 19,
+    "trace_rank": 9,
+    "traceless_rank": 10,
+    "symmetric_null_map_rank": 9,
+    "scalar_null_stress_checks": 9,
+    "conclusion": "If common smooth metric and R_kk=8*pi*G*T_kk on all nine rays, conserved T gives Einstein+Lambda with matter. Null focusing condition not derived from the microscopic H."
+  },
+  "center_sigma_gt": "179000033/10000000000",
+  "frobenius_error_sq": "33821243619981064954193404598443714675485674685055956048509092865307410738250705803913391066983072615030120752566589434511736229289819918683165/3514776401986872174070733209129673327241950873673372369609965291102998109899599898686750536018664732148375711432438199315006457855854921632037902485050909261824",
+  "error_display": 3.102029584380482e-09,
+  "covered": true
+}
