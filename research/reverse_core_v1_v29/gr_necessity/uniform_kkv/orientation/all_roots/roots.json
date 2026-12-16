@@ -1,0 +1,36 @@
+{
+  "even_by_m": {
+    "-16": 0,
+    "-14": 1,
+    "-12": 17,
+    "-10": 51,
+    "-8": 159,
+    "-6": 401,
+    "-4": 689,
+    "-2": 979,
+    "0": 1134,
+    "2": 979,
+    "4": 689,
+    "6": 401,
+    "8": 159,
+    "10": 51,
+    "12": 17,
+    "14": 1,
+    "16": 0
+  },
+  "stabilizer_rejections": 160,
+  "paired": 2297,
+  "zero_each": 567,
+  "uniform": 171,
+  "additional": 2126,
+  "first_layer_rank": 4594,
+  "first_layer_inertia": [
+    2297,
+    2297,
+    9297
+  ],
+  "finite_support_dimension": 4594,
+  "loss_budget_each_sign_for_171": 2126,
+  "N_clock_min_sq": "131/331",
+  "full_rank_certified": false
+}
