@@ -1,0 +1,33 @@
+{
+  "scope": "self-block controls only, no physical clock",
+  "samples": [
+    {
+      "control": 0,
+      "distance_from_zero_block": 0.0,
+      "green_error": 3.843725578773958e-16,
+      "unitarity_error": 1.4104508545205851e-14,
+      "ordinary_transfer_defect": 3764.388307439591
+    },
+    {
+      "control": 1,
+      "distance_from_zero_block": 5.412218611182482,
+      "green_error": 5.809203126359629e-16,
+      "unitarity_error": 1.6853280596122062e-14,
+      "ordinary_transfer_defect": 14144.65674358468
+    },
+    {
+      "control": -1,
+      "distance_from_zero_block": 5.412218611182482,
+      "green_error": 5.809203126359629e-16,
+      "unitarity_error": 1.6853280596122062e-14,
+      "ordinary_transfer_defect": 14144.65674358468
+    },
+    {
+      "control": 3,
+      "distance_from_zero_block": 7.515509396349297,
+      "green_error": 2.8533640534365202e-15,
+      "unitarity_error": 1.752920263169096e-14,
+      "ordinary_transfer_defect": 97504.0739539602
+    }
+  ]
+}
