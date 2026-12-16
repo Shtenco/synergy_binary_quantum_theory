@@ -1,0 +1,25 @@
+{
+  "selected_dimension": 395576,
+  "loss_upper": 8592,
+  "retained_lower": 386984,
+  "first_frontier_remaining_upper": 110816,
+  "A_norm_squared_upper": 6072450811949919319600000000000000000000,
+  "selected_inverse_squared_power10": 1613,
+  "selected_C_power10": 1701,
+  "selected_projection_lower_power10": -1701,
+  "four_shell_ratios": {
+    "11": "6350400/44858209",
+    "21": "375584400/1957233901",
+    "101": "2214144792090000/9315457328033509",
+    "1001": "247014464048217009000000/993015495973028003485009"
+  },
+  "operator_tail_ceiling": {
+    "10": 24101632653062,
+    "100": 800805522,
+    "10000": 2030000,
+    "1000000": 20003,
+    "1000000000000": 1
+  },
+  "full_C_certified": false,
+  "all_shell_ratio_certified": false
+}
