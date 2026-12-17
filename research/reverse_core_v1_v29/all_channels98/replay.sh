@@ -25,4 +25,5 @@ python "$p/partial_joint.py" "$o" "$plan"
 python "$p/exact_line.py" "$o" "$plan"
 if [[ -f all98/raw5b.json && -f all98/raw3b.json && -f all98/raw2b.json && -f all98/raw4b.json ]]; then
   python "$p/verify.py" "$o" "$plan"
+  python "$p/cluster.py" "$o" "$plan"
 fi
