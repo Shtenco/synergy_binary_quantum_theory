@@ -1,0 +1,11 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+row orbits 9 [(3, 12), (3, 12), (3, 24), (3, 24), (3, 24), (3, 24), (3, 24), (3, 12), (3, 12)]
+candidate source orbits 3460
+private KKV classes 1682 Counter({2: 388, 5: 317, 8: 209, 0: 206, 4: 157, 6: 155, 7: 116, 3: 90, 1: 44})
+dimension sufficient candidates 24
+private source configs 628416
+row coverage 2688
+config counts by maximum label [(3, 1536), (4, 146)]
