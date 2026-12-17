@@ -1,0 +1,10 @@
+(0, 1) (32, 1, 2) norm 0.8970227398912503 max radius 3.552713678800501e-15
+(0, 2) (32, 1, 2) norm 1.9305480794797365 max radius 1.3322676295501878e-14
+0 [[0.1579161  0.07062223]
+ [0.40953109 0.18314787]]
+31 [[0.13159675 0.05885185]
+ [0.22292049 0.09969307]]
+stabilizer 2 orbit {'stabilizer': 2, 'orbit': 192, 'dim': 8192}
+stabilizer 2 orbit {'stabilizer': 2, 'orbit': 192, 'dim': 8192}
+stabilizer 2 orbit {'stabilizer': 2, 'orbit': 192, 'dim': 8192}
+stabilizers match
