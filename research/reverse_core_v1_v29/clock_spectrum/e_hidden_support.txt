@@ -1,0 +1,8 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+row orbits 9 [(3, 12), (3, 12), (3, 24), (3, 24), (3, 24), (3, 24), (3, 24), (3, 12), (3, 12)]
+candidate source orbits 3460
+private E classes 16 Counter({2: 11, 0: 5})
+private E total 16

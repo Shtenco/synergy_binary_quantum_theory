@@ -1,0 +1,11 @@
+{
+ "old": 49408,
+ "new": {
+  "0": 4160,
+  "2": 18528
+ },
+ "rank_invariant_exact": 72096,
+ "E_upper": 1,
+ "unweighted_inverse_norm_upper": 480,
+ "weighted_sigma_squared_lower": "1/29753893555200"
+}

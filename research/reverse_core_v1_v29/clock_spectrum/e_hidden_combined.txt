@@ -1,0 +1,7 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+safe incidence [((0, 0, 8, 8), 96), ((2, 2, 5, 5), 192)]
+old 49408 new [(0, 4160), (2, 18528)] total 72096
+single E upper 1 global weighted sigma squared lower 1/29753893555200 3.3609046767098924e-14
