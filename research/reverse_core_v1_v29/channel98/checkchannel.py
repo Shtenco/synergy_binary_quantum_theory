@@ -39,7 +39,25 @@ def build():
     def matrix(k):
         return np.block([[data.get((a,b),[np.zeros((min(b)+1,min(a)+1),object)]*2)[k] for a in src] for b in dst])
     return matrix(0),matrix(1)
+def rank_lower(X,R):
+    from scipy.linalg import qr
+    center=X.astype(float)/(9*D)
+    sv=np.linalg.svd(center,compute_uv=False)
+    print('singular values',sv)
+    proposed=sum(sv>1e-7)
+    _,_,pivot=qr(center.T,mode='economic',pivoting=True)
+    for n in range(proposed,0,-1):
+        ix=pivot[:n]
+        try:
+            n0,b,e=certify([(X[ix,:],R[ix,:],81)])
+        except (AssertionError,np.linalg.LinAlgError):continue
+        assert n0==n
+        print('rank >=',n,'Gram lower',float(b),'defect',float(e),'rows',ix.tolist())
+        return n,b,e,ix.tolist()
+    return 0,None,None,[]
 if __name__=='__main__':
     X,R=build()
-    print('singular values',np.linalg.svd(X.astype(float)/(9*D),compute_uv=False))
-    print('Gram',certify([(X,R,81)]))
+    n,b,e,ix=rank_lower(X,R)
+    assert n>=0
+    print('invariant residual lower',max(0,272-84*min(4,11-n)))
+    Path('follow/matrix.json').write_text(json.dumps({'denominator':str(9*D),'center':X.tolist(),'radius':R.tolist(),'rank_lower':n,'gram_lower':str(b),'defect':str(e),'rows':ix},separators=(',',':'))+'\n')

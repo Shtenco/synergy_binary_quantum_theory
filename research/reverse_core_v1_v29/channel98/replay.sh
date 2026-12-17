@@ -16,7 +16,13 @@ cmp follow/channel_dimensions.json "$p/channel_dimensions.json"
 python "$p/recouple.py" "$o" "$plan"
 cmp follow/recouplings.json "$p/recouplings.json"
 python "$p/partial.py" "$o" "$plan"
+python "$p/submatrix.py" "$o" "$plan"
+python "$p/sector_rank.py" "$o" "$plan"
+python "$p/quotient.py" "$o" "$plan"
+python "$p/checkchannel.py" "$o" "$plan"
+python "$p/sector_rank.py" "$o" "$plan" --full
 if [[ ${1:-} == full ]]; then
     for k in 0 1 2 3 4 5; do python "$p/channel.py" "$o" "$plan" "$k"; done
     python "$p/checkchannel.py" "$o" "$plan"
+    python "$p/sector_rank.py" "$o" "$plan" --full
 fi

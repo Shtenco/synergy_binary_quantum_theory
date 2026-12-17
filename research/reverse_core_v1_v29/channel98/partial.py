@@ -8,7 +8,8 @@ for i,(a,b) in enumerate(cases):
     x,t=reduced(a),reduced(b)
     [(q,r)]=list(pair(x,t))
     k=8 if q==r else 16
-    n,beta,e=certify([((F-B.T)*(k<<62),(L+R.T)*(k<<62),81)])
+    n,beta,e,ix=rank_lower((F-B.T)*(k<<62),(L+R.T)*(k<<62))
+    assert n>0
     res.append([i,n,float(beta),float(e)])
     print(i,n,float(beta),float(e))
 assert any(i==1 and n==2 and b>0.0761 for i,n,b,e in res)
