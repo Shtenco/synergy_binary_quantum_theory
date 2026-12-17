@@ -1,0 +1,27 @@
+by size: candidate, reducible, terminal
+0 1 1 0
+2 32 32 0
+3 96 96 0
+4 440 440 0
+5 1360 1360 0
+6 3344 3344 0
+7 6192 5936 256
+8 8676 6500 2176
+9 9136 4144 4992
+10 7176 1488 5688
+11 4192 288 3904
+12 1804 24 1780
+13 560 0 560
+14 120 0 120
+15 16 0 16
+16 1 0 1
+total, clean, terminal 43146 23653 19493
+normalized witnesses checked 2067
+0 []
+28 [(0, (0, 1, 4, 7))]
+u,v,gap 1.4437002065732254e-13 3.995136e-06 7.820789189983926e-99
+trace first lower 4422.99442438053 minimum trace loss 2125.9944243805303
+branch minimum trace loss 1062.9972121902651
+start 0 depth 12 last shell <= 26 norm factor < 10^ 381
+start 6 depth 7 last shell <= 17 norm factor < 10^ 215
+all 96 clock targets have six active vertices and a pivot
