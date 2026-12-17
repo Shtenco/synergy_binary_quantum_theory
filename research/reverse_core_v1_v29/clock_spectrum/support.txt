@@ -1,0 +1,5 @@
+targets 96 anchor roots per target 2
+possible shell-2 root-pattern orbits 231 root-pattern pairs 70768
+costs [288, 288, 288, 288, 288, 512, 512, 512, 576, 576, 864, 864, 864, 864, 864, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1152, 1248, 1536, 1536, 1536]
+additional orbits 17 dimension at most 10496 remaining at least 3152
+fixed frame first losses at most [288, 576, 864, 1152, 1440, 1952, 2464]

@@ -1,0 +1,13 @@
+{
+  "scope": "weighted input branch; all outputs through shell 1 only",
+  "count": 2297,
+  "gram_lower": "3237959/6540000",
+  "norm_squared_upper": "6540000/3237959",
+  "eigenvalues_center": [
+    0.4979421238059945,
+    0.9998311399537312
+  ],
+  "lift_norm_center": 1.4171328532020624,
+  "right_inverse_residual_F": 3.0042819870208085e-14,
+  "full_kernel_verified": false
+}
