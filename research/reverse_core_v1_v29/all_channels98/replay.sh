@@ -22,6 +22,7 @@ fi
 python "$p/echeck.py" "$o" "$plan"
 python "$p/individual.py" "$o" "$plan"
 python "$p/partial_joint.py" "$o" "$plan"
+python "$p/exact_line.py" "$o" "$plan"
 if [[ -f all98/raw5b.json && -f all98/raw3b.json && -f all98/raw2b.json && -f all98/raw4b.json ]]; then
   python "$p/verify.py" "$o" "$plan"
 fi
