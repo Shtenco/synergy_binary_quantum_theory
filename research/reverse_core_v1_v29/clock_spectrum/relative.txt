@@ -1,0 +1,7 @@
+0 []
+28 [(0, (0, 1, 4, 7))]
+u,v,gap 1.4437002065732254e-13 3.995136e-06 7.820789189983926e-99
+trace first lower 4422.99442438053 minimum trace loss 2125.9944243805303
+branch minimum trace loss 1062.9972121902651
+loss lower coefficient 5.872733135981298e-91 upper margin 1.2350861673907378e-38
+sum of absolute differences of relative losses < 2.1e-66
