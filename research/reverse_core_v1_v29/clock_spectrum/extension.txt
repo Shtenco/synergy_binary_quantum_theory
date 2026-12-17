@@ -1,0 +1,11 @@
+Gram > 0.1238; weighted squared minimum > 619/705250197803314844630515000
+subgroups 35 binary free orbits 63420
+min 11 orbits 4758493820047380 fiber >= 20736
+min 13 orbits 222547544358900 fiber >= 26873856
+min 15 orbits 5891550577680 fiber >= 84934656
+min 17 orbits 68489600076 fiber >= 207360000
+min 19 orbits 217528824 fiber >= 429981696
+min 21 orbits 63420 fiber >= 796594176
+min 23 orbits 0 fiber >= 1358954496
+free orbits 4987001622176280 rank lower 6594075197133479875584
+binary orbit cross-check PASS; clean pivot faces reachable 0/24
