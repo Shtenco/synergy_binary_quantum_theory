@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "gate_count": 19,
+  "counts_by_role": {
+    "reference": 6,
+    "positive_control": 2,
+    "physical": 9,
+    "experiment": 2
+  },
+  "counts_by_status": {
+    "proved": 2,
+    "tested_finite": 6,
+    "open_physical": 9,
+    "experimental_test": 2
+  },
+  "structural_candidate_closed": false,
+  "physical_projector_history_closed": false,
+  "physical_tt_kernel_frozen": false,
+  "ir_six_wilson_vector_frozen": false,
+  "common_physical_scale_calibrated": false,
+  "dynamical_maxwell_kernel_frozen": false,
+  "physical_background_cosmology_closed": false,
+  "physical_scalar_cosmology_closed": false,
+  "lensing_dynamics_closure_closed": false,
+  "physicalization_complete": false,
+  "experimentally_confirmed": false,
+  "required_physical_gate_statuses": {
+    "COMMON_SCALE_CALIBRATION": "open_physical",
+    "CONNECTED_INTERBLOCK_HISTORY": "open_physical",
+    "DYNAMICAL_MAXWELL_KERNEL": "open_physical",
+    "IR_SIX_VECTOR": "open_physical",
+    "LENSING_DYNAMICS_CLOSURE": "open_physical",
+    "PHYSICAL_BACKGROUND_COSMOLOGY": "open_physical",
+    "PHYSICAL_PROJECTOR_HISTORY": "open_physical",
+    "PHYSICAL_SCALAR_COSMOLOGY": "open_physical",
+    "PHYSICAL_TT_KERNEL": "open_physical"
+  },
+  "scientific_interpretation": "A valid GREEN result certifies truthful separation of structural results and finite references from the still-open physical history, gravity, Maxwell, background/scalar cosmology, lensing and one-scale frontier. It is not experimental confirmation.",
+  "errors": [],
+  "valid": true
+}

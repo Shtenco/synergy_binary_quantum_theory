@@ -1,0 +1,48 @@
+./repo/scripts/q2_relational_history_projector_gate.py:15: SyntaxWarning: invalid escape sequence '\o'
+  G = S_clock \otimes R_geom.
+CORE SCOPE AUDIT: FAIL
+ - HDA_TARGETED_REGRESSION_AUDIT_2026-11-26.md: retired vocabulary: infoton
+ - qag_postselection.py: retired vocabulary: antigrav
+ - README_ARCHIVE_2026-12-12.md: retired vocabulary: antigrav, infoton, mirror
+ - BQG_GR_QM_GRAVITON_INFOTON_INTEGRATION_AUDIT.md: retired vocabulary: infoton
+ - CONDITIONAL_GR_QM_BRIDGE_AUDIT_2026-11-26.md: retired vocabulary: infoton
+ - IDEAL_PROOF_PACKAGE.md: retired vocabulary: infoton, mirror
+ - AUDIT_CURRENT.md: retired vocabulary: mirror
+ - INFOton_PHYSICAL_POLE_AUDIT_2026-11-26.md: retired vocabulary: infoton
+ - scripts/depth6_vacuum_loop_reduced_exact_cg.py: retired vocabulary: mirror
+ - docs/research/QAG_POSTSELECTION_ANTIGRAVITY_AUDIT_2026-11-27.md: retired vocabulary: mirror
+ - docs/research/QAG_STINESPRING_RECOIL_2026-11-27.md: retired vocabulary: antigrav
+ - docs/research/QAG_APPARATUS_READOUT_2026-11-27.md: retired vocabulary: antigrav
+ - docs/research/QAG_RELATIONAL_APPARATUS_2026-11-27.md: retired vocabulary: antigrav
+ - docs/research/QAG_ENGINE_IMPLEMENTATION_2026-11-27.md: retired vocabulary: antigrav
+ - docs/research/QAG_EXPLICIT_HAMILTONIAN_2026-11-27.md: retired vocabulary: antigrav
+ - research/relational_ghost_geometry/README.md: retired vocabulary: infoton, mirror
+ - research/relational_ghost_geometry/v29/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v37/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v40/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v14/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v15/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v39/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v22/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v1/bqg_relational_gates.py: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v1/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v1/bqg_relational_results.json: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v3/w5_dynamic_selection_results.json: retired vocabulary: mirror
+ - research/relational_ghost_geometry/v3/README.md: retired vocabulary: mirror
+ - research/relational_ghost_geometry/v32/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v28/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v16/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v35/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v44/README.md: retired vocabulary: infoton
+ - research/relational_ghost_geometry/v17/README.md: retired vocabulary: infoton
+ - research/reverse_core_v1_v29/feshbach_pass7/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/original_sources/SOURCE_INDEX.json: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/protected_pair21_72/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/feshbach_pass2/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/feshbach_pass4/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/feshbach_pass4/LOCAL_PACKAGE.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/feshbach_pass5/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/feshbach_pass6/REPORT.md: retired vocabulary: mirror
+ - research/reverse_core_v1_v29/original_sources/V16/README.md: retired vocabulary: infoton
+ - research/reverse_core_v1_v29/original_sources/V15/README.md: retired vocabulary: infoton
+ - research/reverse_core_v1_v29/original_sources/V14/README.md: retired vocabulary: infoton

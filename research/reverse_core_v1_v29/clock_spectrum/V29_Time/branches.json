@@ -1,0 +1,19 @@
+{
+  "branch_dimension": 2297,
+  "homogeneous": 171,
+  "other": 2126,
+  "scalar_flux": {
+    "39/32": 171,
+    "23/16": 2126
+  },
+  "total_spin": {
+    "36": 171,
+    "40": 2126
+  },
+  "flux_change_norm_max": "7/32",
+  "flux_change_rank_max": 342,
+  "first_layer_predictor_residual_gram_lower": "4197371/23235475190065034926518313920000000000000000000010605571",
+  "first_layer_unscaled_spin_readout_lower": "4197371/37044852511450056679151457803876160000000000000016908705773433",
+  "exact_prediction_controls": 35,
+  "full_kernel_evaluated": false
+}

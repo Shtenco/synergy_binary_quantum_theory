@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "status": "NUMERICAL_WITNESSES_PENDING",
+  "structural_depth6_status": "CLOSED_FOR_ALL_7_S5_IRREPS",
+  "finite_depth6_theorem_status": "NOT_YET_PROVED",
+  "sector_kernel_evidence": {
+    "[1^5]": "CLOSED_FINITE_NUMERICAL",
+    "[2,1,1,1]": "CLOSED_FINITE_NUMERICAL",
+    "[4,1]": "UNVERIFIED_LEDGER_CLAIM",
+    "[5]": "UNVERIFIED_LEDGER_CLAIM"
+  },
+  "s4_sign_status": "CLOSED_FINITE_NUMERICAL",
+  "s4_sign_master_kernel_dimension": 0,
+  "current_numerical_witness": "[3,2]",
+  "32_structural_status": "CLOSED",
+  "32_numerical_status": "RECOVER_OR_FINISH",
+  "errors": []
+}

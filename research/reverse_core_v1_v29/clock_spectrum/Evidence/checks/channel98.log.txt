@@ -1,0 +1,90 @@
+SHA256 224 paths 773
+stabilizer signed traces [(1, 1024), (-1, 0), (-1, 0), (1, 64)]
+zero-channel invariant dimension 272
+36 channel orbits; dimension 16640 ; first [[0, 0, 0, 0, 0, 0], 1, 272]
+exact recouplings 24 phases ['1']
+singular values [0.76703466 0.5734079 ]
+rank >= 2 Gram lower 0.32879660917544684 defect 2.7076692844792422e-08 rows [0, 1]
+0 2 0.32879660917544684 2.7076692844792422e-08
+singular values [0.2891521  0.27589475]
+rank >= 2 Gram lower 0.07611791098910975 defect 3.5776310957815396e-08 rows [0, 1]
+1 2 0.07611791098910975 3.5776310957815396e-08
+singular values [1.04543453 0.38172422]
+rank >= 2 Gram lower 0.14571336254029432 defect 1.2958172504614192e-07 rows [1, 0]
+2 2 0.14571336254029432 1.2958172504614192e-07
+singular values [2.21248549 1.21750212 0.48226023]
+rank >= 3 Gram lower 0.21252817834274987 defect 1.4987549968496109e-06 rows [2, 1, 0]
+3 3 0.21252817834274987 1.4987549968496109e-06
+singular values [0.45658371 0.0832496  0.        ]
+rank >= 2 Gram lower 0.006930488455395886 defect 1.1404906582344394e-06 rows [2, 1]
+4 2 0.006930488455395886 1.1404906582344394e-06
+singular values [0.69046005 0.49439701]
+rank >= 2 Gram lower 0.244428383681468 defect 9.258322573570265e-08 rows [1, 0]
+5 2 0.244428383681468 9.258322573570265e-08
+pair 98, rank 4 Gram lower 0.21386390945126782 defect 1.0090557414601879e-07
+complete sources [(2, 3), (3, 2), (4, 2), (2, 4)]
+singular values [1.50226544e+00 8.23677687e-01 7.34077807e-01 6.52149933e-01
+ 6.13061794e-01 6.05848287e-01 5.94617938e-01 3.85383190e-01
+ 8.09049163e-02 9.71405570e-17 2.65382568e-17]
+rank >= 9 Gram lower 0.0048859980873367 defect 8.397097248246871e-06 rows [10, 5, 7, 3, 1, 2, 0, 4, 9]
+quotient dimension lower 104
+stabilizer signed traces [(1, 1024), (-1, 0), (-1, 0), (1, 64)]
+zero-channel invariant dimension 272
+exterior traces [(1, 512), (-1, 0), (-1, 0), (1, 32), (1, 64), (-1, 0), (-1, 0), (1, 64)] one-dimensional quotient upper 84
+if full matrix rank >=10, invariant residual rank >= 188
+local characters by k [[2, -2, -2, 2, 0, 0, 0, 0], [2, 2, 2, 2, 0, 0, 0, 0]]
+k 0 character norm 2 invariant dimension 136
+k 1 character norm 2 invariant dimension 136
+four multiplicities [84, 52, 84, 52]
+rank 9 implies 104
+rank 10 implies 188
+singular values [1.64735537 1.30429987]
+rank >= 2 Gram lower 1.6151049314173829 defect 6.508823180601698e-08 rows [0, 1]
+character (-1, -1, -1) rank 2 of 2 desired 1 ext 52 gain 52
+singular values [1.44177323 1.07041746 0.12944338]
+rank >= 3 Gram lower 0.013729220709549772 defect 4.484693201012091e-06 rows [1, 0, 2]
+character (-1, -1, 1) rank 3 of 3 desired 1 ext 84 gain 84
+singular values [1.22612359 0.77076638]
+rank >= 2 Gram lower 0.5519814274192862 defect 4.080651101399384e-08 rows [1, 0]
+character (1, 1, -1) rank 2 of 2 desired 1 ext 52 gain 52
+singular values [2.60231457 1.13961109]
+rank >= 2 Gram lower 0.8047033350090567 defect 4.0027016954961684e-08 rows [0, 1]
+character (1, 1, 1) rank 2 of 4 desired 1 ext 84 gain 0
+strict total from characters 188
+stabilizer signed traces [(1, 1024), (-1, 0), (-1, 0), (1, 64)]
+zero-channel invariant dimension 272
+exterior traces [(1, 512), (-1, 0), (-1, 0), (1, 32), (1, 64), (-1, 0), (-1, 0), (1, 64)] one-dimensional quotient upper 84
+if full matrix rank >=10, invariant residual rank >= 188
+local characters by k [[2, -2, -2, 2, 0, 0, 0, 0], [2, 2, 2, 2, 0, 0, 0, 0]]
+k 0 character norm 2 invariant dimension 136
+k 1 character norm 2 invariant dimension 136
+four multiplicities [84, 52, 84, 52]
+rank 9 implies 104
+rank 10 implies 188
+singular values [2.4788034  1.98185021 1.15071284 0.82367769 0.71719884 0.65214993
+ 0.61306179 0.57874881 0.48927579 0.38538319 0.35363826]
+rank >= 11 Gram lower 0.10513192568984606 defect 2.457833346748935e-06 rows [10, 9, 5, 7, 8, 0, 6, 3, 4, 2, 1]
+invariant residual lower 272
+stabilizer signed traces [(1, 1024), (-1, 0), (-1, 0), (1, 64)]
+zero-channel invariant dimension 272
+exterior traces [(1, 512), (-1, 0), (-1, 0), (1, 32), (1, 64), (-1, 0), (-1, 0), (1, 64)] one-dimensional quotient upper 84
+if full matrix rank >=10, invariant residual rank >= 188
+local characters by k [[2, -2, -2, 2, 0, 0, 0, 0], [2, 2, 2, 2, 0, 0, 0, 0]]
+k 0 character norm 2 invariant dimension 136
+k 1 character norm 2 invariant dimension 136
+four multiplicities [84, 52, 84, 52]
+rank 9 implies 104
+rank 10 implies 188
+singular values [1.64735537 1.30429987]
+rank >= 2 Gram lower 1.6151049314173829 defect 6.508823180601698e-08 rows [0, 1]
+character (-1, -1, -1) rank 2 of 2 desired 1 ext 52 gain 52
+singular values [2.70786086 1.18292485 0.60289495]
+rank >= 3 Gram lower 0.32270663047905374 defect 4.932451060882417e-07 rows [1, 2, 0]
+character (-1, -1, 1) rank 3 of 3 desired 1 ext 84 gain 84
+singular values [1.22612359 0.77076638]
+rank >= 2 Gram lower 0.5519814274192862 defect 4.080651101399384e-08 rows [1, 0]
+character (1, 1, -1) rank 2 of 2 desired 1 ext 52 gain 52
+singular values [2.93521813 1.90950902 1.12014425 0.51460835]
+rank >= 4 Gram lower 0.19751056470382375 defect 1.653602253357733e-06 rows [3, 0, 1, 2]
+character (1, 1, 1) rank 4 of 4 desired 1 ext 84 gain 84
+strict total from characters 272

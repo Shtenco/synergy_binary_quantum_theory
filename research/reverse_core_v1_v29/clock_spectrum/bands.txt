@@ -1,0 +1,4 @@
+T upper 45000, decay >45 decimal orders at j=0
+sum epsilon < 2e-37
+10001 rational band controls
+3 scalar product controls; no Q4 spectral data inferred

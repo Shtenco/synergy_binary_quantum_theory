@@ -1,0 +1,274 @@
+{
+  "schema_version": 2,
+  "gate_count": 55,
+  "counts_by_role": {
+    "core": 49,
+    "extension": 4,
+    "experiment": 2
+  },
+  "counts_by_status": {
+    "conditional": 4,
+    "experimental_test": 2,
+    "external_extension": 4,
+    "no_go": 1,
+    "proved": 23,
+    "tested_finite": 21
+  },
+  "core_gate_count": 49,
+  "structural_candidate_closed": false,
+  "complete_structural_package": false,
+  "core_theory_closed": false,
+  "core_theory_closed_scope": "legacy alias: structural internal candidate only",
+  "candidate_framework": true,
+  "physicalization_status_source": "physicalization_gates.json",
+  "experimentally_confirmed": false,
+  "core_gates": [
+    {
+      "id": "BITQ2",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "DIM3_FIXED_POINT",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "MAN3",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "MICRO_WALSH_TETRA",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "MICRO_GLOBAL_GLUE",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "Q2_GRAPHLINK_REP",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PW_SYM_BLOCK_GROWTH",
+      "status": "conditional",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "Q2EIN",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "LOGICAL_METRIC_JACOBIAN",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "L1_METRIC_PRECURSOR",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "REGGEEH",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PLEBANSKI",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PWGEO",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PW_MASTER32",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PW_HIGHER_SHELL",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PW_J1_S4",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "ROUTE",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "E2NODE",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "HDA_3NODE",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "LORENTZ",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "LHDA_COMP",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "JOINT_FIXED_INPUT",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "DEWITT",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "REGGE_L6_HELDOUT",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "TT_PROPAGATOR",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "TT_VACUUM",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "S4_TT_QUARTIC",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "SIX_WILSON_EXTRACTOR",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "NEAREST_BLOCK_S3",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "ON_SHELL_WILSON",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "FESHBACH",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "REAL_GW_MAP",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "SCALE_MAP",
+      "status": "conditional",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "CORECERT",
+      "status": "conditional",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "REFINEMENT_PROJECTOR_STABILITY",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "CANONICAL_REFINEMENT_RESIDUAL",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "JHALF_J1_RETURN_RG",
+      "status": "conditional",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "S4_LOGICAL_MULTIPLICITY",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "J2_MULTIPLICITY_VOLUME",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "MULTIPLICITY_CHANNEL_SELECTION",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "J2_CONSTRAINT_MASTER_MULTIPLICITY",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "SCALE_FREE_REFINEMENT_RESIDUAL",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "SELECTED_CHANNEL_INTERTWINER",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "SERIAL_MULTIPLICITY_MASTER_RG",
+      "status": "tested_finite",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "CONSTRAINT_LEVEL_REFINEMENT_BOUND",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "TWO_SIDED_HABITAT_REFINEMENT",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "ANCILLA_PETER_WEYL_REFINEMENT",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    },
+    {
+      "id": "PURE_ANCILLA_NODE_REFINEMENT",
+      "status": "no_go",
+      "accepted_for_structural_closure": false
+    },
+    {
+      "id": "MICROSCOPIC_BILINEAR_REFINEMENT",
+      "status": "proved",
+      "accepted_for_structural_closure": true
+    }
+  ],
+  "errors": [],
+  "valid": true
+}

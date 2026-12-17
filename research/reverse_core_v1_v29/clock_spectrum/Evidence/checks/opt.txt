@@ -1,0 +1,4 @@
+Ranks (full, trace, shear) [19, 9, 10] constant curvature kernel verified
+Sharp component bounds per unit max residual [1, 1, 1, 1/2, 1/2, 1/2, 5/2, 5/2, 5/2]
+Extremal residual vector [-1, 1, -1, 1, 0, 0, 1, 0, 0]
+GRAM98 metadata only 912 1.7957447752191944e-13 joint False
