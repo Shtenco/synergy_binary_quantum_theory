@@ -1,0 +1,7 @@
+shape (512, 192) sigma > 21/1000 defect squared < 1e-12
+shape (64, 16) sigma > 1/10 defect squared < 1e-12
+repair norm squared <= 7501
+weighted residual squared lower 343/35872267500000 9.561703898422368e-12
+necessary outside contribution squared ratio 1.5746037628836745e-51
+shape (16, 16) sigma > 3/1000 defect squared < 1e-12
+guaranteed squared reduction factor 1/119574225000000 8.363006325150758e-15
