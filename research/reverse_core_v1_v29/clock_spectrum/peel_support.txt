@@ -1,0 +1,14 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+safe E source orbits 34
+row 0 hits 15 single target modulo 8 13 one per source 0
+row 1 hits 0 single target modulo 8 0 one per source 0
+row 2 hits 21 single target modulo 8 11 one per source 0
+row 3 hits 0 single target modulo 8 0 one per source 0
+row 4 hits 0 single target modulo 8 0 one per source 0
+row 5 hits 9 single target modulo 8 0 one per source 0
+row 6 hits 0 single target modulo 8 0 one per source 0
+row 7 hits 0 single target modulo 8 0 one per source 0
+row 8 hits 9 single target modulo 8 0 one per source 0

@@ -1,0 +1,9 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+row 8 new support orbits 244 total source support 247
+row 6 new support orbits 2987 total source support 3004
+row 7 new support orbits 21039 total source support 21057
+row 1 new support orbits 11891 total source support 11895
+expanded third frontier 43255 new relative T 36147

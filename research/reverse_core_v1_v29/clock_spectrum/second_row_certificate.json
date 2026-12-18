@@ -1,0 +1,11 @@
+{
+ "row": 105,
+ "source": "22332113121210211121102112211111",
+ "target": "11221112121210111121101112211111",
+ "source_orbit": 384,
+ "row_orbit": 384,
+ "source_per_row": 1,
+ "sigma_lower": "1/8",
+ "gram_lower": "1/1632586752",
+ "defect_squared_upper": 3.0503994577211266e-17
+}

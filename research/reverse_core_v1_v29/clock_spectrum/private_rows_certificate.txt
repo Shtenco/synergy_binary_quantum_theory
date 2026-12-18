@@ -1,0 +1,10 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+{'row': 8, 'file': 'private_block.json', 'source': '33224124121311211111112212111111', 'target': '11222122121311211111112212111111', 'source_orbit': 192, 'row_orbit': 192, 'rows_per_clock_target': 2, 'source_per_row': 1, 'sigma_lower': '1/16', 'gram_lower': '1/1391569403904', 'defect_squared_upper': 3.9282032979772007e-16}
+{'row': 6, 'file': 'projected_1265.json', 'source': '13311112141212211121122112211111', 'target': '11221112231211211121112112211111', 'source_orbit': 384, 'row_orbit': 384, 'rows_per_clock_target': 4, 'source_per_row': 1, 'sigma_lower': '1/250', 'gram_lower': '1/339738624000000', 'defect_squared_upper': 2.864560742511613e-15}
+{'row': 7, 'file': 'projected_1410.json', 'source': '13331113132212211211122112111111', 'target': '11221113222211211211112112111111', 'source_orbit': 384, 'row_orbit': 192, 'rows_per_clock_target': 2, 'source_per_row': 2, 'sigma_lower': '1/200', 'gram_lower': '1/5165606520000', 'defect_squared_upper': 1.1740318983213326e-14}
+{'row': 1, 'file': 'projected_212.json', 'source': '13331111221112211222122112221113', 'target': '11221111111111211222112112221113', 'source_orbit': 192, 'row_orbit': 192, 'rows_per_clock_target': 2, 'source_per_row': 1, 'sigma_lower': '1/50', 'gram_lower': '1/322850407500', 'defect_squared_upper': 2.583344026572742e-15}
+closed [1, 6, 7, 8] finite clock norm squared <= 9625487 Gram >= 1.0389084728907743e-07
+untouched [3, 4] rows 768 residual squared >= 4.124857733066358e-14

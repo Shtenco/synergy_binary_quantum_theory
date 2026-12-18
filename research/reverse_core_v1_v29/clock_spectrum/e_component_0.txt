@@ -1,0 +1,9 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+row orbit 0 closed [8] component rows 2 sources 25
+active (0, 1, 2, 4, 5, 6, 8, 12)
+matrix (512, 1376)
+numeric min 0.0 defect squared 1.0000000000009326
+No full row certificate from this component

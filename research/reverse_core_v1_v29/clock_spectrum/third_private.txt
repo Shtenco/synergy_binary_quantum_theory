@@ -1,0 +1,6 @@
+direct 19497 targets 96 root rows 2688
+source sectors 672 certified invisible to layers 1,2 288
+face degrees [2, 4, 4, 4, 4, 5, 5] adjacent pairs 14
+other candidate sources per target 47615 layers [(2, 386), (3, 41945), (4, 5244), (5, 40)]
+tested 819 private candidates 2 row orbits 2 potential invariant dimension 131072
+dimension sufficient 1 covered rows 1 potential invariant dimension 98304
